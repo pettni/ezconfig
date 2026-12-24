@@ -118,7 +118,7 @@ Static Public Member Functions</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;intmax_t Num, intmax_t Den&gt;<br />
 struct YAML::convert&lt; std::chrono::duration&lt; int64_t, std::ratio&lt; Num, Den &gt; &gt; &gt;</div><p>Convert a chrono type to/from yaml. </p>
-<p>The yaml representation is e.g. "40ms" or "100us". The supported suffixes are</p><ul>
+<p>Use a signed 64-bit integer immediately followed by a unit, e.g. "-40ms". Conversion to coarser units truncates toward zero. Supported suffixes are</p><ul>
 <li>h: hours</li>
 <li>m: minutes</li>
 <li>s: seconds</li>
@@ -127,7 +127,7 @@ struct YAML::convert&lt; std::chrono::duration&lt; int64_t, std::ratio&lt; Num, 
 <li>ns: nanoseconds </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="stl__fwd_8hpp_source.html#l00066">66</a> of file <a class="el" href="stl__fwd_8hpp_source.html">stl_fwd.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="stl__fwd_8hpp_source.html#l00069">69</a> of file <a class="el" href="stl__fwd_8hpp_source.html">stl_fwd.hpp</a>.</p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a1f076f4ecdb3eeb7934319d7aed6ff8e" name="a1f076f4ecdb3eeb7934319d7aed6ff8e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1f076f4ecdb3eeb7934319d7aed6ff8e">&#9670;&#160;</a></span>decode()</h2>
@@ -158,7 +158,7 @@ template&lt;intmax_t Num, intmax_t Den&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="stl_8hpp_source.html#l00061">61</a> of file <a class="el" href="stl_8hpp_source.html">stl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="stl_8hpp_source.html#l00078">78</a> of file <a class="el" href="stl_8hpp_source.html">stl.hpp</a>.</p>
 
 </div>
 </div>
@@ -187,7 +187,7 @@ template&lt;intmax_t Num, intmax_t Den&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="stl_8hpp_source.html#l00089">89</a> of file <a class="el" href="stl_8hpp_source.html">stl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="stl_8hpp_source.html#l00118">118</a> of file <a class="el" href="stl_8hpp_source.html">stl.hpp</a>.</p>
 
 </div>
 </div>
