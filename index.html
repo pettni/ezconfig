@@ -104,8 +104,15 @@ $(function(){ initResizable(false); });
 </ul>
 <h1><a class="anchor" id="autotoc_md1"></a>
 Examples</h1>
-<p>Suppose we have a class hierarchy with members that need to be instantiated from config files or some other dynamic data. </p><div class="fragment"><div class="line"><span class="keyword">struct </span>MyBase</div>
-<div class="line">{};</div>
+<p>Suppose we have a class hierarchy with members that need to be instantiated from config files or some other dynamic data. </p><div class="fragment"><div class="line"><span class="preprocessor">#include &lt;cassert&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">struct </span>MyBase</div>
+<div class="line">{</div>
+<div class="line">  MyBase(<span class="keywordtype">int</span> x_value, <span class="keywordtype">int</span> y_value) : x(x_value), y(y_value) {}</div>
+<div class="line">  <span class="keyword">virtual</span> ~MyBase() = <span class="keywordflow">default</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordtype">int</span> x, y;</div>
+<div class="line">};</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">struct </span>MyDerived : <span class="keyword">public</span> MyBase</div>
 <div class="line">{</div>
@@ -114,7 +121,7 @@ Examples</h1>
 <div class="line">    <span class="keywordtype">int</span> x, y;</div>
 <div class="line">  };</div>
 <div class="line"> </div>
-<div class="line">  MyDerived(<span class="keyword">const</span> Config &amp;) {}</div>
+<div class="line">  MyDerived(<span class="keyword">const</span> Config &amp; config) : MyBase(config.x, config.y) {}</div>
 <div class="line">};</div>
 </div><!-- fragment --><p> This library helps create objects in the hierarchy from json or yaml data.</p>
 <p>After registering tags with derived types (see below) creating instances is as easy as this for yaml:</p>
@@ -125,11 +132,13 @@ Examples</h1>
 <div class="line"><span class="stringliteral">)&quot;;</span></div>
 <div class="line"><span class="stringliteral"></span> </div>
 <div class="line"><span class="stringliteral"></span><span class="keyword">auto</span> obj = YAML::Load(yaml_data).as&lt;std::unique_ptr&lt;MyBase&gt;&gt;();</div>
+<div class="line">assert(obj &amp;&amp; obj-&gt;x == 1 &amp;&amp; obj-&gt;y == 2);</div>
 </div><!-- fragment --><p> Similarly for json: </p><div class="fragment"><div class="line">std::string json_data = R<span class="stringliteral">&quot;(</span></div>
 <div class="line"><span class="stringliteral">{&quot;mytag&quot;: {&quot;x&quot;: 1, &quot;y&quot;: 2}}</span></div>
 <div class="line"><span class="stringliteral">)&quot;;</span></div>
 <div class="line"><span class="stringliteral"></span> </div>
 <div class="line"><span class="stringliteral"></span><span class="keyword">auto</span> obj = nlohmann::json::parse(json_data).get&lt;std::unique_ptr&lt;MyBase&gt;&gt;();</div>
+<div class="line">assert(obj &amp;&amp; obj-&gt;x == 1 &amp;&amp; obj-&gt;y == 2);</div>
 </div><!-- fragment --><p> It also works with STL types. For example: </p><div class="fragment"><div class="line">std::string json_data = R<span class="stringliteral">&quot;(</span></div>
 <div class="line"><span class="stringliteral">{</span></div>
 <div class="line"><span class="stringliteral">    &quot;key1&quot;: {&quot;mytag&quot;: {&quot;x&quot;: 1, &quot;y&quot;: 2}},</span></div>
@@ -138,6 +147,11 @@ Examples</h1>
 <div class="line"><span class="stringliteral">)&quot;;</span></div>
 <div class="line"><span class="stringliteral"></span> </div>
 <div class="line"><span class="stringliteral"></span><span class="keyword">auto</span> obj = nlohmann::json::parse(json_data).get&lt;std::map&lt;std::string, std::unique_ptr&lt;MyBase&gt;&gt;&gt;();</div>
+<div class="line">assert(obj.size() == 2);</div>
+<div class="line"><span class="keyword">const</span> <span class="keyword">auto</span> &amp; first = obj.at(<span class="stringliteral">&quot;key1&quot;</span>);</div>
+<div class="line"><span class="keyword">const</span> <span class="keyword">auto</span> &amp; second = obj.at(<span class="stringliteral">&quot;key2&quot;</span>);</div>
+<div class="line">assert(first &amp;&amp; first-&gt;x == 1 &amp;&amp; first-&gt;y == 2);</div>
+<div class="line">assert(second &amp;&amp; second-&gt;x == 3 &amp;&amp; second-&gt;y == 4);</div>
 </div><!-- fragment --><h2><a class="anchor" id="autotoc_md2"></a>
 Register yaml converter</h2>
 <p>Yaml conversion uses <a href="https://github.com/jbeder/yaml-cpp"><code>yaml-cpp</code></a>.</p>
