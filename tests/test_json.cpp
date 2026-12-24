@@ -3,6 +3,7 @@
 #include <iostream>
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/matchers/catch_matchers_string.hpp>
 
 #include "ezconfig/json.hpp"
 
@@ -93,21 +94,26 @@ TEST_CASE("JsonCreateDirect")
 
 TEST_CASE("JsonTooLong")
 {
-  REQUIRE_THROWS(json::Create<TBase>(nlohmann::json::parse(R"(
-  {
-    "d1": "hello",
-    "d2": 123
-  }
-)")));
+  const nlohmann::json input = {{"d1", "hello"}, {"d2", 123}};
+  REQUIRE_THROWS_AS(json::Create<TBase>(input), std::logic_error);
 }
 
 TEST_CASE("JsonNotObject")
 {
-  REQUIRE_THROWS(json::Create<TBase>(nlohmann::json::parse(R"(
-  {
-    "hello"
-  }
-)")));
+  const auto input = nlohmann::json::array({"hello"});
+  REQUIRE_THROWS_AS(json::Create<TBase>(input), std::logic_error);
+}
+
+TEST_CASE("JsonEmptyObject")
+{
+  const auto input = nlohmann::json::object();
+  REQUIRE_THROWS_AS(json::Create<TBase>(input), std::logic_error);
+}
+
+TEST_CASE("JsonUnknownTag")
+{
+  const nlohmann::json input = {{"unknown", "hello"}};
+  REQUIRE_THROWS_WITH(json::Create<TBase>(input), Catch::Matchers::StartsWith("Could not find tag 'unknown'."));
 }
 
 TEST_CASE("JsonAsUnique")

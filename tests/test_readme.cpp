@@ -6,7 +6,12 @@
 #include "ezconfig/yaml.hpp"
 
 struct MyBase
-{};
+{
+  MyBase(int x_value, int y_value) : x(x_value), y(y_value) {}
+  virtual ~MyBase() = default;
+
+  int x, y;
+};
 
 struct MyDerived : public MyBase
 {
@@ -15,7 +20,7 @@ struct MyDerived : public MyBase
     int x, y;
   };
 
-  MyDerived(const Config &) {}
+  MyDerived(const Config & config) : MyBase(config.x, config.y) {}
 };
 
 /// JSON
@@ -70,6 +75,9 @@ TEST_CASE("ReadmeYaml")
   )";
 
   auto obj = YAML::Load(yaml_data).as<std::unique_ptr<MyBase>>();
+  REQUIRE(obj);
+  REQUIRE(obj->x == 1);
+  REQUIRE(obj->y == 2);
 }
 
 TEST_CASE("ReadmeJson")
@@ -79,6 +87,9 @@ TEST_CASE("ReadmeJson")
   )";
 
   auto obj = nlohmann::json::parse(json_data).get<std::unique_ptr<MyBase>>();
+  REQUIRE(obj);
+  REQUIRE(obj->x == 1);
+  REQUIRE(obj->y == 2);
 }
 
 TEST_CASE("ReadmeJsonMap")
@@ -93,4 +104,12 @@ TEST_CASE("ReadmeJsonMap")
   auto obj = nlohmann::json::parse(json_data).get<std::map<std::string, std::unique_ptr<MyBase>>>();
 
   REQUIRE(obj.size() == 2);
+  const auto & first = obj.at("key1");
+  const auto & second = obj.at("key2");
+  REQUIRE(first);
+  REQUIRE(first->x == 1);
+  REQUIRE(first->y == 2);
+  REQUIRE(second);
+  REQUIRE(second->x == 3);
+  REQUIRE(second->y == 4);
 }

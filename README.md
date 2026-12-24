@@ -13,8 +13,15 @@
 Suppose we have a class hierarchy with members that need to be instantiated from config files or
 some other dynamic data.
 ```cpp
+#include <cassert>
+
 struct MyBase
-{};
+{
+  MyBase(int x_value, int y_value) : x(x_value), y(y_value) {}
+  virtual ~MyBase() = default;
+
+  int x, y;
+};
 
 struct MyDerived : public MyBase
 {
@@ -23,7 +30,7 @@ struct MyDerived : public MyBase
     int x, y;
   };
 
-  MyDerived(const Config &) {}
+  MyDerived(const Config & config) : MyBase(config.x, config.y) {}
 };
 ```
 This library helps create objects in the hierarchy from json or yaml data.
@@ -38,6 +45,7 @@ y: 2
 )";
 
 auto obj = YAML::Load(yaml_data).as<std::unique_ptr<MyBase>>();
+assert(obj && obj->x == 1 && obj->y == 2);
 ```
 Similarly for json:
 ```cpp
@@ -46,6 +54,7 @@ std::string json_data = R"(
 )";
 
 auto obj = nlohmann::json::parse(json_data).get<std::unique_ptr<MyBase>>();
+assert(obj && obj->x == 1 && obj->y == 2);
 ```
 It also works with STL types. For example:
 ```cpp
@@ -57,6 +66,11 @@ std::string json_data = R"(
 )";
 
 auto obj = nlohmann::json::parse(json_data).get<std::map<std::string, std::unique_ptr<MyBase>>>();
+assert(obj.size() == 2);
+const auto & first = obj.at("key1");
+const auto & second = obj.at("key2");
+assert(first && first->x == 1 && first->y == 2);
+assert(second && second->x == 3 && second->y == 4);
 ```
 
 ### Register yaml converter
