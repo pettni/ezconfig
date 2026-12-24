@@ -2,6 +2,8 @@
 
 #pragma once
 
+#include <chrono>
+#include <cstdint>
 #include <filesystem>
 #include <map>
 #include <optional>
@@ -54,7 +56,8 @@ struct convert<std::filesystem::path>
 /**
  * @brief Convert a chrono type to/from yaml.
  *
- * The yaml representation is e.g. "40ms" or "100us". The supported suffixes are
+ * Use a signed 64-bit integer immediately followed by a unit, e.g. "-40ms".
+ * Conversion to coarser units truncates toward zero. Supported suffixes are
  * - h: hours
  * - m: minutes
  * - s: seconds
