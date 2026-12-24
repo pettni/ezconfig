@@ -14,7 +14,7 @@ public:
 };
 
 struct Unregistered {};
-static_assert(!yaml::Registered<Unregistered>);
+static_assert(!yaml::Decodable<Unregistered>);
 
 class TDerived1 : public TBase
 {

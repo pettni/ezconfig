@@ -17,7 +17,7 @@ public:
 };
 
 struct Unregistered {};
-static_assert(!json::Registered<Unregistered>);
+static_assert(!json::Decodable<Unregistered>);
 
 class TDerived1 : public TBase
 {

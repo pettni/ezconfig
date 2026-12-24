@@ -6,14 +6,16 @@
 
 #include "factory.hpp"
 
+/// Register a derived type at namespace scope in one implementation file.
+#define EZ_YAML_REGISTER(Base, tag, ...) EZCONFIG_REGISTER(yaml, Base, tag, __VA_ARGS__)
+
 namespace ezconfig::yaml {
 
 template<typename Base>
 using Factory = ezconfig::Factory<Base, const YAML::Node &>;
 
-/// Declare register_types in the base class namespace before the first conversion.
 template<typename Base>
-concept Registered = requires(Factory<Base> & f) { register_types(f); };
+concept Decodable = requires(Factory<Base> & f) { register_types(f); } || std::has_virtual_destructor_v<Base>;
 
 /// Decode the tagged node as Intermediate and use it to construct Derived.
 template<typename Derived, typename Intermediate = Derived, typename Base>
@@ -29,20 +31,15 @@ std::unique_ptr<Base> CreateFrom(const Factory<Base> & factory, const YAML::Node
   return factory.create(y.Tag(), y);
 }
 
-template<Registered Base>
+template<typename Base>
 std::unique_ptr<Base> Create(const YAML::Node & y)
 {
-  static const auto factory = [] {
-    Factory<Base> f;
-    register_types(f);
-    return f;
-  }();
-  return CreateFrom(factory, y);
+  return CreateFrom(detail::default_factory<Factory<Base>>(), y);
 }
 
 }  // namespace ezconfig::yaml
 
-template<ezconfig::yaml::Registered Base>
+template<ezconfig::yaml::Decodable Base>
 struct YAML::convert<std::shared_ptr<Base>>
 {
   static bool decode(const YAML::Node & y, std::shared_ptr<Base> & ptr)
@@ -52,7 +49,7 @@ struct YAML::convert<std::shared_ptr<Base>>
   }
 };
 
-template<ezconfig::yaml::Registered Base>
+template<ezconfig::yaml::Decodable Base>
 struct YAML::convert<std::unique_ptr<Base>>
 {
   static bool decode(const YAML::Node & y, std::unique_ptr<Base> & ptr)

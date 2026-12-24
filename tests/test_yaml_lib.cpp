@@ -2,7 +2,11 @@
 
 #include "test_yaml_lib.hpp"
 
+#include "ezconfig/json.hpp"
+#include "ezconfig/yaml.hpp"
+
 namespace mylib {
+namespace {
 
 class TDerived1 : public TBase
 {
@@ -26,33 +30,10 @@ private:
   int m_x;
 };
 
-class TDerived3 : public TBase
-{
-public:
-  TDerived3() : m_x(0) {}
-  TDerived3(int x) : m_x(x) {}
-
-  virtual std::string id() { return std::to_string(m_x); }
-
-private:
-  int m_x;
-};
-
+}  // namespace
 }  // namespace mylib
 
-template<>
-struct YAML::convert<mylib::TDerived3>
-{
-  static bool decode(const YAML::Node & y, mylib::TDerived3 & der3)
-  {
-    der3 = mylib::TDerived3{y.as<int>()};
-    return true;
-  }
-};
+EZ_YAML_REGISTER(mylib::TBase, "!d1", mylib::TDerived1, std::string);
+EZ_YAML_REGISTER(mylib::TBase, "!d2", mylib::TDerived2, int);
 
-void mylib::register_types(ezconfig::yaml::Factory<TBase> & f)
-{
-  ezconfig::yaml::AddTo<TDerived1, std::string>(f, "!d1");
-  ezconfig::yaml::AddTo<TDerived2, int>(f, "!d2");
-  ezconfig::yaml::AddTo<TDerived3>(f, "!d3");
-}
+EZ_JSON_REGISTER(mylib::TBase, "d1", mylib::TDerived1, std::string);

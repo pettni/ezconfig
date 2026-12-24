@@ -85,4 +85,27 @@ using Factory = GeneralFactory<false, Base, Args...>;
 template<typename Base, typename... Args>
 using ManyFactory = GeneralFactory<true, Base, Args...>;
 
+namespace detail {
+
+template<typename Factory>
+Factory & default_factory()
+{
+  static auto factory = [] {
+    Factory f;
+    if constexpr (requires { register_types(f); }) { register_types(f); }
+    return f;
+  }();
+  return factory;
+}
+
+}  // namespace detail
+
 }  // namespace ezconfig
+
+#define EZCONFIG_JOIN_IMPL(a, b) a##b
+#define EZCONFIG_JOIN(a, b) EZCONFIG_JOIN_IMPL(a, b)
+#define EZCONFIG_REGISTER(format, Base, tag, ...)                                         \
+  [[maybe_unused]] static const bool EZCONFIG_JOIN(ezconfig_registration_, __COUNTER__) = \
+    (::ezconfig::format::AddTo<__VA_ARGS__>(                                              \
+       ::ezconfig::detail::default_factory<::ezconfig::format::Factory<Base>>(), tag),     \
+     true)

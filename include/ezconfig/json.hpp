@@ -6,14 +6,16 @@
 
 #include "factory.hpp"
 
+/// Register a derived type at namespace scope in one implementation file.
+#define EZ_JSON_REGISTER(Base, tag, ...) EZCONFIG_REGISTER(json, Base, tag, __VA_ARGS__)
+
 namespace ezconfig::json {
 
 template<typename Base>
 using Factory = ezconfig::Factory<Base, const nlohmann::json &>;
 
-/// Declare register_types in the base class namespace before the first conversion.
 template<typename Base>
-concept Registered = requires(Factory<Base> & f) { register_types(f); };
+concept Decodable = requires(Factory<Base> & f) { register_types(f); } || std::has_virtual_destructor_v<Base>;
 
 /// Decode the tagged value as Intermediate and use it to construct Derived.
 template<typename Derived, typename Intermediate = Derived, typename Base>
@@ -31,20 +33,15 @@ std::unique_ptr<Base> CreateFrom(const Factory<Base> & factory, const nlohmann::
   return factory.create(json.begin().key(), json.begin().value());
 }
 
-template<Registered Base>
+template<typename Base>
 std::unique_ptr<Base> Create(const nlohmann::json & json)
 {
-  static const auto factory = [] {
-    Factory<Base> f;
-    register_types(f);
-    return f;
-  }();
-  return CreateFrom(factory, json);
+  return CreateFrom(detail::default_factory<Factory<Base>>(), json);
 }
 
 }  // namespace ezconfig::json
 
-template<ezconfig::json::Registered Base>
+template<ezconfig::json::Decodable Base>
 struct nlohmann::adl_serializer<std::shared_ptr<Base>>
 {
   static void from_json(const json & j, std::shared_ptr<Base> & ptr)
@@ -53,7 +50,7 @@ struct nlohmann::adl_serializer<std::shared_ptr<Base>>
   }
 };
 
-template<ezconfig::json::Registered Base>
+template<ezconfig::json::Decodable Base>
 struct nlohmann::adl_serializer<std::unique_ptr<Base>>
 {
   static void from_json(const json & j, std::unique_ptr<Base> & ptr)
