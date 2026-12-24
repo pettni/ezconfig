@@ -231,11 +231,24 @@ TEST_CASE("eigen_vec_wrongsize")
   REQUIRE_THROWS_AS(YAML::Load("[1., 2., 3., 4.]").as<Eigen::Vector3d>(), YAML::ParserException);
 }
 
+TEST_CASE("eigen_vec_map_wrongsize")
+{
+  REQUIRE_THROWS_AS(YAML::Load("{x: 1.}").as<Eigen::Vector2d>(), YAML::ParserException);
+  REQUIRE_THROWS_AS(YAML::Load("{x: 1., y: 2., z: 3.}").as<Eigen::Vector2d>(), YAML::ParserException);
+}
+
 TEST_CASE("eigen_mat_static")
 {
   REQUIRE(YAML::Load("[[1., 2., 3.], [4., 5., 6.]]")
             .as<Eigen::Matrix<double, 2, 3>>()
             .isApprox(Eigen::MatrixXd{{1, 2, 3}, {4, 5, 6}}));
+}
+
+TEST_CASE("eigen_mat_static_wrongsize")
+{
+  using Matrix = Eigen::Matrix<double, 2, 3>;
+  REQUIRE_THROWS_AS(YAML::Load("[[1., 2., 3.]]").as<Matrix>(), YAML::ParserException);
+  REQUIRE_THROWS_AS(YAML::Load("[[1., 2.], [3., 4.]]").as<Matrix>(), YAML::ParserException);
 }
 
 TEST_CASE("eigen_vec_dynamic")
@@ -256,11 +269,27 @@ TEST_CASE("eigen_mat_dynamic")
     YAML::Load("[[1., 2., 3.], [4., 5., 6.]]").as<Eigen::MatrixXd>().isApprox(Eigen::MatrixXd{{1, 2, 3}, {4, 5, 6}}));
 }
 
+TEST_CASE("eigen_mat_partially_dynamic")
+{
+  using FixedRows = Eigen::Matrix<double, 2, Eigen::Dynamic>;
+  using FixedCols = Eigen::Matrix<double, Eigen::Dynamic, 3>;
+  const auto input = YAML::Load("[[1., 2., 3.], [4., 5., 6.]]");
+  const Eigen::MatrixXd expected{{1, 2, 3}, {4, 5, 6}};
+  REQUIRE(input.as<FixedRows>().isApprox(expected));
+  REQUIRE(input.as<FixedCols>().isApprox(expected));
+}
+
 TEST_CASE("eigen_mat_empty") { REQUIRE_THROWS_AS(YAML::Load("[]").as<Eigen::MatrixXd>(), YAML::ParserException); }
 
 TEST_CASE("eigen_mat_wrongsize")
 {
-  REQUIRE_THROWS_AS(YAML::Load("[[1., 2., 3.], [4., 5.]]").as<Eigen::MatrixXd>(), YAML::ParserException);
+  const Eigen::MatrixXd original{{7, 8}, {9, 10}};
+  Eigen::MatrixXd matrix = original;
+  const auto input = YAML::Load("[[1., 2., 3.], [4., 5.]]");
+  REQUIRE_THROWS_AS(YAML::convert<Eigen::MatrixXd>::decode(input, matrix), YAML::ParserException);
+  REQUIRE(matrix.rows() == original.rows());
+  REQUIRE(matrix.cols() == original.cols());
+  REQUIRE(matrix.isApprox(original));
 }
 
 TEST_CASE("eigen_quat")
