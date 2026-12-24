@@ -12,16 +12,20 @@ namespace YAML {
 template<typename T>
 bool convert<smooth::SO2<T>>::decode(const Node & yaml, smooth::SO2<T> & obj)
 {
-  if (yaml.IsMap()) {
-    if (yaml["qz"]) {
-      obj = smooth::SO2<T>(yaml["qz"].template as<T>(), yaml["qw"].template as<T>());
-    } else if (yaml["z"]) {
-      obj = smooth::SO2<T>(yaml["z"].template as<T>(), yaml["w"].template as<T>());
-    }
-    return false;
-  } else {
-    obj = smooth::SO2<T>(yaml.template as<T>());
+  if (yaml.IsScalar()) {
+    obj = smooth::SO2<T>(yaml.as<T>());
+    return true;
   }
+  if (!yaml.IsMap()) { return false; }
+
+  const bool prefixed = yaml["qz"] || yaml["qw"];
+  const auto z = yaml[prefixed ? "qz" : "z"];
+  const auto w = yaml[prefixed ? "qw" : "w"];
+  if (!z || !w) { return false; }
+  const T sine = z.as<T>();
+  const T cosine = w.as<T>();
+  if (sine == 0 && cosine == 0) { return false; }
+  obj = smooth::SO2<T>(sine, cosine);
   return true;
 }
 
