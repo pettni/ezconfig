@@ -1,5 +1,6 @@
 // Copyright (c) 2023 Petter Nilsson. MIT License. https://github.com/pettni/ezconfig
 
+#include <cmath>
 #include <cstdint>
 #include <limits>
 
@@ -379,6 +380,32 @@ qy: 0.
 qz: 1.
   )";
   REQUIRE(YAML::Load(quat_str2).as<Eigen::Quaterniond>().isApprox(Eigen::Quaterniond{0, 0, 0, 1}));
+}
+
+TEST_CASE("smooth_so2")
+{
+  const smooth::SO2d expected{std::atan2(4., 3.)};
+  REQUIRE(YAML::Load("{qz: 4., qw: 3.}").as<smooth::SO2d>().isApprox(expected));
+  REQUIRE(YAML::Load("{z: 4., w: 3.}").as<smooth::SO2d>().isApprox(expected));
+  REQUIRE(YAML::Load("0.5").as<smooth::SO2d>().isApprox(smooth::SO2d{0.5}));
+}
+
+TEST_CASE("smooth_so2_rejects_invalid_maps")
+{
+  REQUIRE_THROWS_AS(YAML::Load("{qz: 0., qw: 0.}").as<smooth::SO2d>(), YAML::BadConversion);
+  REQUIRE_THROWS_AS(YAML::Load("{qz: 4.}").as<smooth::SO2d>(), YAML::BadConversion);
+  REQUIRE_THROWS_AS(YAML::Load("{qw: 3.}").as<smooth::SO2d>(), YAML::BadConversion);
+  REQUIRE_THROWS_AS(YAML::Load("{z: 4.}").as<smooth::SO2d>(), YAML::BadConversion);
+  REQUIRE_THROWS_AS(YAML::Load("{w: 3.}").as<smooth::SO2d>(), YAML::BadConversion);
+}
+
+TEST_CASE("smooth_se2")
+{
+  const smooth::SE2d expected{smooth::SO2d{std::atan2(4., 3.)}, Eigen::Vector2d{1, -2}};
+  REQUIRE(YAML::Load("{x: 1., y: -2., qz: 4., qw: 3.}").as<smooth::SE2d>().isApprox(expected));
+  REQUIRE(YAML::Load("{translation: [1., -2.], orientation: {z: 4., w: 3.}}")
+            .as<smooth::SE2d>()
+            .isApprox(expected));
 }
 
 TEST_CASE("smooth")
