@@ -87,6 +87,31 @@ TEST_CASE("std_unordered_map_rejects_duplicate_keys")
   REQUIRE_THROWS_AS(YAML::Load("{obj1: 3, obj1: 4}").as<Map>(), YAML::ParserException);
 }
 
+TEST_CASE("std_unordered_map_integer_keys")
+{
+  using Map = std::unordered_map<int, std::string>;
+  const Map obj{{0, "zero"}, {1, "one"}};
+  const auto yaml = YAML::Load(yaml_to_str(YAML::Node(obj)));
+  REQUIRE(yaml.IsMap());
+  REQUIRE(yaml.as<Map>() == obj);
+  REQUIRE_THROWS_AS(YAML::Load("{1: one, 0x1: duplicate}").as<Map>(), YAML::ParserException);
+}
+
+TEST_CASE("std_unordered_map_empty")
+{
+  using Map = std::unordered_map<std::string, int>;
+  const auto yaml = YAML::Load(yaml_to_str(YAML::Node(Map{})));
+  REQUIRE(yaml.IsMap());
+  REQUIRE(yaml.as<Map>().empty());
+}
+
+TEST_CASE("std_unordered_map_rejects_non_maps")
+{
+  using Map = std::unordered_map<std::string, int>;
+  REQUIRE_THROWS_AS(YAML::Load("scalar").as<Map>(), YAML::BadConversion);
+  REQUIRE_THROWS_AS(YAML::Load("[1, 2]").as<Map>(), YAML::BadConversion);
+}
+
 using MyVariant = std::variant<double, std::string, int>;
 
 template<>

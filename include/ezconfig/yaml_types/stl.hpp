@@ -36,11 +36,12 @@ Node convert<std::optional<T>>::encode(const std::optional<T> & obj)
 template<typename K, typename V, typename C, typename A>
 bool convert<std::unordered_map<K, V, C, A>>::decode(const Node & yaml, std::unordered_map<K, V, C, A> & obj)
 {
+  if (!yaml.IsMap()) { return false; }
   obj.clear();
   for (const auto & node : yaml) {
-    const auto key = node.first.as<std::string>();
-    if (obj.contains(key)) { throw YAML::ParserException(yaml.Mark(), "Double key '" + key + "' in map"); }
-    obj[node.first.as<K>()] = node.second.as<V>();
+    if (!obj.emplace(node.first.as<K>(), node.second.as<V>()).second) {
+      throw ParserException{node.first.Mark(), "Duplicate map key '" + Dump(node.first) + "'"};
+    }
   }
   return true;
 }
@@ -48,8 +49,8 @@ bool convert<std::unordered_map<K, V, C, A>>::decode(const Node & yaml, std::uno
 template<typename K, typename V, typename C, typename A>
 Node convert<std::unordered_map<K, V, C, A>>::encode(const std::unordered_map<K, V, C, A> & obj)
 {
-  YAML::Node node;
-  for (const auto & [key, val] : obj) { node[key] = YAML::Node(val); }
+  Node node(NodeType::Map);
+  for (const auto & [key, val] : obj) { node.force_insert(key, val); }
   return node;
 }
 

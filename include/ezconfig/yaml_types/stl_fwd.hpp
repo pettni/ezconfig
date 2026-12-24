@@ -35,6 +35,8 @@ struct convert<std::optional<T>>
 
 /**
  * @brief Convert a std::unordered_map to/from yaml.
+ *
+ * Reject duplicate keys after conversion to the map's key type.
  */
 template<typename K, typename V, typename C, typename A>
 struct convert<std::unordered_map<K, V, C, A>>
