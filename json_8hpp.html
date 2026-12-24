@@ -99,6 +99,7 @@ $(function(){ initResizable(false); });
   <div class="summary">
 <a href="#concepts">Concepts</a> &#124;
 <a href="#define-members">Macros</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">json.hpp File Reference</div></div>
 </div><!--header-->
@@ -156,13 +157,26 @@ Macros</h2></td></tr>
 <tr class="memdesc:a45115e4b1d83052e94f26a982e44639a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register a tagged conversion with a json factory.  <br /></td></tr>
 <tr class="separator:a45115e4b1d83052e94f26a982e44639a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:a42bcf44dc35214afb8430fbe5c4a2893" id="r_a42bcf44dc35214afb8430fbe5c4a2893"><td class="memTemplParams" colspan="2">template&lt;typename Base &gt; </td></tr>
+<tr class="memitem:a42bcf44dc35214afb8430fbe5c4a2893"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a42bcf44dc35214afb8430fbe5c4a2893">ezconfig::json::Factory</a> = <a class="el" href="factory_8hpp.html#a8940f96efcce2abf154c0bc105425a91">ezconfig::Factory</a>&lt;Base, const nlohmann::json &amp;&gt;</td></tr>
+<tr class="separator:a42bcf44dc35214afb8430fbe5c4a2893"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:a2897e20a2fa496617eb9dc0543cc306b" id="r_a2897e20a2fa496617eb9dc0543cc306b"><td class="memTemplParams" colspan="2">template&lt;typename Derived , typename Intermediate  = Derived, typename Base &gt; <br />
+requires ( std::is_base_of_v&lt;Base, Derived&gt; &amp;&amp; JsonParseable&lt;Intermediate&gt; &amp;&amp; std::is_constructible_v&lt;Derived, Intermediate &amp;&amp;&gt;)</td></tr>
+<tr class="memitem:a2897e20a2fa496617eb9dc0543cc306b"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a2897e20a2fa496617eb9dc0543cc306b">ezconfig::json::AddTo</a> (<a class="el" href="classezconfig_1_1GeneralFactory.html">Factory</a>&lt; Base &gt; &amp;factory, const std::string &amp;tag)</td></tr>
+<tr class="memdesc:a2897e20a2fa496617eb9dc0543cc306b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a factory method.  <br /></td></tr>
+<tr class="separator:a2897e20a2fa496617eb9dc0543cc306b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4173449aa946066a5f70e5d214b10eae" id="r_a4173449aa946066a5f70e5d214b10eae"><td class="memTemplParams" colspan="2">template&lt;typename Base , typename Derived , typename Intermediate  = Derived&gt; <br />
 requires ( std::is_base_of_v&lt;Base, Derived&gt; &amp;&amp; JsonParseable&lt;Intermediate&gt; &amp;&amp; std::is_constructible_v&lt;Derived, Intermediate &amp;&amp;&gt;)</td></tr>
 <tr class="memitem:a4173449aa946066a5f70e5d214b10eae"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a4173449aa946066a5f70e5d214b10eae">ezconfig::json::Add</a> (const std::string &amp;tag)</td></tr>
-<tr class="memdesc:a4173449aa946066a5f70e5d214b10eae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a factory method.  <br /></td></tr>
 <tr class="separator:a4173449aa946066a5f70e5d214b10eae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0650c9673c70863b69b93bd0436cc322" id="r_a0650c9673c70863b69b93bd0436cc322"><td class="memTemplParams" colspan="2">template&lt;typename Base &gt; </td></tr>
+<tr class="memitem:a0650c9673c70863b69b93bd0436cc322"><td class="memTemplItemLeft" align="right" valign="top">std::unique_ptr&lt; Base &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a0650c9673c70863b69b93bd0436cc322">ezconfig::json::CreateFrom</a> (<a class="el" href="classezconfig_1_1GeneralFactory.html">Factory</a>&lt; Base &gt; &amp;factory, const nlohmann::json &amp;json)</td></tr>
+<tr class="separator:a0650c9673c70863b69b93bd0436cc322"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1d5bfc9ccc6b391aa5c6b1cbc1bac7eb" id="r_a1d5bfc9ccc6b391aa5c6b1cbc1bac7eb"><td class="memTemplParams" colspan="2">template&lt;typename Base &gt; </td></tr>
 <tr class="memitem:a1d5bfc9ccc6b391aa5c6b1cbc1bac7eb"><td class="memTemplItemLeft" align="right" valign="top">std::unique_ptr&lt; Base &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a1d5bfc9ccc6b391aa5c6b1cbc1bac7eb">ezconfig::json::Create</a> (const nlohmann::json &amp;j)</td></tr>
 <tr class="memdesc:a1d5bfc9ccc6b391aa5c6b1cbc1bac7eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create an object using the factory.  <br /></td></tr>
@@ -201,8 +215,8 @@ requires ( std::is_base_of_v&lt;Base, Derived&gt; &amp;&amp; JsonParseable&lt;In
   </table>
   </dd>
 </dl>
-<p>Example: Define a <em>MyBase</em> yaml factory. </p><div class="fragment"><div class="line"><a class="code hl_define" href="yaml_8hpp.html#a6d9b3b08a3a99b4712e518226fe75e45">EZ_YAML_DEFINE</a>(MyBase);</div>
-<div class="ttc" id="ayaml_8hpp_html_a6d9b3b08a3a99b4712e518226fe75e45"><div class="ttname"><a href="yaml_8hpp.html#a6d9b3b08a3a99b4712e518226fe75e45">EZ_YAML_DEFINE</a></div><div class="ttdeci">#define EZ_YAML_DEFINE(Base)</div><div class="ttdoc">Define a global yaml factory for a base class.</div><div class="ttdef"><b>Definition</b> <a href="yaml_8hpp_source.html#l00029">yaml.hpp:29</a></div></div>
+<p>Example: Define a <em>MyBase</em> json factory. </p><div class="fragment"><div class="line"><a class="code hl_define" href="#a5e118d419adbe6370d0f37591c63e3f8">EZ_JSON_DEFINE</a>(MyBase);</div>
+<div class="ttc" id="ajson_8hpp_html_a5e118d419adbe6370d0f37591c63e3f8"><div class="ttname"><a href="#a5e118d419adbe6370d0f37591c63e3f8">EZ_JSON_DEFINE</a></div><div class="ttdeci">#define EZ_JSON_DEFINE(Base)</div><div class="ttdoc">Define a global json factory for a base class.</div><div class="ttdef"><b>Definition</b> <a href="json_8hpp_source.html#l00029">json.hpp:29</a></div></div>
 </div><!-- fragment --> 
 <p class="definition">Definition at line <a class="el" href="json_8hpp_source.html#l00029">29</a> of file <a class="el" href="json_8hpp_source.html">json.hpp</a>.</p>
 
@@ -259,6 +273,25 @@ If provided, Intermediate must be a json-parsable type.</dd></dl>
 
 </div>
 </div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="a42bcf44dc35214afb8430fbe5c4a2893" name="a42bcf44dc35214afb8430fbe5c4a2893"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42bcf44dc35214afb8430fbe5c4a2893">&#9670;&#160;</a></span>Factory</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Base &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classezconfig_1_1GeneralFactory.html">ezconfig::json::Factory</a> = <a class="el" href="factory_8hpp.html#a8940f96efcce2abf154c0bc105425a91">ezconfig::Factory</a>&lt;Base, const nlohmann::json &amp;&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="json_8hpp_source.html#l00059">59</a> of file <a class="el" href="json_8hpp_source.html">json.hpp</a>.</p>
+
+</div>
+</div>
 <h2 class="groupheader">Function Documentation</h2>
 <a id="a4173449aa946066a5f70e5d214b10eae" name="a4173449aa946066a5f70e5d214b10eae"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4173449aa946066a5f70e5d214b10eae">&#9670;&#160;</a></span>Add()</h2>
@@ -278,6 +311,32 @@ requires ( std::is_base_of_v&lt;Base, Derived&gt; &amp;&amp; JsonParseable&lt;In
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="json_8hpp_source.html#l00091">91</a> of file <a class="el" href="json_8hpp_source.html">json.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a2897e20a2fa496617eb9dc0543cc306b" name="a2897e20a2fa496617eb9dc0543cc306b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2897e20a2fa496617eb9dc0543cc306b">&#9670;&#160;</a></span>AddTo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Derived , typename Intermediate  = Derived, typename Base &gt; <br />
+requires ( std::is_base_of_v&lt;Base, Derived&gt; &amp;&amp; JsonParseable&lt;Intermediate&gt; &amp;&amp; std::is_constructible_v&lt;Derived, Intermediate &amp;&amp;&gt;)</div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void ezconfig::json::AddTo </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classezconfig_1_1GeneralFactory.html">Factory</a>&lt; Base &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>factory</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>tag</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
 <p>Add a factory method. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
@@ -286,11 +345,9 @@ requires ( std::is_base_of_v&lt;Base, Derived&gt; &amp;&amp; JsonParseable&lt;In
   </table>
   </dd>
 </dl>
-<p>Adds conversions from yaml of the form</p>
-<p>!tag object</p>
-<p>to Derived, where object is yaml-converted to Intermediate. </p>
+<p>Adds conversions from json of the form {"tag": object} to Derived, where object is converted to Intermediate. </p>
 
-<p class="definition">Definition at line <a class="el" href="json_8hpp_source.html#l00082">82</a> of file <a class="el" href="json_8hpp_source.html">json.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="json_8hpp_source.html#l00081">81</a> of file <a class="el" href="json_8hpp_source.html">json.hpp</a>.</p>
 
 </div>
 </div>
@@ -326,7 +383,32 @@ template&lt;typename Base &gt; </div>
 </dl>
 <div class="fragment"><div class="line"><span class="keyword">auto</span> obj = JsonCreate&lt;MyBase&gt;(nlohmann::json::parse(data));</div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="json_8hpp_source.html#l00089">89</a> of file <a class="el" href="json_8hpp_source.html">json.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="json_8hpp_source.html#l00106">106</a> of file <a class="el" href="json_8hpp_source.html">json.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a0650c9673c70863b69b93bd0436cc322" name="a0650c9673c70863b69b93bd0436cc322"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0650c9673c70863b69b93bd0436cc322">&#9670;&#160;</a></span>CreateFrom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Base &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; Base &gt; ezconfig::json::CreateFrom </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classezconfig_1_1GeneralFactory.html">Factory</a>&lt; Base &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>factory</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const nlohmann::json &amp;</td>          <td class="paramname"><span class="paramname"><em>json</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="json_8hpp_source.html#l00097">97</a> of file <a class="el" href="json_8hpp_source.html">json.hpp</a>.</p>
 
 </div>
 </div>

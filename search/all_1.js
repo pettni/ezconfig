@@ -17,8 +17,7 @@ var searchData=
   ['convert_3c_20std_3a_3aunordered_5fmap_3c_20k_2c_20v_2c_20c_2c_20a_20_3e_20_3e_14',['convert&lt; std::unordered_map&lt; K, V, C, A &gt; &gt;',['../structYAML_1_1convert_3_01std_1_1unordered__map_3_01K_00_01V_00_01C_00_01A_01_4_01_4.html',1,'YAML']]],
   ['convert_3c_20std_3a_3avariant_3c_20ts_2e_2e_2e_20_3e_20_3e_15',['convert&lt; std::variant&lt; Ts... &gt; &gt;',['../structYAML_1_1convert_3_01std_1_1variant_3_01Ts_8_8_8_01_4_01_4.html',1,'YAML']]],
   ['convert_3c_20t_20_3e_16',['convert&lt; T &gt;',['../structYAML_1_1convert_3_01T_01_4.html',1,'YAML']]],
-  ['converter_17',['Register json converter',['../index.html#autotoc_md4',1,'']]],
-  ['create_18',['Create',['../json_8hpp.html#a1d5bfc9ccc6b391aa5c6b1cbc1bac7eb',1,'ezconfig::json::Create()'],['../yaml_8hpp.html#af46042af966c884dfd82711e13d207ad',1,'ezconfig::yaml::Create()']]],
-  ['create_19',['create',['../classezconfig_1_1GeneralFactory.html#aa439d37717aedcabd066bb98e935218b',1,'ezconfig::GeneralFactory']]],
-  ['creation_20of_20c_20classes_20from_20json_20and_20yaml_20',['ezconfig: Easy creation of C++ classes from json and yaml',['../index.html',1,'']]]
+  ['create_17',['Create',['../json_8hpp.html#a1d5bfc9ccc6b391aa5c6b1cbc1bac7eb',1,'ezconfig::json::Create()'],['../yaml_8hpp.html#af46042af966c884dfd82711e13d207ad',1,'ezconfig::yaml::Create()']]],
+  ['create_18',['create',['../classezconfig_1_1GeneralFactory.html#aa439d37717aedcabd066bb98e935218b',1,'ezconfig::GeneralFactory']]],
+  ['creation_20of_20c_20classes_20from_20json_20and_20yaml_19',['ezconfig: Easy creation of C++ classes from json and yaml',['../index.html',1,'']]]
 ];

@@ -196,7 +196,17 @@ Register YAML types with macros</h2>
 <div class="ttc" id="ayaml__fwd_8hpp_html"><div class="ttname"><a href="yaml__fwd_8hpp.html">yaml_fwd.hpp</a></div><div class="ttdoc">Yaml factory forward declarations.</div></div>
 <div class="ttc" id="ayaml__fwd_8hpp_html_a697e0ed10b585a1cfdb27a03c1df555e"><div class="ttname"><a href="yaml__fwd_8hpp.html#a697e0ed10b585a1cfdb27a03c1df555e">EZ_YAML_DECLARE</a></div><div class="ttdeci">#define EZ_YAML_DECLARE(Base)</div><div class="ttdoc">Declare a global yaml factory for a base class.</div><div class="ttdef"><b>Definition</b> <a href="yaml__fwd_8hpp_source.html#l00057">yaml_fwd.hpp:57</a></div></div>
 </div><!-- fragment --><h2><a class="anchor" id="autotoc_md4"></a>
-Register json converter</h2>
+Register JSON types on first use</h2>
+<p>Include <code>&lt;<a class="el" href="json_8hpp.html" title="Json factory.">ezconfig/json.hpp</a>&gt;</code> and declare this overload in the base class namespace, visible to every caller.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> register_types(<a class="code hl_class" href="classezconfig_1_1GeneralFactory.html">ezconfig::json::Factory&lt;MyBase&gt;</a> &amp; factory);</div>
+</div><!-- fragment --><p>Define it after the <code>from_json</code> function shown below. Use it in place of the three JSON macros for that base.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> register_types(<a class="code hl_class" href="classezconfig_1_1GeneralFactory.html">ezconfig::json::Factory&lt;MyBase&gt;</a> &amp; factory)</div>
+<div class="line">{</div>
+<div class="line">  ezconfig::json::AddTo&lt;MyDerived, MyDerived::Config&gt;(factory, <span class="stringliteral">&quot;mytag&quot;</span>);</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>The first JSON read builds its own table, independent of <a class="el" href="namespaceYAML.html" title="YAML forward declarations.">YAML</a>. To choose tags for a single read, populate a local factory with <code>AddTo</code> and call <code>ezconfig::json::CreateFrom(factory, value)</code>.</p>
+<h2><a class="anchor" id="autotoc_md5"></a>
+Register JSON types with macros</h2>
 <p>Json conversion uses <a href="https://github.com/nlohmann/json"><code>nlohmann_json</code></a>.</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="json__fwd_8hpp.html">ezconfig/json_fwd.hpp</a>&gt;</span></div>
 <div class="line"> </div>
@@ -222,7 +232,7 @@ Register json converter</h2>
 <div class="ttc" id="ajson_8hpp_html_a5e118d419adbe6370d0f37591c63e3f8"><div class="ttname"><a href="json_8hpp.html#a5e118d419adbe6370d0f37591c63e3f8">EZ_JSON_DEFINE</a></div><div class="ttdeci">#define EZ_JSON_DEFINE(Base)</div><div class="ttdoc">Define a global json factory for a base class.</div><div class="ttdef"><b>Definition</b> <a href="json_8hpp_source.html#l00029">json.hpp:29</a></div></div>
 <div class="ttc" id="ajson__fwd_8hpp_html"><div class="ttname"><a href="json__fwd_8hpp.html">json_fwd.hpp</a></div><div class="ttdoc">Json factory forward declarations.</div></div>
 <div class="ttc" id="ajson__fwd_8hpp_html_afdc4f8a0861513c0d2c09ef2ea80c604"><div class="ttname"><a href="json__fwd_8hpp.html#afdc4f8a0861513c0d2c09ef2ea80c604">EZ_JSON_DECLARE</a></div><div class="ttdeci">#define EZ_JSON_DECLARE(Base)</div><div class="ttdoc">Declare a json factory for a base class.</div><div class="ttdef"><b>Definition</b> <a href="json__fwd_8hpp_source.html#l00050">json_fwd.hpp:50</a></div></div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md5"></a>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md6"></a>
 TODOs</h1>
 <ul class="check">
 <li class="checked">Extra yaml types decode</li>
