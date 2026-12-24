@@ -62,6 +62,74 @@ EZ_JSON_REGISTER(TBase, "d3", TDerived3);
 EZ_FACTORY_REGISTER(
   "hello", [](const nlohmann::json &) { return std::unique_ptr<TBase>{}; }, TBase, const nlohmann::json &);
 
+namespace json_registration {
+
+struct Value : TDerived2
+{
+  using TDerived2::TDerived2;
+};
+
+int registrations = 0;
+
+void register_types(json::Factory<Value> & f)
+{
+  ++registrations;
+  json::AddTo<Value, int>(f, "value");
+}
+
+struct RetryValue : TDerived2
+{
+  using TDerived2::TDerived2;
+};
+
+int attempts = 0;
+
+void register_types(json::Factory<RetryValue> & f)
+{
+  ++attempts;
+  json::AddTo<RetryValue, int>(f, "value");
+  if (attempts == 1) { json::AddTo<RetryValue, int>(f, "value"); }
+}
+
+}  // namespace json_registration
+
+TEST_CASE("JsonLazyRegistration")
+{
+  using namespace json_registration;
+  const nlohmann::json input = {{"value", 42}};
+  REQUIRE(registrations == 0);
+  REQUIRE(input.get<std::unique_ptr<Value>>()->id() == "42");
+  REQUIRE(registrations == 1);
+  REQUIRE(json::Create<Value>(input)->id() == "42");
+  REQUIRE(input.get<std::shared_ptr<Value>>()->id() == "42");
+  REQUIRE(registrations == 1);
+}
+
+TEST_CASE("JsonRegistrationRetry")
+{
+  using namespace json_registration;
+  const nlohmann::json input = {{"value", 42}};
+  REQUIRE_THROWS_WITH(json::Create<RetryValue>(input), "Tag 'value' already present");
+  REQUIRE(attempts == 1);
+  REQUIRE(json::Create<RetryValue>(input)->id() == "42");
+  REQUIRE(attempts == 2);
+}
+
+TEST_CASE("JsonLocalFactories")
+{
+  json::Factory<TBase> strings;
+  json::Factory<TBase> integers;
+  json::AddTo<TDerived1, std::string>(strings, "local");
+  json::AddTo<TDerived2, int>(integers, "local");
+  const nlohmann::json text = {{"local", "hello"}};
+  const nlohmann::json number = {{"local", 42}};
+  REQUIRE(json::CreateFrom(strings, text)->id() == "hello");
+  REQUIRE(json::CreateFrom(integers, number)->id() == "42");
+
+  const auto array = nlohmann::json::array({42});
+  REQUIRE_THROWS_AS(json::CreateFrom(integers, array), std::logic_error);
+}
+
 TEST_CASE("JsonCreateIntermediate")
 {
   auto d1 = json::Create<TBase>(nlohmann::json::parse(R"(

@@ -25,12 +25,6 @@ struct MyDerived : public MyBase
 
 /// JSON
 
-// declare factory for hierarchy (in header)
-EZ_JSON_DECLARE(MyBase);
-
-// declare factory for hierarchy (in implementatiohn file)
-EZ_JSON_DEFINE(MyBase);
-
 // make Config struct parse-able from json
 // this can be automated with boost::hana
 void from_json(const nlohmann::json & j, MyDerived::Config & p)
@@ -39,18 +33,14 @@ void from_json(const nlohmann::json & j, MyDerived::Config & p)
   p.y = j.at("y").get<int>();
 }
 
-// register a factory method with a tag via MyDerived::Config
-EZ_JSON_REGISTER(MyBase, "mytag", MyDerived, MyDerived::Config);
+void register_types(ezconfig::json::Factory<MyBase> & factory)
+{
+  ezconfig::json::AddTo<MyDerived, MyDerived::Config>(factory, "mytag");
+}
 
 /// YAML
 
-// declare factory for hierarchy (in header)
-EZ_YAML_DECLARE(MyBase);
-
-// define factory for hierarchy (in implementation file)
-EZ_YAML_DEFINE(MyBase);
-
-// make Config struct parse-able from json
+// make Config struct parse-able from yaml
 // this can be automated with boost::hana
 template<>
 struct YAML::convert<MyDerived::Config>
@@ -63,8 +53,10 @@ struct YAML::convert<MyDerived::Config>
   }
 };
 
-// register a factory method with a tag via MyDerived::Config
-EZ_YAML_REGISTER(MyBase, "!mytag", MyDerived, MyDerived::Config);
+void register_types(ezconfig::yaml::Factory<MyBase> & factory)
+{
+  ezconfig::yaml::AddTo<MyDerived, MyDerived::Config>(factory, "!mytag");
+}
 
 TEST_CASE("ReadmeYaml")
 {

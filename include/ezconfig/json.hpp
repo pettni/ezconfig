@@ -21,9 +21,9 @@
  *
  * @param Base factory base class.
  *
- * Example: Define a \a MyBase yaml factory.
+ * Example: Define a \a MyBase json factory.
  * @code
- * EZ_YAML_DEFINE(MyBase);
+ * EZ_JSON_DEFINE(MyBase);
  * @endcode
  */
 #define EZ_JSON_DEFINE(Base)                                                           \
@@ -55,6 +55,9 @@
 
 namespace ezconfig::json {
 
+template<typename Base>
+using Factory = ezconfig::Factory<Base, const nlohmann::json &>;
+
 // clang-format off
 template<typename T>
 concept JsonParseable = requires(const nlohmann::json & j) {
@@ -68,30 +71,51 @@ concept JsonParseable = requires(const nlohmann::json & j) {
  * @tparam Derived sub-class of Base.
  * @tparam Intermediate type that is parseable from json, and that can construct Derived.
  *
- * Adds conversions from yaml of the form
- *
- * !tag
- * object
- *
- * to Derived, where object is yaml-converted to Intermediate.
+ * Adds conversions from json of the form {"tag": object} to Derived,
+ * where object is converted to Intermediate.
  */
+template<typename Derived, typename Intermediate = Derived, typename Base>
+  requires(
+    std::is_base_of_v<Base, Derived> && JsonParseable<Intermediate>
+    && std::is_constructible_v<Derived, Intermediate &&>)
+void AddTo(Factory<Base> & factory, const std::string & tag)
+{
+  auto creator = [](const nlohmann::json & json) { return std::make_unique<Derived>(json.get<Intermediate>()); };
+  factory.add(tag, std::move(creator));
+}
+
 template<typename Base, typename Derived, typename Intermediate = Derived>
   requires(
     std::is_base_of_v<Base, Derived> && JsonParseable<Intermediate>
     && std::is_constructible_v<Derived, Intermediate &&>)
 void Add(const std::string & tag)
 {
-  auto creator = [](const nlohmann::json & json) { return std::make_unique<Derived>(json.get<Intermediate>()); };
-  EZ_FACTORY_INSTANCE(Base, const nlohmann::json &).add(tag, std::move(creator));
+  AddTo<Derived, Intermediate>(EZ_FACTORY_INSTANCE(Base, const nlohmann::json &), tag);
+}
+
+template<typename Base>
+std::unique_ptr<Base> CreateFrom(Factory<Base> & factory, const nlohmann::json & json)
+{
+  if (!json.is_object() || json.size() != 1) {
+    throw std::logic_error("Expected dictionary of size 1 of format {tag: object}");
+  }
+  return factory.create(json.begin().key(), json.begin().value());
 }
 
 template<typename Base>
 std::unique_ptr<Base> Create(const nlohmann::json & json)
 {
-  if (!json.is_object() || json.size() != 1) {
-    throw std::logic_error("Expected dictionary of size 1 of format {tag: object}");
+  if constexpr (!has_factory<false, Base, const nlohmann::json &>::value
+                && requires(Factory<Base> & f) { register_types(f); }) {
+    static auto factory = [] {
+      Factory<Base> f;
+      register_types(f);
+      return f;
+    }();
+    return CreateFrom(factory, json);
+  } else {
+    return CreateFrom(EZ_FACTORY_INSTANCE(Base, const nlohmann::json &), json);
   }
-  return EZ_FACTORY_INSTANCE(Base, const nlohmann::json &).create(json.begin().key(), json.begin().value());
 }
 
 }  // namespace ezconfig::json
