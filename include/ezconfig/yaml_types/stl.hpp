@@ -2,6 +2,10 @@
 
 #pragma once
 
+#include <charconv>
+#include <limits>
+#include <string_view>
+
 #include <yaml-cpp/yaml.h>
 
 #include "stl_fwd.hpp"
@@ -57,31 +61,56 @@ inline bool convert<std::filesystem::path>::decode(const Node & yaml, std::files
 
 inline Node convert<std::filesystem::path>::encode(const std::filesystem::path & obj) { return Node(obj.string()); }
 
+namespace detail {
+
+// duration_cast multiplies by the reduced numerator before dividing.
+template<typename To, typename From>
+bool duration_cast_overflows(From value)
+{
+  constexpr auto factor = std::ratio_divide<typename From::period, typename To::period>::num;
+  return value.count() > std::numeric_limits<int64_t>::max() / factor
+         || value.count() < std::numeric_limits<int64_t>::min() / factor;
+}
+
+}  // namespace detail
+
 template<intmax_t Num, intmax_t Den>
 bool convert<std::chrono::duration<int64_t, std::ratio<Num, Den>>>::decode(
   const Node & yaml, std::chrono::duration<int64_t, std::ratio<Num, Den>> & obj)
 {
-  using RetType  = std::chrono::duration<int64_t, std::ratio<Num, Den>>;
-  const auto str = yaml.as<std::string>();
-  if (str.ends_with("ms")) {
-    obj = std::chrono::duration_cast<RetType>(std::chrono::milliseconds(std::stoi(str.substr(0, str.size() - 2))));
-  } else if (str.ends_with("us")) {
-    obj = std::chrono::duration_cast<RetType>(std::chrono::microseconds(std::stoi(str.substr(0, str.size() - 2))));
-  } else if (str.ends_with("ns")) {
-    obj = std::chrono::duration_cast<RetType>(std::chrono::nanoseconds(std::stoi(str.substr(0, str.size() - 2))));
-  } else if (str.ends_with("s")) {
-    obj = std::chrono::duration_cast<RetType>(std::chrono::seconds(std::stoi(str.substr(0, str.size() - 1))));
-  } else if (str.ends_with("m")) {
-    obj = std::chrono::duration_cast<RetType>(std::chrono::minutes(std::stoi(str.substr(0, str.size() - 1))));
-  } else if (str.ends_with("h")) {
-    obj = std::chrono::duration_cast<RetType>(std::chrono::hours(std::stoi(str.substr(0, str.size() - 1))));
-  } else {
-    throw YAML::ParserException{
-      yaml.Mark(),
-      "Could not detect suffix in '" + str + "', expected s, ms, us, or ns",
-    };
-  }
+  using Duration = std::chrono::duration<int64_t, std::ratio<Num, Den>>;
+  const std::string_view text = yaml.Scalar();
+  const auto * first = text.data();
+  const auto * end = first + text.size();
+  if (text.starts_with('+') && !text.starts_with("+-")) { ++first; }
+  int64_t count;
+  const auto [ptr, error] = std::from_chars(first, end, count);
+  if (error != std::errc{}) { throw ParserException{yaml.Mark(), "Expected a signed 64-bit duration count"}; }
 
+  const auto assign = [&](auto period) {
+    const std::chrono::duration<int64_t, decltype(period)> value{count};
+    if (detail::duration_cast_overflows<Duration>(value)) {
+      throw ParserException{yaml.Mark(), "Duration conversion overflow"};
+    }
+    obj = std::chrono::duration_cast<Duration>(value);
+  };
+
+  const std::string_view unit(ptr, end);
+  if (unit == "h") {
+    assign(std::chrono::hours::period{});
+  } else if (unit == "m") {
+    assign(std::chrono::minutes::period{});
+  } else if (unit == "s") {
+    assign(std::chrono::seconds::period{});
+  } else if (unit == "ms") {
+    assign(std::milli{});
+  } else if (unit == "us") {
+    assign(std::micro{});
+  } else if (unit == "ns") {
+    assign(std::nano{});
+  } else {
+    throw ParserException{yaml.Mark(), "Expected duration unit h, m, s, ms, us, or ns"};
+  }
   return true;
 }
 
@@ -90,20 +119,23 @@ Node convert<std::chrono::duration<int64_t, std::ratio<Num, Den>>>::encode(
   const std::chrono::duration<int64_t, std::ratio<Num, Den>> & obj)
 {
   using R = std::ratio<Num, Den>;
-  if constexpr (std::is_same_v<R, std::milli>) {
-    return std::to_string(obj.count()) + "ms";
-  } else if constexpr (std::is_same_v<R, std::micro>) {
-    return std::to_string(obj.count()) + "us";
-  } else if constexpr (std::is_same_v<R, std::nano>) {
-    return std::to_string(obj.count()) + "ns";
-  } else if constexpr (std::is_same_v<R, std::ratio<1>>) {
-    return std::to_string(obj.count()) + "s";
-  } else if constexpr (std::is_same_v<R, std::ratio<60>>) {
-    return std::to_string(obj.count()) + "m";
-  } else if constexpr (std::is_same_v<R, std::ratio<3600>>) {
-    return std::to_string(obj.count()) + "h";
+  if constexpr (std::ratio_equal_v<R, std::ratio<3600>>) {
+    return Node(std::to_string(obj.count()) + "h");
+  } else if constexpr (std::ratio_equal_v<R, std::ratio<60>>) {
+    return Node(std::to_string(obj.count()) + "m");
+  } else if constexpr (std::ratio_equal_v<R, std::ratio<1>>) {
+    return Node(std::to_string(obj.count()) + "s");
+  } else if constexpr (std::ratio_equal_v<R, std::milli>) {
+    return Node(std::to_string(obj.count()) + "ms");
+  } else if constexpr (std::ratio_equal_v<R, std::micro>) {
+    return Node(std::to_string(obj.count()) + "us");
+  } else if constexpr (std::ratio_equal_v<R, std::nano>) {
+    return Node(std::to_string(obj.count()) + "ns");
   } else {
-    return std::to_string(std::chrono::duration_cast<std::chrono::nanoseconds>(obj).count()) + "ns";
+    if (detail::duration_cast_overflows<std::chrono::nanoseconds>(obj)) {
+      throw RepresentationException{Mark::null_mark(), "Duration conversion overflow"};
+    }
+    return Node(std::chrono::duration_cast<std::chrono::nanoseconds>(obj));
   }
 }
 

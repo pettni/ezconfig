@@ -1,5 +1,8 @@
 // Copyright (c) 2023 Petter Nilsson. MIT License. https://github.com/pettni/ezconfig
 
+#include <cstdint>
+#include <limits>
+
 #include <boost/hana/adapt_struct.hpp>
 #include <boost/hana/tuple.hpp>
 #include <catch2/catch_test_macros.hpp>
@@ -176,6 +179,48 @@ TEST_CASE("stl_chrono")
   REQUIRE(YAML::Load("5m").as<std::chrono::minutes>() == 300s);
   REQUIRE(YAML::Load("5h").as<std::chrono::hours>() == 5h);
   REQUIRE(YAML::Load("5h").as<std::chrono::nanoseconds>() == 5h);
+  REQUIRE(YAML::Load("+5s").as<std::chrono::seconds>() == 5s);
+  REQUIRE(YAML::Load("-1500ms").as<std::chrono::seconds>() == -1s);
+  REQUIRE(YAML::Load("9223372036854775807ns").as<std::chrono::nanoseconds>().count()
+          == std::numeric_limits<std::int64_t>::max());
+  REQUIRE(YAML::Load("-9223372036854775808ns").as<std::chrono::nanoseconds>().count()
+          == std::numeric_limits<std::int64_t>::min());
+}
+
+TEST_CASE("stl_chrono_invalid")
+{
+  REQUIRE_THROWS_AS(YAML::Load("+-5s").as<std::chrono::seconds>(), YAML::ParserException);
+  REQUIRE_THROWS_AS(YAML::Load("5").as<std::chrono::seconds>(), YAML::ParserException);
+  REQUIRE_THROWS_AS(YAML::Load("1.5s").as<std::chrono::seconds>(), YAML::ParserException);
+  REQUIRE_THROWS_AS(YAML::Load("10xs").as<std::chrono::seconds>(), YAML::ParserException);
+  REQUIRE_THROWS_AS(YAML::Load("5d").as<std::chrono::seconds>(), YAML::ParserException);
+  REQUIRE_THROWS_AS(YAML::Load("9223372036854775808ns").as<std::chrono::nanoseconds>(), YAML::ParserException);
+  REQUIRE_THROWS_AS(YAML::Load("-9223372036854775809ns").as<std::chrono::nanoseconds>(), YAML::ParserException);
+}
+
+TEST_CASE("stl_chrono_conversion_overflow")
+{
+  REQUIRE_THROWS_AS(YAML::Load("9223372037s").as<std::chrono::nanoseconds>(), YAML::ParserException);
+  REQUIRE_THROWS_AS(YAML::Load("-9223372037s").as<std::chrono::nanoseconds>(), YAML::ParserException);
+
+  using TwoSeconds = std::chrono::duration<std::int64_t, std::ratio<2>>;
+  REQUIRE(YAML::Node(TwoSeconds{3}).Scalar() == "6000000000ns");
+  REQUIRE_THROWS_AS(YAML::Node(TwoSeconds{std::numeric_limits<std::int64_t>::max()}), YAML::RepresentationException);
+}
+
+TEST_CASE("stl_chrono_round_trip")
+{
+  using namespace std::chrono_literals;
+  auto check = []<typename Duration>(Duration value) {
+    REQUIRE(YAML::Load(yaml_to_str(YAML::Node(value))).as<Duration>() == value);
+  };
+
+  check(5ns);
+  check(5us);
+  check(5ms);
+  check(5s);
+  check(5min);
+  check(5h);
 }
 
 TEST_CASE("stl_filesystem")
