@@ -1,8 +1,10 @@
 var searchData=
 [
-  ['json_20and_20yaml_0',['ezconfig: Easy creation of C++ classes from json and yaml',['../index.html',1,'']]],
-  ['json_20types_20on_20first_20use_1',['Register JSON types on first use',['../index.html#autotoc_md4',1,'']]],
-  ['json_20types_20with_20macros_2',['Register JSON types with macros',['../index.html#autotoc_md5',1,'']]],
-  ['json_2ehpp_3',['json.hpp',['../json_8hpp.html',1,'']]],
-  ['json_5ffwd_2ehpp_4',['json_fwd.hpp',['../json__fwd_8hpp.html',1,'']]]
+  ['easy_20creation_20of_20c_20classes_20from_20json_20and_20yaml_0',['ezconfig: Easy creation of C++ classes from json and yaml',['../index.html',1,'']]],
+  ['examples_1',['Examples',['../index.html#autotoc_md1',1,'']]],
+  ['explicit_20registration_2',['Explicit registration',['../index.html#autotoc_md6',1,'']]],
+  ['ezconfig_3a_20easy_20creation_20of_20c_20classes_20from_20json_20and_20yaml_3',['ezconfig: Easy creation of C++ classes from json and yaml',['../index.html',1,'']]],
+  ['ezconfig_3a_3ajson_3a_3adecodable_4',['Decodable',['../conceptezconfig_1_1json_1_1Decodable.html',1,'ezconfig::json']]],
+  ['ezconfig_3a_3ascopedenum_5',['ScopedEnum',['../conceptezconfig_1_1ScopedEnum.html',1,'ezconfig']]],
+  ['ezconfig_3a_3ayaml_3a_3adecodable_6',['Decodable',['../conceptezconfig_1_1yaml_1_1Decodable.html',1,'ezconfig::yaml']]]
 ];

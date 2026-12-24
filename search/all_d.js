@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['with_20macros_0',['with macros',['../index.html#autotoc_md5',1,'Register JSON types with macros'],['../index.html#autotoc_md3',1,'Register YAML types with macros']]]
+  ['of_20c_20classes_20from_20json_20and_20yaml_0',['ezconfig: Easy creation of C++ classes from json and yaml',['../index.html',1,'']]]
 ];

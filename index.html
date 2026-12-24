@@ -152,30 +152,13 @@ Examples</h1>
 <div class="line"><span class="keyword">const</span> <span class="keyword">auto</span> &amp; second = obj.at(<span class="stringliteral">&quot;key2&quot;</span>);</div>
 <div class="line">assert(first &amp;&amp; first-&gt;x == 1 &amp;&amp; first-&gt;y == 2);</div>
 <div class="line">assert(second &amp;&amp; second-&gt;x == 3 &amp;&amp; second-&gt;y == 4);</div>
-</div><!-- fragment --><h2><a class="anchor" id="autotoc_md2"></a>
-Register YAML types on first use</h2>
-<p>Include <code>&lt;<a class="el" href="yaml_8hpp.html" title="Yaml factory.">ezconfig/yaml.hpp</a>&gt;</code> and declare this function in the namespace of the base class, where every caller can see it.</p>
-<div class="fragment"><div class="line"><span class="keywordtype">void</span> register_types(<a class="code hl_class" href="classezconfig_1_1GeneralFactory.html">ezconfig::yaml::Factory&lt;MyBase&gt;</a> &amp; factory);</div>
-<div class="ttc" id="aclassezconfig_1_1GeneralFactory_html"><div class="ttname"><a href="classezconfig_1_1GeneralFactory.html">ezconfig::GeneralFactory</a></div><div class="ttdoc">A Factory creates objects in a class hierarchy.</div><div class="ttdef"><b>Definition</b> <a href="factory_8hpp_source.html#l00030">factory.hpp:31</a></div></div>
-</div><!-- fragment --><p>Define it after the <code><a class="el" href="structYAML_1_1convert.html">YAML::convert</a>&lt;MyDerived::Config&gt;</code> specialization shown below. Use this function in place of all three <a class="el" href="namespaceYAML.html" title="YAML forward declarations.">YAML</a> macros for that base.</p>
-<div class="fragment"><div class="line"><span class="keywordtype">void</span> register_types(<a class="code hl_class" href="classezconfig_1_1GeneralFactory.html">ezconfig::yaml::Factory&lt;MyBase&gt;</a> &amp; factory)</div>
-<div class="line">{</div>
-<div class="line">  ezconfig::yaml::AddTo&lt;MyDerived, MyDerived::Config&gt;(factory, <span class="stringliteral">&quot;!mytag&quot;</span>);</div>
-<div class="line">}</div>
-</div><!-- fragment --><p>The first <code>yaml::Create&lt;MyBase&gt;</code> or smart-pointer conversion builds the table. Later reads reuse it. Only register creators inside the function. For a separate set of tags, populate a local factory with <code>AddTo</code> and call <code>ezconfig::yaml::CreateFrom(factory, node)</code>.</p>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md2"></a>
+Register a derived class in its .cpp file</h1>
+<p>Place each registration at namespace scope after the converter for its input type. The base header needs no ezconfig declarations. Give the base a virtual destructor so a smart pointer can safely destroy derived objects.</p>
 <h2><a class="anchor" id="autotoc_md3"></a>
-Register YAML types with macros</h2>
-<p>Yaml conversion uses <a href="https://github.com/jbeder/yaml-cpp"><code>yaml-cpp</code></a>.</p>
-<div class="fragment"><div class="line"><span class="comment">// In the header file</span></div>
-<div class="line"><span class="preprocessor">#include &lt;<a class="code" href="yaml__fwd_8hpp.html">ezconfig/yaml_fwd.hpp</a>&gt;</span></div>
-<div class="line"><a class="code hl_define" href="yaml__fwd_8hpp.html#a697e0ed10b585a1cfdb27a03c1df555e">EZ_YAML_DECLARE</a>(MyBase);</div>
+YAML</h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;ezconfig/yaml.hpp&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><span class="comment">// In the implementation file</span></div>
-<div class="line"><span class="preprocessor">#include &lt;<a class="code" href="yaml_8hpp.html">ezconfig/yaml.hpp</a>&gt;</span></div>
-<div class="line"><a class="code hl_define" href="yaml_8hpp.html#a6d9b3b08a3a99b4712e518226fe75e45">EZ_YAML_DEFINE</a>(MyBase);</div>
-<div class="line"> </div>
-<div class="line"><span class="comment">// make Config struct parse-able from json</span></div>
-<div class="line"><span class="comment">// this can be automated with boost::hana</span></div>
 <div class="line"><span class="keyword">template</span>&lt;&gt;</div>
 <div class="line"><span class="keyword">struct </span><a class="code hl_struct" href="structYAML_1_1convert.html">YAML::convert</a>&lt;MyDerived::Config&gt;</div>
 <div class="line">{</div>
@@ -187,52 +170,44 @@ Register YAML types with macros</h2>
 <div class="line">  }</div>
 <div class="line">};</div>
 <div class="line"> </div>
-<div class="line"><span class="comment">// register a factory method with a tag via MyDerived::Config</span></div>
-<div class="line"><a class="code hl_define" href="yaml_8hpp.html#a077386cd667825e1df2a05f1c4e4c14a">EZ_YAML_REGISTER</a>(MyBase, <span class="stringliteral">&quot;!mytag&quot;</span>, MyDerived, MyDerived::Config);</div>
+<div class="line">EZ_YAML_REGISTER(MyBase, <span class="stringliteral">&quot;!mytag&quot;</span>, MyDerived, MyDerived::Config);</div>
 <div class="ttc" id="astructYAML_1_1convert_html"><div class="ttname"><a href="structYAML_1_1convert.html">YAML::convert</a></div><div class="ttdef"><b>Definition</b> <a href="stl__fwd_8hpp_source.html#l00018">stl_fwd.hpp:18</a></div></div>
-<div class="ttc" id="ayaml_8hpp_html"><div class="ttname"><a href="yaml_8hpp.html">yaml.hpp</a></div><div class="ttdoc">Yaml factory.</div></div>
-<div class="ttc" id="ayaml_8hpp_html_a077386cd667825e1df2a05f1c4e4c14a"><div class="ttname"><a href="yaml_8hpp.html#a077386cd667825e1df2a05f1c4e4c14a">EZ_YAML_REGISTER</a></div><div class="ttdeci">#define EZ_YAML_REGISTER(Base, tag, Derived,...)</div><div class="ttdoc">Register a conversion method with the global yaml factory.</div><div class="ttdef"><b>Definition</b> <a href="yaml_8hpp_source.html#l00053">yaml.hpp:53</a></div></div>
-<div class="ttc" id="ayaml_8hpp_html_a6d9b3b08a3a99b4712e518226fe75e45"><div class="ttname"><a href="yaml_8hpp.html#a6d9b3b08a3a99b4712e518226fe75e45">EZ_YAML_DEFINE</a></div><div class="ttdeci">#define EZ_YAML_DEFINE(Base)</div><div class="ttdoc">Define a global yaml factory for a base class.</div><div class="ttdef"><b>Definition</b> <a href="yaml_8hpp_source.html#l00029">yaml.hpp:29</a></div></div>
-<div class="ttc" id="ayaml__fwd_8hpp_html"><div class="ttname"><a href="yaml__fwd_8hpp.html">yaml_fwd.hpp</a></div><div class="ttdoc">Yaml factory forward declarations.</div></div>
-<div class="ttc" id="ayaml__fwd_8hpp_html_a697e0ed10b585a1cfdb27a03c1df555e"><div class="ttname"><a href="yaml__fwd_8hpp.html#a697e0ed10b585a1cfdb27a03c1df555e">EZ_YAML_DECLARE</a></div><div class="ttdeci">#define EZ_YAML_DECLARE(Base)</div><div class="ttdoc">Declare a global yaml factory for a base class.</div><div class="ttdef"><b>Definition</b> <a href="yaml__fwd_8hpp_source.html#l00057">yaml_fwd.hpp:57</a></div></div>
 </div><!-- fragment --><h2><a class="anchor" id="autotoc_md4"></a>
-Register JSON types on first use</h2>
-<p>Include <code>&lt;<a class="el" href="json_8hpp.html" title="Json factory.">ezconfig/json.hpp</a>&gt;</code> and declare this overload in the base class namespace, visible to every caller.</p>
-<div class="fragment"><div class="line"><span class="keywordtype">void</span> register_types(<a class="code hl_class" href="classezconfig_1_1GeneralFactory.html">ezconfig::json::Factory&lt;MyBase&gt;</a> &amp; factory);</div>
-</div><!-- fragment --><p>Define it after the <code>from_json</code> function shown below. Use it in place of the three JSON macros for that base.</p>
-<div class="fragment"><div class="line"><span class="keywordtype">void</span> register_types(<a class="code hl_class" href="classezconfig_1_1GeneralFactory.html">ezconfig::json::Factory&lt;MyBase&gt;</a> &amp; factory)</div>
-<div class="line">{</div>
-<div class="line">  ezconfig::json::AddTo&lt;MyDerived, MyDerived::Config&gt;(factory, <span class="stringliteral">&quot;mytag&quot;</span>);</div>
-<div class="line">}</div>
-</div><!-- fragment --><p>The first JSON read builds its own table, independent of <a class="el" href="namespaceYAML.html" title="YAML forward declarations.">YAML</a>. To choose tags for a single read, populate a local factory with <code>AddTo</code> and call <code>ezconfig::json::CreateFrom(factory, value)</code>.</p>
-<h2><a class="anchor" id="autotoc_md5"></a>
-Register JSON types with macros</h2>
-<p>Json conversion uses <a href="https://github.com/nlohmann/json"><code>nlohmann_json</code></a>.</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="json__fwd_8hpp.html">ezconfig/json_fwd.hpp</a>&gt;</span></div>
+JSON</h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;ezconfig/json.hpp&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><span class="comment">// In the header file</span></div>
-<div class="line"><a class="code hl_define" href="json__fwd_8hpp.html#afdc4f8a0861513c0d2c09ef2ea80c604">EZ_JSON_DECLARE</a>(MyBase);</div>
-<div class="line"> </div>
-<div class="line"><span class="comment">// In the implementation file</span></div>
-<div class="line"><span class="preprocessor">#include &lt;<a class="code" href="json_8hpp.html">ezconfig/json.hpp</a>&gt;</span></div>
-<div class="line"><a class="code hl_define" href="json_8hpp.html#a5e118d419adbe6370d0f37591c63e3f8">EZ_JSON_DEFINE</a>(MyBase);</div>
-<div class="line"> </div>
-<div class="line"><span class="comment">// make Config struct parse-able from json</span></div>
-<div class="line"><span class="comment">// this can be automated with boost::hana</span></div>
 <div class="line"><span class="keywordtype">void</span> from_json(<span class="keyword">const</span> nlohmann::json &amp; j, MyDerived::Config &amp; p)</div>
 <div class="line">{</div>
 <div class="line">  p.x = j.at(<span class="stringliteral">&quot;x&quot;</span>).get&lt;<span class="keywordtype">int</span>&gt;();</div>
 <div class="line">  p.y = j.at(<span class="stringliteral">&quot;y&quot;</span>).get&lt;<span class="keywordtype">int</span>&gt;();</div>
 <div class="line">}</div>
 <div class="line"> </div>
-<div class="line"><span class="comment">// register a factory method with a tag via MyDerived::Config</span></div>
-<div class="line"><a class="code hl_define" href="json_8hpp.html#a45115e4b1d83052e94f26a982e44639a">EZ_JSON_REGISTER</a>(MyBase, <span class="stringliteral">&quot;mytag&quot;</span>, MyDerived, MyDerived::Config);</div>
-<div class="ttc" id="ajson_8hpp_html"><div class="ttname"><a href="json_8hpp.html">json.hpp</a></div><div class="ttdoc">Json factory.</div></div>
-<div class="ttc" id="ajson_8hpp_html_a45115e4b1d83052e94f26a982e44639a"><div class="ttname"><a href="json_8hpp.html#a45115e4b1d83052e94f26a982e44639a">EZ_JSON_REGISTER</a></div><div class="ttdeci">#define EZ_JSON_REGISTER(Base, tag, Derived,...)</div><div class="ttdoc">Register a tagged conversion with a json factory.</div><div class="ttdef"><b>Definition</b> <a href="json_8hpp_source.html#l00053">json.hpp:53</a></div></div>
-<div class="ttc" id="ajson_8hpp_html_a5e118d419adbe6370d0f37591c63e3f8"><div class="ttname"><a href="json_8hpp.html#a5e118d419adbe6370d0f37591c63e3f8">EZ_JSON_DEFINE</a></div><div class="ttdeci">#define EZ_JSON_DEFINE(Base)</div><div class="ttdoc">Define a global json factory for a base class.</div><div class="ttdef"><b>Definition</b> <a href="json_8hpp_source.html#l00029">json.hpp:29</a></div></div>
-<div class="ttc" id="ajson__fwd_8hpp_html"><div class="ttname"><a href="json__fwd_8hpp.html">json_fwd.hpp</a></div><div class="ttdoc">Json factory forward declarations.</div></div>
-<div class="ttc" id="ajson__fwd_8hpp_html_afdc4f8a0861513c0d2c09ef2ea80c604"><div class="ttname"><a href="json__fwd_8hpp.html#afdc4f8a0861513c0d2c09ef2ea80c604">EZ_JSON_DECLARE</a></div><div class="ttdeci">#define EZ_JSON_DECLARE(Base)</div><div class="ttdoc">Declare a json factory for a base class.</div><div class="ttdef"><b>Definition</b> <a href="json__fwd_8hpp_source.html#l00050">json_fwd.hpp:50</a></div></div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md6"></a>
+<div class="line">EZ_JSON_REGISTER(MyBase, <span class="stringliteral">&quot;mytag&quot;</span>, MyDerived, MyDerived::Config);</div>
+</div><!-- fragment --><p>Omit the fourth argument if the derived class itself can be decoded. Include the corresponding ezconfig header at the read site too.</p>
+<h2><a class="anchor" id="autotoc_md5"></a>
+Initialization and linking</h2>
+<p>The macros add creators during static initialization. Use each tag once per base and format. A duplicate or invalid registration throws during startup and terminates the program. Read configurations after startup, since initialization order across translation units is unspecified.</p>
+<p>Compile registration sources directly into the executable or use an object library. A static linker can skip archive members that only register types. To include every registration in a static library with CMake 3.24 or newer, link it like this.</p>
+<div class="fragment"><div class="line">target_link_libraries(app PRIVATE &quot;$&lt;LINK_LIBRARY:WHOLE_ARCHIVE,my_types&gt;&quot;)</div>
+</div><!-- fragment --><h2><a class="anchor" id="autotoc_md6"></a>
+Explicit registration</h2>
+<p>For control over initialization, replace the macros for a base and format with a function in the base class namespace. Declare it in a header visible to every reader and define it once after the converters.</p>
+<div class="fragment"><div class="line"><span class="comment">// Header</span></div>
+<div class="line"><span class="keywordtype">void</span> register_types(<a class="code hl_class" href="classezconfig_1_1GeneralFactory.html">ezconfig::yaml::Factory&lt;MyBase&gt;</a> &amp; factory);</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// Implementation</span></div>
+<div class="line"><span class="keywordtype">void</span> register_types(<a class="code hl_class" href="classezconfig_1_1GeneralFactory.html">ezconfig::yaml::Factory&lt;MyBase&gt;</a> &amp; factory)</div>
+<div class="line">{</div>
+<div class="line">  ezconfig::yaml::AddTo&lt;MyDerived, MyDerived::Config&gt;(factory, <span class="stringliteral">&quot;!mytag&quot;</span>);</div>
+<div class="line">}</div>
+<div class="ttc" id="aclassezconfig_1_1GeneralFactory_html"><div class="ttname"><a href="classezconfig_1_1GeneralFactory.html">ezconfig::GeneralFactory</a></div><div class="ttdoc">A Factory creates objects in a class hierarchy.</div><div class="ttdef"><b>Definition</b> <a href="factory_8hpp_source.html#l00033">factory.hpp:34</a></div></div>
+</div><!-- fragment --><p>The first read calls this function. Later reads reuse the table. If the function throws, the next read retries with an empty table. Use the same pattern with <code>ezconfig::json::Factory</code> and <code>ezconfig::json::AddTo</code> for JSON. Choose one registration style per base and format.</p>
+<p>For a separate set of tags, populate a local factory and pass it to <code>CreateFrom</code>. Nested smart-pointer conversions use their default tables.</p>
+<h1><a class="anchor" id="autotoc_md7"></a>
+Migrating from 0.1 to 0.2.0</h1>
+<p>Keep existing <code>EZ_YAML_REGISTER</code> and <code>EZ_JSON_REGISTER</code> calls, tags, and read calls. Remove the corresponding <code>DECLARE</code> and <code>DEFINE</code> macros. Replace <code>yaml_fwd.hpp</code> and <code>json_fwd.hpp</code> with the full format headers at registration and read sites. Check static library linking as described above. Rebuild consumers with <code>find_package(ezconfig 0.2 CONFIG REQUIRED)</code>.</p>
+<p>For manual registration, replace <code>yaml::Add</code> and <code>json::Add</code> with <code>AddTo</code> and pass the factory explicitly. Replace <code>EZ_FACTORY_*</code>, <code>EZ_GLOBAL_*</code>, and <code>gInstance</code> with a local factory or a <a href="tests/registration.cpp">named accessor</a>. The old factory traits, <code>global.hpp</code>, and <code>macro.hpp</code> are removed. <code>ManyFactory</code> now returns a vector of pointers. Use <code>Factory</code> for one result.</p>
+<h1><a class="anchor" id="autotoc_md8"></a>
 TODOs</h1>
 <ul class="check">
 <li class="checked">Extra yaml types decode</li>

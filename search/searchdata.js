@@ -1,39 +1,33 @@
 var indexSectionsWithContent =
 {
-  0: "acefghjmortuvwy",
-  1: "acghv",
-  2: "y",
-  3: "fgjy",
-  4: "acg",
-  5: "fm",
-  6: "e",
-  7: "acefjoy",
-  8: "e"
+  0: "012acdefgijlmortvy",
+  1: "acgv",
+  2: "f",
+  3: "ac",
+  4: "fm",
+  5: "acefjoy",
+  6: "e"
 };
 
 var indexSectionNames =
 {
   0: "all",
   1: "classes",
-  2: "namespaces",
-  3: "files",
-  4: "functions",
-  5: "typedefs",
-  6: "defines",
-  7: "pages",
-  8: "concepts"
+  2: "files",
+  3: "functions",
+  4: "typedefs",
+  5: "pages",
+  6: "concepts"
 };
 
 var indexSectionLabels =
 {
   0: "All",
   1: "Classes",
-  2: "Namespaces",
-  3: "Files",
-  4: "Functions",
-  5: "Typedefs",
-  6: "Macros",
-  7: "Pages",
-  8: "Concepts"
+  2: "Files",
+  3: "Functions",
+  4: "Typedefs",
+  5: "Pages",
+  6: "Concepts"
 };
 

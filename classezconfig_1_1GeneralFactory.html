@@ -99,7 +99,6 @@ $(function(){ initResizable(false); });
   <div class="summary">
 <a href="#pub-types">Public Types</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
-<a href="#pro-attribs">Protected Attributes</a> &#124;
 <a href="classezconfig_1_1GeneralFactory-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">ezconfig::GeneralFactory&lt; many, Base, Args &gt; Class Template Reference</div></div>
 </div><!--header-->
@@ -122,14 +121,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:af9237e090c2d1ea0e05ed8141f04aa76" id="r_af9237e090c2d1ea0e05ed8141f04aa76"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af9237e090c2d1ea0e05ed8141f04aa76">add</a> (const std::string &amp;tag, GeneratorT factory)</td></tr>
 <tr class="memdesc:af9237e090c2d1ea0e05ed8141f04aa76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a factory method to the factory.  <br /></td></tr>
 <tr class="separator:af9237e090c2d1ea0e05ed8141f04aa76"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa439d37717aedcabd066bb98e935218b" id="r_aa439d37717aedcabd066bb98e935218b"><td class="memItemLeft" align="right" valign="top">OutputT&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa439d37717aedcabd066bb98e935218b">create</a> (const std::string &amp;tag, auto &amp;&amp;... args)</td></tr>
-<tr class="memdesc:aa439d37717aedcabd066bb98e935218b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create an object.  <br /></td></tr>
-<tr class="separator:aa439d37717aedcabd066bb98e935218b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
-Protected Attributes</h2></td></tr>
-<tr class="memitem:aff86a46344e52488c014825169f7e173" id="r_aff86a46344e52488c014825169f7e173"><td class="memItemLeft" align="right" valign="top">std::map&lt; std::string, GeneratorT &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff86a46344e52488c014825169f7e173">m_tags</a></td></tr>
-<tr class="separator:aff86a46344e52488c014825169f7e173"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4dd2f5c95dca6e5e7e354b5ec2277a40" id="r_a4dd2f5c95dca6e5e7e354b5ec2277a40"><td class="memItemLeft" align="right" valign="top">OutputT&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4dd2f5c95dca6e5e7e354b5ec2277a40">create</a> (const std::string &amp;tag, auto &amp;&amp;... args) const</td></tr>
+<tr class="memdesc:a4dd2f5c95dca6e5e7e354b5ec2277a40"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create an object.  <br /></td></tr>
+<tr class="separator:a4dd2f5c95dca6e5e7e354b5ec2277a40"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;bool many, typename Base, typename... Args&gt;<br />
@@ -143,7 +137,7 @@ class ezconfig::GeneralFactory&lt; many, Base, Args &gt;</div><p>A Factory creat
 </dl>
 <p>If many = false, then the factory is (Args...) -&gt; std::unique_ptr&lt;Base&gt; If many = true, then the factory is (Args...) -&gt; std::vector&lt;std::unique_ptr&lt;Base&gt;&gt; </p>
 
-<p class="definition">Definition at line <a class="el" href="factory_8hpp_source.html#l00030">30</a> of file <a class="el" href="factory_8hpp_source.html">factory.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="factory_8hpp_source.html#l00033">33</a> of file <a class="el" href="factory_8hpp_source.html">factory.hpp</a>.</p>
 </div><h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="af0302cff5a86c125641e20234b3efddd" name="af0302cff5a86c125641e20234b3efddd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af0302cff5a86c125641e20234b3efddd">&#9670;&#160;</a></span>GeneratorT</h2>
@@ -159,7 +153,7 @@ template&lt;bool many, typename Base , typename... Args&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="factory_8hpp_source.html#l00034">34</a> of file <a class="el" href="factory_8hpp_source.html">factory.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="factory_8hpp_source.html#l00037">37</a> of file <a class="el" href="factory_8hpp_source.html">factory.hpp</a>.</p>
 
 </div>
 </div>
@@ -177,7 +171,7 @@ template&lt;bool many, typename Base , typename... Args&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="factory_8hpp_source.html#l00033">33</a> of file <a class="el" href="factory_8hpp_source.html">factory.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="factory_8hpp_source.html#l00036">36</a> of file <a class="el" href="factory_8hpp_source.html">factory.hpp</a>.</p>
 
 </div>
 </div>
@@ -220,12 +214,12 @@ template&lt;bool many, typename Base , typename... Args&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="factory_8hpp_source.html#l00042">42</a> of file <a class="el" href="factory_8hpp_source.html">factory.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="factory_8hpp_source.html#l00045">45</a> of file <a class="el" href="factory_8hpp_source.html">factory.hpp</a>.</p>
 
 </div>
 </div>
-<a id="aa439d37717aedcabd066bb98e935218b" name="aa439d37717aedcabd066bb98e935218b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa439d37717aedcabd066bb98e935218b">&#9670;&#160;</a></span>create()</h2>
+<a id="a4dd2f5c95dca6e5e7e354b5ec2277a40" name="a4dd2f5c95dca6e5e7e354b5ec2277a40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4dd2f5c95dca6e5e7e354b5ec2277a40">&#9670;&#160;</a></span>create()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -243,7 +237,7 @@ template&lt;bool many, typename Base , typename... Args&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">auto &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span>&#160;)</td>
+          <td class="paramtype">auto &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span>&#160;) const</td>
         </tr>
       </table>
   </td>
@@ -255,34 +249,7 @@ template&lt;bool many, typename Base , typename... Args&gt; </div>
 
 <p>Create an object. </p>
 
-<p class="definition">Definition at line <a class="el" href="factory_8hpp_source.html#l00051">51</a> of file <a class="el" href="factory_8hpp_source.html">factory.hpp</a>.</p>
-
-</div>
-</div>
-<h2 class="groupheader">Member Data Documentation</h2>
-<a id="aff86a46344e52488c014825169f7e173" name="aff86a46344e52488c014825169f7e173"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aff86a46344e52488c014825169f7e173">&#9670;&#160;</a></span>m_tags</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;bool many, typename Base , typename... Args&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::map&lt;std::string, GeneratorT&gt; <a class="el" href="classezconfig_1_1GeneralFactory.html">ezconfig::GeneralFactory</a>&lt; many, Base, Args &gt;::m_tags</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="factory_8hpp_source.html#l00069">69</a> of file <a class="el" href="factory_8hpp_source.html">factory.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="factory_8hpp_source.html#l00055">55</a> of file <a class="el" href="factory_8hpp_source.html">factory.hpp</a>.</p>
 
 </div>
 </div>

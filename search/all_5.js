@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['has_5ffactory_0',['has_factory',['../structezconfig_1_1has__factory.html',1,'ezconfig']]]
+  ['derived_20class_20in_20its_20cpp_20file_0',['Register a derived class in its .cpp file',['../index.html#autotoc_md2',1,'']]]
 ];
