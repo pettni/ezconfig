@@ -103,7 +103,7 @@ $(function(){ initResizable(false); });
 </div><!--header-->
 <div class="contents">
 
-<p>Decode a fixed-size Eigen vector from yaml.  
+<p>Decode an Eigen vector or matrix from YAML.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="eigen__fwd_8hpp_source.html">eigen_fwd.hpp</a>&gt;</code></p>
@@ -115,10 +115,10 @@ Static Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T, int Rows, int Cols, int Opts&gt;<br />
-struct YAML::convert&lt; Eigen::Matrix&lt; T, Rows, Cols, Opts &gt; &gt;</div><p>Decode a fixed-size Eigen vector from yaml. </p>
-<p>The YAML representation is a list, e.g. "[1, 2, 3]", or, for vectors of size at most 3, a dictionary like "{x: 1, y: 2, z: 3}". </p>
+struct YAML::convert&lt; Eigen::Matrix&lt; T, Rows, Cols, Opts &gt; &gt;</div><p>Decode an Eigen vector or matrix from YAML. </p>
+<p>A matrix is a sequence of rows. A column vector is a list, e.g. "[1, 2, 3]", or, for vectors of size at most 3, a dictionary like "{x: 1, y: 2, z: 3}". </p>
 
-<p class="definition">Definition at line <a class="el" href="eigen__fwd_8hpp_source.html#l00024">24</a> of file <a class="el" href="eigen__fwd_8hpp_source.html">eigen_fwd.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eigen__fwd_8hpp_source.html#l00020">20</a> of file <a class="el" href="eigen__fwd_8hpp_source.html">eigen_fwd.hpp</a>.</p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a662c8740301a650115f15844aa8521bf" name="a662c8740301a650115f15844aa8521bf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a662c8740301a650115f15844aa8521bf">&#9670;&#160;</a></span>decode()</h2>
@@ -132,7 +132,7 @@ template&lt;typename T , int Rows, int Cols, int Opts&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool <a class="el" href="structYAML_1_1convert.html">YAML::convert</a>&lt; Eigen::Matrix&lt; T, Rows, Cols, Opts &gt; &gt;::decode </td>
+          <td class="memname">bool YAML::convert&lt; Eigen::Matrix&lt; T, Rows, Cols, Opts &gt; &gt;::decode </td>
           <td>(</td>
           <td class="paramtype">const Node &amp;</td>          <td class="paramname"><span class="paramname"><em>yaml</em></span>, </td>
         </tr>
@@ -149,7 +149,7 @@ template&lt;typename T , int Rows, int Cols, int Opts&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="eigen_8hpp_source.html#l00015">15</a> of file <a class="el" href="eigen_8hpp_source.html">eigen.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="eigen_8hpp_source.html#l00017">17</a> of file <a class="el" href="eigen_8hpp_source.html">eigen.hpp</a>.</p>
 
 </div>
 </div>

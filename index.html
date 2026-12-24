@@ -160,7 +160,7 @@ YAML</h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;ezconfig/yaml.hpp&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">template</span>&lt;&gt;</div>
-<div class="line"><span class="keyword">struct </span><a class="code hl_struct" href="structYAML_1_1convert.html">YAML::convert</a>&lt;MyDerived::Config&gt;</div>
+<div class="line"><span class="keyword">struct </span>YAML::convert&lt;MyDerived::Config&gt;</div>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">static</span> <span class="keywordtype">bool</span> decode(<span class="keyword">const</span> YAML::Node &amp; yaml, MyDerived::Config &amp; obj)</div>
 <div class="line">  {</div>
@@ -171,7 +171,6 @@ YAML</h2>
 <div class="line">};</div>
 <div class="line"> </div>
 <div class="line">EZ_YAML_REGISTER(MyBase, <span class="stringliteral">&quot;!mytag&quot;</span>, MyDerived, MyDerived::Config);</div>
-<div class="ttc" id="astructYAML_1_1convert_html"><div class="ttname"><a href="structYAML_1_1convert.html">YAML::convert</a></div><div class="ttdef"><b>Definition</b> <a href="stl__fwd_8hpp_source.html#l00020">stl_fwd.hpp:20</a></div></div>
 </div><!-- fragment --><h2><a class="anchor" id="autotoc_md4"></a>
 JSON</h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;ezconfig/json.hpp&gt;</span></div>
