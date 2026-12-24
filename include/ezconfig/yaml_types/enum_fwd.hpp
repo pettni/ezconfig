@@ -7,7 +7,7 @@
 namespace ezconfig {
 
 template<typename T>
-concept ScopedEnum = requires { std::is_enum_v<T> && !std::is_convertible_v<T, std::underlying_type_t<T>>; };
+concept ScopedEnum = std::is_enum_v<T> && !std::is_convertible_v<T, std::underlying_type_t<T>>;
 
 }  // namespace ezconfig
 
