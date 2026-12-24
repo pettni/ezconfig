@@ -4,6 +4,8 @@
 
 #include <type_traits>
 
+#include "detail/convert_fwd.hpp"
+
 namespace ezconfig {
 
 template<typename T>
@@ -12,12 +14,6 @@ concept ScopedEnum = std::is_enum_v<T> && !std::is_convertible_v<T, std::underly
 }  // namespace ezconfig
 
 namespace YAML {
-
-// forward declarations
-template<typename T>
-struct convert;
-
-class Node;
 
 /**
  * @brief Decode an enum from yaml.

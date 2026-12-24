@@ -4,6 +4,7 @@
 
 #include <charconv>
 #include <limits>
+#include <string>
 #include <string_view>
 
 #include <yaml-cpp/yaml.h>

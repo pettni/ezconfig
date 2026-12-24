@@ -6,6 +6,8 @@
 
 #include <boost/hana/concept/struct.hpp>
 
+#include "detail/convert_fwd.hpp"
+
 namespace ezconfig {
 
 /**
@@ -38,12 +40,6 @@ struct variant_hana_maps
 }  // namespace ezconfig
 
 namespace YAML {
-
-// forward declarations
-template<typename T>
-struct convert;
-
-class Node;
 
 /**
  * @brief Decode a boost::hana struct from yaml.

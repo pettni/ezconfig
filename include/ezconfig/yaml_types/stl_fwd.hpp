@@ -5,21 +5,12 @@
 #include <chrono>
 #include <cstdint>
 #include <filesystem>
-#include <map>
 #include <optional>
 #include <unordered_map>
-#include <variant>
-#include <vector>
 
-#include "../meta.hpp"
+#include "detail/convert_fwd.hpp"
 
 namespace YAML {
-
-// forward declarations
-template<typename T>
-struct convert;
-
-class Node;
 
 /**
  * @brief Convert std::optional<> to/from yaml

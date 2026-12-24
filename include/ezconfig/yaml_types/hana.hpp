@@ -2,10 +2,13 @@
 
 #pragma once
 
+#include <type_traits>
+
 #include <boost/hana/at_key.hpp>
+#include <boost/hana/first.hpp>
 #include <boost/hana/for_each.hpp>
 #include <boost/hana/keys.hpp>
-#include <boost/hana/map.hpp>
+#include <boost/hana/second.hpp>
 #include <yaml-cpp/yaml.h>
 
 #include "hana_fwd.hpp"

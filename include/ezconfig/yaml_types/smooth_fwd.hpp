@@ -7,13 +7,9 @@
 #include <smooth/so2.hpp>
 #include <smooth/so3.hpp>
 
+#include "detail/convert_fwd.hpp"
+
 namespace YAML {
-
-// forward declarations
-template<typename T>
-struct convert;
-
-class Node;
 
 /**
  * @brief Decode so2 from yaml.
@@ -63,7 +59,7 @@ struct convert<smooth::SE2<T>>
 };
 
 /**
- * @brief Decode an enum from yaml.
+ * @brief Decode an SO3 rotation from YAML.
  *
  * Supported formats: same as Eigen quaternion.
  */
@@ -88,7 +84,7 @@ struct convert<smooth::SO3<T>>
  *   y: <floating>
  *   z: <floating>
  *   qw: <floating>
- *   qz: <floating>
+ *   qx: <floating>
  *   qy: <floating>
  *   qz: <floating>
  */
