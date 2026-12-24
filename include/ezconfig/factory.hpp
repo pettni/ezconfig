@@ -11,8 +11,11 @@
 #include <map>
 #include <memory>
 #include <sstream>
-
-#include "global.hpp"
+#include <stdexcept>
+#include <string>
+#include <type_traits>
+#include <utility>
+#include <vector>
 
 namespace ezconfig {
 
@@ -41,14 +44,15 @@ public:
    */
   void add(const std::string & tag, GeneratorT factory)
   {
-    if (m_tags.contains(tag)) { throw std::logic_error("Tag '" + tag + "' already present"); }
-    m_tags[tag] = std::move(factory);
+    if (!m_tags.try_emplace(tag, std::move(factory)).second) {
+      throw std::logic_error("Tag '" + tag + "' already present");
+    }
   }
 
   /**
    * @brief Create an object.
    */
-  OutputT create(const std::string & tag, auto &&... args)
+  OutputT create(const std::string & tag, auto &&... args) const
   {
     if (auto it = m_tags.find(tag); it != m_tags.end()) {
       return std::invoke(it->second, std::forward<decltype(args)>(args)...);
@@ -65,7 +69,7 @@ public:
     }
   }
 
-protected:
+private:
   std::map<std::string, GeneratorT> m_tags;
 };
 
@@ -79,47 +83,6 @@ using Factory = GeneralFactory<false, Base, Args...>;
  * @brief A factory that creates a vector of instances.
  */
 template<typename Base, typename... Args>
-using ManyFactory = GeneralFactory<false, Base, Args...>;
-
-/// @brief Type trait that marks existing factories.
-template<bool many, typename Base, typename... Args>
-struct has_factory : public std::false_type
-{};
-
-/// @brief Concept that identifies existing factories.
-template<typename Base, typename... Args>
-concept Constructible = requires { has_factory<false, Base, Args...>::value == true; };
-
-/// @brief Concept that identifies existing factories.
-template<typename Base, typename... Args>
-concept ManyConstructible = requires { has_factory<true, Base, Args...>::value == true; };
-
-/// @brief Declare a global factory instance.
-#define EZ_GENERAL_FACTORY_DECLARE(many, Base, ...)                                           \
-  EZ_GLOBAL_DECLARE(ezconfig::GeneralFactory<many, Base __VA_OPT__(, ) __VA_ARGS__>);         \
-  template<>                                                                                  \
-  struct ezconfig::has_factory<many, Base __VA_OPT__(, ) __VA_ARGS__> : public std::true_type \
-  {}
-
-/// @brief Define a global factory instance.
-#define EZ_GENERAL_FACTORY_DEFINE(many, Base, ...) \
-  EZ_GLOBAL_DEFINE(ezconfig::GeneralFactory<many, Base __VA_OPT__(, ) __VA_ARGS__>)
-
-/// @brief Retrieve the global factory instance.
-#define EZ_GENERAL_FACTORY_INSTANCE(many, Base, ...) \
-  EZ_GLOBAL_INSTANCE(ezconfig::GeneralFactory<many, Base __VA_OPT__(, ) __VA_ARGS__>)
-
-/// @brief Register a tag and creator method in the global factory instance.
-#define EZ_GENERAL_FACTORY_REGISTER(many, tag, creator, Base, ...)         \
-  EZ_STATIC_INVOKE(                                                        \
-    &ezconfig::GeneralFactory<many, Base __VA_OPT__(, ) __VA_ARGS__>::add, \
-    EZ_GENERAL_FACTORY_INSTANCE(many, Base, __VA_ARGS__),                  \
-    tag,                                                                   \
-    creator)
-
-#define EZ_FACTORY_DECLARE(Base, ...) EZ_GENERAL_FACTORY_DECLARE(false, Base, __VA_ARGS__)
-#define EZ_FACTORY_DEFINE(Base, ...) EZ_GENERAL_FACTORY_DEFINE(false, Base, __VA_ARGS__)
-#define EZ_FACTORY_INSTANCE(Base, ...) EZ_GENERAL_FACTORY_INSTANCE(false, Base, __VA_ARGS__)
-#define EZ_FACTORY_REGISTER(tag, creator, Base, ...) EZ_GENERAL_FACTORY_REGISTER(false, tag, creator, Base, __VA_ARGS__)
+using ManyFactory = GeneralFactory<true, Base, Args...>;
 
 }  // namespace ezconfig

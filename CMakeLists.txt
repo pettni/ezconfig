@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.15)
-project(ezconfig VERSION 0.1)
+project(ezconfig VERSION 0.2.0)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
@@ -11,6 +11,7 @@ option(BUILD_TESTS "Build the tests." OFF)
 # ---------------------------------------------------------------------------------------
 
 add_library(ezconfig INTERFACE)
+target_compile_features(ezconfig INTERFACE cxx_std_20)
 target_include_directories(
   ezconfig INTERFACE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
                      $<INSTALL_INTERFACE:include>
@@ -59,14 +60,14 @@ configure_package_config_file(
 
 # Generate VERSION file
 write_basic_package_version_file(
-  ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Version.cmake
-  VERSION ${PACKAGE_VERSION}
-  COMPATIBILITY SameMajorVersion
+  ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake
+  VERSION ${PROJECT_VERSION}
+  COMPATIBILITY SameMinorVersion
 )
 
 # Install CONFIG and VERSION files
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake
-              ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Version.cmake
+              ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake
         DESTINATION ${EXPORT_DEST_DIR}
 )
 

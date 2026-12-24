@@ -16,8 +16,8 @@ public:
   virtual std::string id() = 0;
 };
 
-EZ_JSON_DECLARE(TBase);
-EZ_JSON_DEFINE(TBase);
+struct Unregistered {};
+static_assert(!json::Registered<Unregistered>);
 
 class TDerived1 : public TBase
 {
@@ -55,12 +55,18 @@ void from_json(const nlohmann::json & j, TDerived3 & p)
   j.at("y").get_to(p.y);
 }
 
-EZ_JSON_REGISTER(TBase, "d1", TDerived1, std::string);
-EZ_JSON_REGISTER(TBase, "d2", TDerived2, int);
-EZ_JSON_REGISTER(TBase, "d3", TDerived3);
+void register_types(json::Factory<TBase> & f)
+{
+  json::AddTo<TDerived1, std::string>(f, "d1");
+  json::AddTo<TDerived2, int>(f, "d2");
+  json::AddTo<TDerived3>(f, "d3");
+  f.add("hello", [](const nlohmann::json &) { return std::unique_ptr<TBase>{}; });
+}
 
-EZ_FACTORY_REGISTER(
-  "hello", [](const nlohmann::json &) { return std::unique_ptr<TBase>{}; }, TBase, const nlohmann::json &);
+TEST_CASE("JsonCustomCreator")
+{
+  REQUIRE_FALSE(json::Create<TBase>({{"hello", nullptr}}));
+}
 
 namespace json_registration {
 

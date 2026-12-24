@@ -73,45 +73,26 @@ assert(first && first->x == 1 && first->y == 2);
 assert(second && second->x == 3 && second->y == 4);
 ```
 
-### Register YAML types on first use
+## Register types on first use
 
-Include `<ezconfig/yaml.hpp>` and declare this function in the namespace of
-the base class, where every caller can see it.
-
-```cpp
-void register_types(ezconfig::yaml::Factory<MyBase> & factory);
-```
-
-Define it after the `YAML::convert<MyDerived::Config>` specialization shown
-below. Use this function in place of all three YAML macros for that base.
+Declare one `register_types` overload per format in the namespace of the
+base class. Put the declarations in a header visible to every reader.
+Include only the formats you use.
 
 ```cpp
-void register_types(ezconfig::yaml::Factory<MyBase> & factory)
-{
-  ezconfig::yaml::AddTo<MyDerived, MyDerived::Config>(factory, "!mytag");
-}
-```
-
-The first `yaml::Create<MyBase>` or smart-pointer conversion builds the
-table. Later reads reuse it. Only register creators inside the function.
-For a separate set of tags, populate a local factory with `AddTo` and call
-`ezconfig::yaml::CreateFrom(factory, node)`.
-
-### Register YAML types with macros
-
-Yaml conversion uses [`yaml-cpp`][yamlcpp-link].
-
-```cpp
-// In the header file
-#include <ezconfig/yaml_fwd.hpp>
-EZ_YAML_DECLARE(MyBase);
-
-// In the implementation file
 #include <ezconfig/yaml.hpp>
-EZ_YAML_DEFINE(MyBase);
+#include <ezconfig/json.hpp>
 
-// make Config struct parse-able from json
-// this can be automated with boost::hana
+void register_types(ezconfig::yaml::Factory<MyBase> & factory);
+void register_types(ezconfig::json::Factory<MyBase> & factory);
+```
+
+Define each function in one implementation file, after its converters.
+Derived classes can stay private to that file.
+
+### YAML
+
+```cpp
 template<>
 struct YAML::convert<MyDerived::Config>
 {
@@ -123,58 +104,63 @@ struct YAML::convert<MyDerived::Config>
   }
 };
 
-// register a factory method with a tag via MyDerived::Config
-EZ_YAML_REGISTER(MyBase, "!mytag", MyDerived, MyDerived::Config);
-```
-
-### Register JSON types on first use
-
-Include `<ezconfig/json.hpp>` and declare this overload in the base class
-namespace, visible to every caller.
-
-```cpp
-void register_types(ezconfig::json::Factory<MyBase> & factory);
-```
-
-Define it after the `from_json` function shown below. Use it in place of
-the three JSON macros for that base.
-
-```cpp
-void register_types(ezconfig::json::Factory<MyBase> & factory)
+void register_types(ezconfig::yaml::Factory<MyBase> & factory)
 {
-  ezconfig::json::AddTo<MyDerived, MyDerived::Config>(factory, "mytag");
+  ezconfig::yaml::AddTo<MyDerived, MyDerived::Config>(factory, "!mytag");
 }
 ```
 
-The first JSON read builds its own table, independent of YAML. To choose
-tags for a single read, populate a local factory with `AddTo` and call
-`ezconfig::json::CreateFrom(factory, value)`.
-
-### Register JSON types with macros
-
-Json conversion uses [`nlohmann_json`][nlohjson-link].
+### JSON
 
 ```cpp
-#include <ezconfig/json_fwd.hpp>
-
-// In the header file
-EZ_JSON_DECLARE(MyBase);
-
-// In the implementation file
-#include <ezconfig/json.hpp>
-EZ_JSON_DEFINE(MyBase);
-
-// make Config struct parse-able from json
-// this can be automated with boost::hana
 void from_json(const nlohmann::json & j, MyDerived::Config & p)
 {
   p.x = j.at("x").get<int>();
   p.y = j.at("y").get<int>();
 }
 
-// register a factory method with a tag via MyDerived::Config
-EZ_JSON_REGISTER(MyBase, "mytag", MyDerived, MyDerived::Config);
+void register_types(ezconfig::json::Factory<MyBase> & factory)
+{
+  ezconfig::json::AddTo<MyDerived, MyDerived::Config>(factory, "mytag");
+}
 ```
+
+The first `Create<MyBase>` or smart-pointer conversion builds the table
+for that base and format. Later reads reuse it. Only install creators in
+`register_types`. Calling `Create` for the same table during initialization
+would recursively enter the initializer. If registration throws, the next
+read retries with an empty table.
+
+Omit the second template argument to `AddTo` when the parser can decode
+the derived type directly. For a custom constructor, use `factory.add(tag,
+creator)`. To choose a separate set of tags for a read, populate a local
+factory and pass it to `CreateFrom`. Nested smart-pointer conversions
+still use their own default tables.
+
+## Migrating from 0.1 to 0.2.0
+
+Existing YAML tags, JSON keys, and read calls stay the same. Rebuild all
+consumers together. Update versioned CMake requests to
+`find_package(ezconfig 0.2 CONFIG REQUIRED)`.
+
+| 0.1 | 0.2.0 |
+| --- | --- |
+| `yaml_fwd.hpp` or `json_fwd.hpp` | Include `ezconfig/yaml.hpp` or `ezconfig/json.hpp`. |
+| `EZ_YAML_DECLARE(MyBase)` | Declare `void register_types(ezconfig::yaml::Factory<MyBase> &);` in the base namespace. |
+| `EZ_YAML_DEFINE(MyBase)` | Define that function once. |
+| `EZ_YAML_REGISTER(MyBase, "!mytag", MyDerived, Config)` | Inside the function, call `ezconfig::yaml::AddTo<MyDerived, Config>(factory, "!mytag");`. |
+| `EZ_JSON_REGISTER(MyBase, "mytag", MyDerived, Config)` | Use the JSON overload above and call `ezconfig::json::AddTo<MyDerived, Config>(factory, "mytag");`. |
+| `yaml::Add` or `json::Add` | Pass the factory to `AddTo`. Put the derived type first. |
+| `EZ_FACTORY_*`, `EZ_GLOBAL_*`, or `gInstance` | Own a factory directly or expose a named function returning a const reference. See [the shared-library example](tests/registration.cpp). |
+
+If registrations live in several files, call each module's registration
+function from `register_types`. Linking a file alone no longer registers
+its types. The old `global.hpp` and `macro.hpp` headers are removed.
+
+For compile-time checks, use `ezconfig::yaml::Registered<Base>` or
+`ezconfig::json::Registered<Base>` in place of the old factory traits.
+Standalone `ManyFactory` now returns a vector of pointers as documented.
+Use `Factory` for a single result.
 
 ## TODOs
 
