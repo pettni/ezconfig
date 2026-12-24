@@ -452,6 +452,12 @@ enum class TestEnum {
   VALUE_3,
 };
 
+enum TestUnscopedEnum { TEST_UNSCOPED_VALUE };
+
+static_assert(ezconfig::ScopedEnum<TestEnum>);
+static_assert(!ezconfig::ScopedEnum<TestUnscopedEnum>);
+static_assert(!ezconfig::ScopedEnum<int>);
+
 TEST_CASE("enum")
 {
   REQUIRE(YAML::Load("VALUE_1").as<TestEnum>() == TestEnum::VALUE_1);
