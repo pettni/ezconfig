@@ -127,7 +127,30 @@ struct YAML::convert<MyDerived::Config>
 EZ_YAML_REGISTER(MyBase, "!mytag", MyDerived, MyDerived::Config);
 ```
 
-### Register json converter
+### Register JSON types on first use
+
+Include `<ezconfig/json.hpp>` and declare this overload in the base class
+namespace, visible to every caller.
+
+```cpp
+void register_types(ezconfig::json::Factory<MyBase> & factory);
+```
+
+Define it after the `from_json` function shown below. Use it in place of
+the three JSON macros for that base.
+
+```cpp
+void register_types(ezconfig::json::Factory<MyBase> & factory)
+{
+  ezconfig::json::AddTo<MyDerived, MyDerived::Config>(factory, "mytag");
+}
+```
+
+The first JSON read builds its own table, independent of YAML. To choose
+tags for a single read, populate a local factory with `AddTo` and call
+`ezconfig::json::CreateFrom(factory, value)`.
+
+### Register JSON types with macros
 
 Json conversion uses [`nlohmann_json`][nlohjson-link].
 
