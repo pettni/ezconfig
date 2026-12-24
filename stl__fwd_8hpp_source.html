@@ -131,34 +131,34 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>};</div>
 </div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> K, <span class="keyword">typename</span> V, <span class="keyword">typename</span> C, <span class="keyword">typename</span> A&gt;</div>
-<div class="foldopen" id="foldopen00040" data-start="{" data-end="};">
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structYAML_1_1convert_3_01std_1_1unordered__map_3_01K_00_01V_00_01C_00_01A_01_4_01_4.html">   40</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structYAML_1_1convert.html">convert</a>&lt;std::unordered_map&lt;K, V, C, A&gt;&gt;</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>{</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>  <span class="keyword">static</span> <span class="keywordtype">bool</span> decode(<span class="keyword">const</span> Node &amp; yaml, std::unordered_map&lt;K, V, C, A&gt; &amp; obj);</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>  <span class="keyword">static</span> Node encode(<span class="keyword">const</span> std::unordered_map&lt;K, V, C, A&gt; &amp; rhs);</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>};</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> K, <span class="keyword">typename</span> V, <span class="keyword">typename</span> C, <span class="keyword">typename</span> A&gt;</div>
+<div class="foldopen" id="foldopen00042" data-start="{" data-end="};">
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="structYAML_1_1convert_3_01std_1_1unordered__map_3_01K_00_01V_00_01C_00_01A_01_4_01_4.html">   42</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structYAML_1_1convert.html">convert</a>&lt;std::unordered_map&lt;K, V, C, A&gt;&gt;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>{</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>  <span class="keyword">static</span> <span class="keywordtype">bool</span> decode(<span class="keyword">const</span> Node &amp; yaml, std::unordered_map&lt;K, V, C, A&gt; &amp; obj);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  <span class="keyword">static</span> Node encode(<span class="keyword">const</span> std::unordered_map&lt;K, V, C, A&gt; &amp; rhs);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>};</div>
 </div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keyword">template</span>&lt;&gt;</div>
-<div class="foldopen" id="foldopen00050" data-start="{" data-end="};">
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="structYAML_1_1convert_3_01std_1_1filesystem_1_1path_01_4.html">   50</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structYAML_1_1convert.html">convert</a>&lt;std::filesystem::path&gt;</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>{</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>  <span class="keyword">static</span> <span class="keywordtype">bool</span> decode(<span class="keyword">const</span> Node &amp; yaml, std::filesystem::path &amp; obj);</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  <span class="keyword">static</span> Node encode(<span class="keyword">const</span> std::filesystem::path &amp; rhs);</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>};</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="keyword">template</span>&lt;&gt;</div>
+<div class="foldopen" id="foldopen00052" data-start="{" data-end="};">
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="structYAML_1_1convert_3_01std_1_1filesystem_1_1path_01_4.html">   52</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structYAML_1_1convert.html">convert</a>&lt;std::filesystem::path&gt;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>{</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  <span class="keyword">static</span> <span class="keywordtype">bool</span> decode(<span class="keyword">const</span> Node &amp; yaml, std::filesystem::path &amp; obj);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  <span class="keyword">static</span> Node encode(<span class="keyword">const</span> std::filesystem::path &amp; rhs);</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>};</div>
 </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="keyword">template</span>&lt;<span class="keywordtype">int</span>max_t Num, <span class="keywordtype">int</span>max_t Den&gt;</div>
-<div class="foldopen" id="foldopen00069" data-start="{" data-end="};">
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="structYAML_1_1convert_3_01std_1_1chrono_1_1duration_3_01int64__t_00_01std_1_1ratio_3_01Num_00_01Den_01_4_01_4_01_4.html">   69</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structYAML_1_1convert.html">convert</a>&lt;std::chrono::duration&lt;int64_t, std::ratio&lt;Num, Den&gt;&gt;&gt;</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>{</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>  <span class="keyword">static</span> <span class="keywordtype">bool</span> decode(<span class="keyword">const</span> Node &amp; yaml, std::chrono::duration&lt;int64_t, std::ratio&lt;Num, Den&gt;&gt; &amp; obj);</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>  <span class="keyword">static</span> Node encode(<span class="keyword">const</span> std::chrono::duration&lt;int64_t, std::ratio&lt;Num, Den&gt;&gt; &amp; rhs);</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>};</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="keyword">template</span>&lt;<span class="keywordtype">int</span>max_t Num, <span class="keywordtype">int</span>max_t Den&gt;</div>
+<div class="foldopen" id="foldopen00071" data-start="{" data-end="};">
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="structYAML_1_1convert_3_01std_1_1chrono_1_1duration_3_01int64__t_00_01std_1_1ratio_3_01Num_00_01Den_01_4_01_4_01_4.html">   71</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structYAML_1_1convert.html">convert</a>&lt;std::chrono::duration&lt;int64_t, std::ratio&lt;Num, Den&gt;&gt;&gt;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>{</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>  <span class="keyword">static</span> <span class="keywordtype">bool</span> decode(<span class="keyword">const</span> Node &amp; yaml, std::chrono::duration&lt;int64_t, std::ratio&lt;Num, Den&gt;&gt; &amp; obj);</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>  <span class="keyword">static</span> Node encode(<span class="keyword">const</span> std::chrono::duration&lt;int64_t, std::ratio&lt;Num, Den&gt;&gt; &amp; rhs);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>};</div>
 </div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>}  <span class="comment">// namespace YAML</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>}  <span class="comment">// namespace YAML</span></div>
 <div class="ttc" id="astructYAML_1_1convert_html"><div class="ttname"><a href="structYAML_1_1convert.html">YAML::convert</a></div><div class="ttdef"><b>Definition</b> <a href="#l00020">stl_fwd.hpp:20</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
