@@ -13,8 +13,8 @@ public:
   virtual std::string id() = 0;
 };
 
-EZ_YAML_DECLARE(TBase);
-EZ_YAML_DEFINE(TBase);
+struct Unregistered {};
+static_assert(!yaml::Decodable<Unregistered>);
 
 class TDerived1 : public TBase
 {
@@ -56,9 +56,12 @@ struct YAML::convert<TDerived3>
   }
 };
 
-EZ_YAML_REGISTER(TBase, "!d1", TDerived1, std::string);
-EZ_YAML_REGISTER(TBase, "!d2", TDerived2, int);
-EZ_YAML_REGISTER(TBase, "!d3", TDerived3);
+void register_types(yaml::Factory<TBase> & f)
+{
+  yaml::AddTo<TDerived1, std::string>(f, "!d1");
+  yaml::AddTo<TDerived2, int>(f, "!d2");
+  yaml::AddTo<TDerived3>(f, "!d3");
+}
 
 namespace yaml_registration {
 
@@ -152,16 +155,11 @@ TEST_CASE("YamlUnknownTag")
   REQUIRE_THROWS_AS(yaml::Create<TBase>(node), std::logic_error);
 }
 
-TEST_CASE("YamlInvalidTag1")
+TEST_CASE("YamlInvalidTag")
 {
-  auto f = [] { yaml::Add<TBase, TDerived1, std::string>("d3"); };
-  REQUIRE_THROWS_AS(f(), std::logic_error);
-}
-
-TEST_CASE("YamlInvalidTag2")
-{
-  auto f = [] { yaml::Add<TBase, TDerived1, std::string>("!"); };
-  REQUIRE_THROWS_AS(f(), std::logic_error);
+  yaml::Factory<TBase> f;
+  REQUIRE_THROWS_AS((yaml::AddTo<TDerived1, std::string>(f, "d3")), std::logic_error);
+  REQUIRE_THROWS_AS((yaml::AddTo<TDerived1, std::string>(f, "!")), std::logic_error);
 }
 
 TEST_CASE("YamlAsUnique")

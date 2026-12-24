@@ -5,6 +5,8 @@
 #include <catch2/catch_test_macros.hpp>
 #include <yaml-cpp/yaml.h>
 
+#include "ezconfig/json.hpp"
+#include "ezconfig/yaml.hpp"
 #include "test_yaml_lib.hpp"
 
 TEST_CASE("YamlCreateLinked")
@@ -14,7 +16,7 @@ TEST_CASE("YamlCreateLinked")
 hello
 )");
 
-  auto d1 = yaml::Create<mylib::TBase>(y1);
+  auto d1 = ezconfig::yaml::Create<mylib::TBase>(y1);
   REQUIRE(d1->id() == "hello");
 
   const auto y2 = YAML::Load(R"(
@@ -22,7 +24,7 @@ hello
 123
 )");
 
-  auto d2 = yaml::Create<mylib::TBase>(y2);
+  auto d2 = ezconfig::yaml::Create<mylib::TBase>(y2);
   REQUIRE(d2->id() == "123");
 
   const auto y3 = YAML::Load(R"(
@@ -40,4 +42,14 @@ hello
 
   auto d4 = y4.as<std::unique_ptr<mylib::TBase>>();
   REQUIRE(d4->id() == "125");
+}
+
+TEST_CASE("JsonCreateLinked")
+{
+  const nlohmann::json intermediate = {{"d1", "hello"}};
+  REQUIRE(ezconfig::json::Create<mylib::TBase>(intermediate)->id() == "hello");
+
+  const nlohmann::json direct = {{"d3", 124}};
+  REQUIRE(direct.get<std::shared_ptr<mylib::TBase>>()->id() == "124");
+  REQUIRE(direct.get<std::unique_ptr<mylib::TBase>>()->id() == "124");
 }

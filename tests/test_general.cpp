@@ -1,7 +1,5 @@
 // Copyright (c) 2023 Petter Nilsson. MIT License. https://github.com/pettni/ezconfig
 
-#include <iostream>
-
 #include <catch2/catch_test_macros.hpp>
 
 #include "declaration.hpp"
@@ -10,8 +8,8 @@ using namespace ezconfig;
 
 TEST_CASE("CreateWithoutArgs")
 {
-  auto d1 = gInstance<Factory<TestBase>>().create("d1");
-  auto d2 = gInstance<Factory<TestBase>>().create("d2");
+  auto d1 = test_factory().create("d1");
+  auto d2 = test_factory().create("d2");
 
   REQUIRE(d1->id() == 1);
   REQUIRE(d2->id() == 2);
@@ -19,8 +17,8 @@ TEST_CASE("CreateWithoutArgs")
 
 TEST_CASE("CreateWithArgs")
 {
-  auto d1 = gInstance<Factory<TestBase, int, std::string>>().create("d1", 1, "hello");
-  auto d2 = gInstance<Factory<TestBase, int, std::string>>().create("d2", 1, "hello");
+  auto d1 = test_factory_with_args().create("d1", 1, "hello");
+  auto d2 = test_factory_with_args().create("d2", 1, "hello");
 
   REQUIRE(d1->id() == 1);
   REQUIRE(d2->id() == 2);
@@ -34,10 +32,26 @@ public:
 
 TEST_CASE("AddExisting")
 {
-  REQUIRE_THROWS_AS(
-    gInstance<Factory<TestBase>>().add(
-      "d1", []() -> std::unique_ptr<TestBase> { return std::make_unique<TestDerived3>(); }),
-    std::logic_error);
+  Factory<TestBase> factory;
+  auto creator = [] { return std::make_unique<TestDerived3>(); };
+  factory.add("d3", creator);
+  REQUIRE_THROWS_AS(factory.add("d3", creator), std::logic_error);
 }
 
-TEST_CASE("CreateDoesNotExist") { REQUIRE_THROWS_AS(gInstance<Factory<TestBase>>().create("d5"), std::logic_error); }
+TEST_CASE("CreateDoesNotExist") { REQUIRE_THROWS_AS(test_factory().create("d5"), std::logic_error); }
+
+TEST_CASE("CreateMany")
+{
+  ManyFactory<TestBase> factory;
+  factory.add("many", [] {
+    std::vector<std::unique_ptr<TestBase>> results;
+    results.push_back(test_factory().create("d1"));
+    results.push_back(test_factory().create("d2"));
+    return results;
+  });
+
+  const auto results = factory.create("many");
+  REQUIRE(results.size() == 2);
+  REQUIRE(results[0]->id() == 1);
+  REQUIRE(results[1]->id() == 2);
+}

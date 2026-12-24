@@ -9,5 +9,5 @@ public:
   virtual int id()    = 0;
 };
 
-EZ_FACTORY_DECLARE(TestBase);
-EZ_FACTORY_DECLARE(TestBase, int, std::string);
+const ezconfig::Factory<TestBase> & test_factory();
+const ezconfig::Factory<TestBase, int, std::string> & test_factory_with_args();

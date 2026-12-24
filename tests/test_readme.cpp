@@ -33,10 +33,7 @@ void from_json(const nlohmann::json & j, MyDerived::Config & p)
   p.y = j.at("y").get<int>();
 }
 
-void register_types(ezconfig::json::Factory<MyBase> & factory)
-{
-  ezconfig::json::AddTo<MyDerived, MyDerived::Config>(factory, "mytag");
-}
+EZ_JSON_REGISTER(MyBase, "mytag", MyDerived, MyDerived::Config);
 
 /// YAML
 
@@ -53,10 +50,7 @@ struct YAML::convert<MyDerived::Config>
   }
 };
 
-void register_types(ezconfig::yaml::Factory<MyBase> & factory)
-{
-  ezconfig::yaml::AddTo<MyDerived, MyDerived::Config>(factory, "!mytag");
-}
+EZ_YAML_REGISTER(MyBase, "!mytag", MyDerived, MyDerived::Config);
 
 TEST_CASE("ReadmeYaml")
 {
