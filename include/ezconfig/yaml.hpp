@@ -55,6 +55,9 @@
 
 namespace ezconfig::yaml {
 
+template<typename Base>
+using Factory = ezconfig::Factory<Base, const YAML::Node &>;
+
 // clang-format off
 template<typename T>
 concept YamlParseable = requires(const YAML::Node & y) {
@@ -75,21 +78,46 @@ concept YamlParseable = requires(const YAML::Node & y) {
  *
  * to Derived, where object is yaml-converted to Intermediate.
  */
+template<typename Derived, typename Intermediate = Derived, typename Base>
+  requires(
+    std::is_base_of_v<Base, Derived> && YamlParseable<Intermediate>
+    && std::is_constructible_v<Derived, Intermediate &&>)
+void AddTo(Factory<Base> & factory, const std::string & tag)
+{
+  if (tag.size() < 2 || tag[0] != '!') { throw std::logic_error("yaml tag must start with !"); }
+  auto creator = [](const YAML::Node & y) { return std::make_unique<Derived>(y.as<Intermediate>()); };
+  factory.add(tag, std::move(creator));
+}
+
 template<typename Base, typename Derived, typename Intermediate = Derived>
   requires(
     std::is_base_of_v<Base, Derived> && YamlParseable<Intermediate>
     && std::is_constructible_v<Derived, Intermediate &&>)
 void Add(const std::string & tag)
 {
-  if (tag.size() < 2 || tag[0] != '!') { throw std::logic_error("yaml tag must start with !"); }
-  auto creator = [](const YAML::Node & y) { return std::make_unique<Derived>(y.as<Intermediate>()); };
-  EZ_FACTORY_INSTANCE(Base, const YAML::Node &).add(tag, std::move(creator));
+  AddTo<Derived, Intermediate>(EZ_FACTORY_INSTANCE(Base, const YAML::Node &), tag);
+}
+
+template<typename Base>
+std::unique_ptr<Base> CreateFrom(Factory<Base> & factory, const YAML::Node & y)
+{
+  return factory.create(y.Tag(), y);
 }
 
 template<typename Base>
 std::unique_ptr<Base> Create(const YAML::Node & y)
 {
-  return EZ_FACTORY_INSTANCE(Base, const YAML::Node &).create(y.Tag(), y);
+  if constexpr (!has_factory<false, Base, const YAML::Node &>::value
+                && requires(Factory<Base> & f) { register_types(f); }) {
+    static auto factory = [] {
+      Factory<Base> f;
+      register_types(f);
+      return f;
+    }();
+    return CreateFrom(factory, y);
+  } else {
+    return CreateFrom(EZ_FACTORY_INSTANCE(Base, const YAML::Node &), y);
+  }
 }
 
 }  // namespace ezconfig::yaml

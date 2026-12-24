@@ -60,6 +60,71 @@ EZ_YAML_REGISTER(TBase, "!d1", TDerived1, std::string);
 EZ_YAML_REGISTER(TBase, "!d2", TDerived2, int);
 EZ_YAML_REGISTER(TBase, "!d3", TDerived3);
 
+namespace yaml_registration {
+
+struct Value : TDerived2
+{
+  using TDerived2::TDerived2;
+};
+
+int registrations = 0;
+
+void register_types(yaml::Factory<Value> & f)
+{
+  ++registrations;
+  yaml::AddTo<Value, int>(f, "!value");
+}
+
+struct RetryValue : TDerived2
+{
+  using TDerived2::TDerived2;
+};
+
+int attempts = 0;
+
+void register_types(yaml::Factory<RetryValue> & f)
+{
+  ++attempts;
+  yaml::AddTo<RetryValue, int>(f, "!value");
+  if (attempts == 1) { yaml::AddTo<RetryValue, int>(f, "!value"); }
+}
+
+}  // namespace yaml_registration
+
+TEST_CASE("YamlLazyRegistration")
+{
+  using namespace yaml_registration;
+  const auto node = YAML::Load("!value 42");
+  REQUIRE(registrations == 0);
+  REQUIRE(yaml::Create<Value>(node)->id() == "42");
+  REQUIRE(registrations == 1);
+  REQUIRE(yaml::Create<Value>(node)->id() == "42");
+  REQUIRE(node.as<std::unique_ptr<Value>>()->id() == "42");
+  REQUIRE(node.as<std::shared_ptr<Value>>()->id() == "42");
+  REQUIRE(registrations == 1);
+}
+
+TEST_CASE("YamlRegistrationRetry")
+{
+  using namespace yaml_registration;
+  const auto node = YAML::Load("!value 42");
+  REQUIRE_THROWS_AS(yaml::Create<RetryValue>(node), std::logic_error);
+  REQUIRE(attempts == 1);
+  REQUIRE(yaml::Create<RetryValue>(node)->id() == "42");
+  REQUIRE(attempts == 2);
+}
+
+TEST_CASE("YamlLocalFactories")
+{
+  yaml::Factory<TBase> strings;
+  yaml::Factory<TBase> integers;
+  yaml::AddTo<TDerived1, std::string>(strings, "!local");
+  yaml::AddTo<TDerived2, int>(integers, "!local");
+  const auto node = YAML::Load("!local +42");
+  REQUIRE(yaml::CreateFrom(strings, node)->id() == "+42");
+  REQUIRE(yaml::CreateFrom(integers, node)->id() == "42");
+}
+
 TEST_CASE("YamlCreate")
 {
   auto d1 = yaml::Create<TBase>(YAML::Load(R"(
