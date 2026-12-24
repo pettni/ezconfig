@@ -3,6 +3,8 @@
 #pragma once
 
 #include <algorithm>
+#include <iterator>
+#include <string>
 #include <vector>
 
 #include <yaml-cpp/yaml.h>

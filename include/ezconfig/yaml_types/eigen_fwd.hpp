@@ -5,18 +5,14 @@
 #include <Eigen/Core>
 #include <Eigen/Geometry>
 
+#include "detail/convert_fwd.hpp"
+
 namespace YAML {
 
-// forward declarations
-template<typename T>
-struct convert;
-
-class Node;
-
 /**
- * @brief Decode a fixed-size Eigen vector from yaml.
+ * @brief Decode an Eigen vector or matrix from YAML.
  *
- * The YAML representation is a list, e.g. "[1, 2, 3]",
+ * A matrix is a sequence of rows. A column vector is a list, e.g. "[1, 2, 3]",
  * or, for vectors of size at most 3, a dictionary like
  * "{x: 1, y: 2, z: 3}".
  */
@@ -27,7 +23,7 @@ struct convert<Eigen::Matrix<T, Rows, Cols, Opts>>
 };
 
 /**
- * @brief Decode a Eigen quaternion from yaml.
+ * @brief Decode an Eigen quaternion from yaml.
  *
  * The YAML representation is a map with keys {w, x, y, z}, or with keys {qw, qx, qy, qz}.
  */
