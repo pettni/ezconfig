@@ -75,6 +75,18 @@ hello
   REQUIRE(d2->id() == "123");
 }
 
+TEST_CASE("YamlCreateDirect")
+{
+  auto d3 = yaml::Create<TBase>(YAML::Load("!d3 {x: 1, y: 2}"));
+  REQUIRE(d3->id() == "3");
+}
+
+TEST_CASE("YamlUnknownTag")
+{
+  const auto node = YAML::Load("!unknown 123");
+  REQUIRE_THROWS_AS(yaml::Create<TBase>(node), std::logic_error);
+}
+
 TEST_CASE("YamlInvalidTag1")
 {
   auto f = [] { yaml::Add<TBase, TDerived1, std::string>("d3"); };
