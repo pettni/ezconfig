@@ -1,12 +1,17 @@
 // Copyright (c) 2023 Petter Nilsson. MIT License. https://github.com/pettni/ezconfig
 
 #include <boost/hana/adapt_struct.hpp>
+#include <boost/hana/tuple.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/matchers/catch_matchers_floating_point.hpp>
 
 #include "ezconfig/yaml_types/eigen.hpp"
+#include "ezconfig/yaml_types/enum.hpp"
 #include "ezconfig/yaml_types/hana.hpp"
+#include "ezconfig/yaml_types/smooth.hpp"
 #include "ezconfig/yaml_types/stl.hpp"
+
+using namespace std::literals;
 
 std::string yaml_to_str(const YAML::Node & yaml)
 {
@@ -82,16 +87,15 @@ TEST_CASE("std_unordered_map_rejects_duplicate_keys")
 using MyVariant = std::variant<double, std::string, int>;
 
 template<>
-struct YAML::variant_type_names<MyVariant>
+struct ezconfig::variant_hana_maps<MyVariant>
 {
-  inline static const std::unordered_map<std::string, MyVariant> value{
-    {"!double", double{}},
-    {"!string", std::string{}},
-    {"!int", int{}},
-  };
+  static constexpr auto value = boost::hana::make_tuple(
+    boost::hana::make_pair("!double", boost::hana::type_c<double>),
+    boost::hana::make_pair("!int", boost::hana::type_c<int>),
+    boost::hana::make_pair("!string", boost::hana::type_c<std::string>));
 };
 
-TEST_CASE("stl_variant")
+TEST_CASE("variant")
 {
   const auto x = YAML::Load("!double 3.14").as<MyVariant>();
   REQUIRE(x.index() == 0);
@@ -104,6 +108,9 @@ TEST_CASE("stl_variant")
   const auto z = YAML::Load("!int 3").as<MyVariant>();
   REQUIRE(z.index() == 2);
   REQUIRE(std::get<int>(z) == 3);
+
+  REQUIRE_THROWS_AS(YAML::Load("!undefined 3.14").as<MyVariant>(), YAML::BadConversion);
+  REQUIRE_THROWS_AS(YAML::Load("!double hello").as<MyVariant>(), YAML::BadConversion);
 }
 
 TEST_CASE("variant_vec")
@@ -210,6 +217,12 @@ member3: null
 TEST_CASE("eigen_vec_static")
 {
   REQUIRE(YAML::Load("[1., 2., 3.]").as<Eigen::Vector3d>().isApprox(Eigen::Vector3d{1, 2, 3}));
+  auto vec_str = R"(
+x: 1.
+y: 2.
+z: 3.
+  )";
+  REQUIRE(YAML::Load(vec_str).as<Eigen::Vector3d>().isApprox(Eigen::Vector3d{{1, 2, 3}}));
   REQUIRE(YAML::Load("[1., 2., 3., 4.]").as<Eigen::Vector4d>().isApprox(Eigen::Vector4d{1, 2, 3, 4}));
 }
 
@@ -228,6 +241,12 @@ TEST_CASE("eigen_mat_static")
 TEST_CASE("eigen_vec_dynamic")
 {
   REQUIRE(YAML::Load("[1., 2., 3.]").as<Eigen::VectorXd>().isApprox(Eigen::VectorXd{{1, 2, 3}}));
+  auto vec_str = R"(
+x: 1.
+y: 2.
+z: 3.
+  )";
+  REQUIRE(YAML::Load(vec_str).as<Eigen::VectorXd>().isApprox(Eigen::Vector3d{{1, 2, 3}}));
   REQUIRE(YAML::Load("[1., 2., 3., 4.]").as<Eigen::VectorXd>().isApprox(Eigen::VectorXd{{1, 2, 3, 4}}));
 }
 
@@ -246,24 +265,70 @@ TEST_CASE("eigen_mat_wrongsize")
 
 TEST_CASE("eigen_quat")
 {
+  auto quat_str1 = R"(
+w: 0.
+x: 0.
+y: 0.
+z: 1.
+  )";
+  REQUIRE(YAML::Load(quat_str1).as<Eigen::Quaterniond>().isApprox(Eigen::Quaterniond{0, 0, 0, 1}));
+
+  auto quat_str2 = R"(
+qw: 0.
+qx: 0.
+qy: 0.
+qz: 1.
+  )";
+  REQUIRE(YAML::Load(quat_str2).as<Eigen::Quaterniond>().isApprox(Eigen::Quaterniond{0, 0, 0, 1}));
+}
+
+TEST_CASE("smooth")
+{
   auto quat_str = R"(
 w: 0.
 x: 0.
 y: 0.
 z: 1.
   )";
-  REQUIRE(YAML::Load(quat_str).as<Eigen::Quaterniond>().isApprox(Eigen::Quaterniond{0, 0, 0, 1}));
+
+  auto pose_str1 = R"(
+translation:
+  x: 1.
+  y: -1.
+  z: 1.
+orientation:
+  w: 0.
+  x: 0.
+  y: 0.
+  z: 1.
+  )";
+
+  auto pose_str2 = R"(
+  x: 1.
+  y: -1.
+  z: 1.
+  qw: 0.
+  qx: 0.
+  qy: 0.
+  qz: 1.
+  )";
+
+  REQUIRE(YAML::Load(quat_str).as<smooth::SO3d>().isApprox(smooth::SO3d(Eigen::Quaterniond{0, 0, 0, 1})));
+  REQUIRE(YAML::Load(pose_str1).as<smooth::SE3d>().isApprox(
+    smooth::SE3d(smooth::SO3d{Eigen::Quaterniond{0, 0, 0, 1}}, Eigen::Vector3d{1, -1, 1})));
+  REQUIRE(YAML::Load(pose_str2).as<smooth::SE3d>().isApprox(
+    smooth::SE3d(smooth::SO3d{Eigen::Quaterniond{0, 0, 0, 1}}, Eigen::Vector3d{1, -1, 1})));
 }
 
-TEST_CASE("variant_tags")
+enum class TestEnum {
+  VALUE_1,
+  VALUE_2,
+  VALUE_3,
+};
+
+TEST_CASE("enum")
 {
-  using V = std::variant<std::string, int>;
-  YAML::variant_tags<V>::Add<std::string>("!str");
-  YAML::variant_tags<V>::Add<int>("!i");
-
-  REQUIRE(YAML::variant_tags<V>::TagToType("!str") == V{std::string{}});
-  REQUIRE(YAML::variant_tags<V>::TagToType("!i") == V{int{}});
-
-  REQUIRE(YAML::variant_tags<V>::TypeToTag<std::string>() == std::string{"!str"});
-  REQUIRE(YAML::variant_tags<V>::TypeToTag<int>() == std::string{"!i"});
+  REQUIRE(YAML::Load("VALUE_1").as<TestEnum>() == TestEnum::VALUE_1);
+  REQUIRE(YAML::Load("VALUE_3").as<TestEnum>() == TestEnum::VALUE_3);
+  REQUIRE_THROWS(YAML::Load("VALUE_4").as<TestEnum>());
 }
