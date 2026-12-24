@@ -3,12 +3,12 @@ include(${CMAKE_SOURCE_DIR}/cmake/CPM.cmake)
 cpmaddpackage("gh:catchorg/Catch2@3.3.2")
 include(${Catch2_SOURCE_DIR}/extras/Catch.cmake)
 
-cpmaddpackage("gh:jbeder/yaml-cpp#yaml-cpp-0.7.0@0.7.0")
+cpmaddpackage("gh:jbeder/yaml-cpp#yaml-cpp-0.9.0@0.9.0")
 
 cpmaddpackage(
   NAME nlohmann_json
-  VERSION 3.11.2
-  URL https://github.com/nlohmann/json/archive/refs/tags/v3.11.2.tar.gz
+  VERSION 3.12.0
+  URL https://github.com/nlohmann/json/archive/refs/tags/v3.12.0.tar.gz
 )
 
 cpmaddpackage(
