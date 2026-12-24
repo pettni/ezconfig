@@ -1,14 +1,8 @@
-file(
-  DOWNLOAD
-  https://github.com/cpm-cmake/CPM.cmake/releases/download/v0.40.8/CPM.cmake
-  ${CMAKE_CURRENT_BINARY_DIR}/cmake/CPM.cmake
-  EXPECTED_HASH SHA256=78ba32abdf798bc616bab7c73aac32a17bbd7b06ad9e26a6add69de8f3ae4791
-)
-include(${CMAKE_CURRENT_BINARY_DIR}/cmake/CPM.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/../cmake/CPM.cmake)
 
 cpmaddpackage("gh:catchorg/Catch2@3.4.0")
 include(${Catch2_SOURCE_DIR}/extras/Catch.cmake)
-cpmaddpackage("gh:jbeder/yaml-cpp#master@0.8.0")
+cpmaddpackage("gh:jbeder/yaml-cpp#yaml-cpp-0.9.0@0.9.0")
 cpmaddpackage("gh:nlohmann/json@3.12.0")
 
 cpmaddpackage(

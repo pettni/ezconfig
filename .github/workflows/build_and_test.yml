@@ -13,6 +13,6 @@ jobs:
 
     steps:
     - uses: actions/checkout@v3
-    - uses: lukka/get-cmake@latest
+    - uses: lukka/get-cmake@v4.5.2
     - name: Build cmake workflow
       run: cmake --workflow --preset ci

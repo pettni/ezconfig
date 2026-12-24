@@ -66,6 +66,24 @@ obj2: 4
 obj3: 4)");
 }
 
+TEST_CASE("std_unordered_map_round_trip")
+{
+  using Map = std::unordered_map<std::string, int>;
+  const Map obj{
+    {"obj1", 3},
+    {"obj2", 4},
+    {"obj3", 5},
+  };
+
+  REQUIRE(YAML::Load(yaml_to_str(YAML::Node(obj))).as<Map>() == obj);
+}
+
+TEST_CASE("std_unordered_map_rejects_duplicate_keys")
+{
+  using Map = std::unordered_map<std::string, int>;
+  REQUIRE_THROWS_AS(YAML::Load("{obj1: 3, obj1: 4}").as<Map>(), YAML::ParserException);
+}
+
 using MyVariant = std::variant<double, std::string, int>;
 
 template<>
