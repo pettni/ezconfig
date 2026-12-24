@@ -73,7 +73,31 @@ assert(first && first->x == 1 && first->y == 2);
 assert(second && second->x == 3 && second->y == 4);
 ```
 
-### Register yaml converter
+### Register YAML types on first use
+
+Include `<ezconfig/yaml.hpp>` and declare this function in the namespace of
+the base class, where every caller can see it.
+
+```cpp
+void register_types(ezconfig::yaml::Factory<MyBase> & factory);
+```
+
+Define it after the `YAML::convert<MyDerived::Config>` specialization shown
+below. Use this function in place of all three YAML macros for that base.
+
+```cpp
+void register_types(ezconfig::yaml::Factory<MyBase> & factory)
+{
+  ezconfig::yaml::AddTo<MyDerived, MyDerived::Config>(factory, "!mytag");
+}
+```
+
+The first `yaml::Create<MyBase>` or smart-pointer conversion builds the
+table. Later reads reuse it. Only register creators inside the function.
+For a separate set of tags, populate a local factory with `AddTo` and call
+`ezconfig::yaml::CreateFrom(factory, node)`.
+
+### Register YAML types with macros
 
 Yaml conversion uses [`yaml-cpp`][yamlcpp-link].
 

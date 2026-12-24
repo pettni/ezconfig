@@ -2,12 +2,6 @@
 
 #include "test_yaml_lib.hpp"
 
-#include "ezconfig/yaml.hpp"
-
-using namespace ezconfig;
-
-EZ_YAML_DEFINE(mylib::TBase);
-
 namespace mylib {
 
 class TDerived1 : public TBase
@@ -56,6 +50,9 @@ struct YAML::convert<mylib::TDerived3>
   }
 };
 
-EZ_YAML_REGISTER(mylib::TBase, "!d1", mylib::TDerived1, std::string);
-EZ_YAML_REGISTER(mylib::TBase, "!d2", mylib::TDerived2, int);
-EZ_YAML_REGISTER(mylib::TBase, "!d3", mylib::TDerived3);
+void mylib::register_types(ezconfig::yaml::Factory<TBase> & f)
+{
+  ezconfig::yaml::AddTo<TDerived1, std::string>(f, "!d1");
+  ezconfig::yaml::AddTo<TDerived2, int>(f, "!d2");
+  ezconfig::yaml::AddTo<TDerived3>(f, "!d3");
+}

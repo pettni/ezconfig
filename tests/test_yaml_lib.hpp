@@ -1,9 +1,8 @@
 // Copyright (c) 2023 Petter Nilsson. MIT License. https://github.com/pettni/ezconfig
 
-#include <memory>
 #include <string>
 
-#include "ezconfig/yaml_fwd.hpp"
+#include "ezconfig/yaml.hpp"
 
 using namespace ezconfig;
 
@@ -16,6 +15,6 @@ public:
   virtual std::string id() = 0;
 };
 
-}  // namespace mylib
+void register_types(ezconfig::yaml::Factory<TBase> & f);
 
-EZ_YAML_DECLARE(mylib::TBase);
+}  // namespace mylib
