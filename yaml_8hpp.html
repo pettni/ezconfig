@@ -99,6 +99,7 @@ $(function(){ initResizable(false); });
   <div class="summary">
 <a href="#concepts">Concepts</a> &#124;
 <a href="#define-members">Macros</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">yaml.hpp File Reference</div></div>
 </div><!--header-->
@@ -154,13 +155,26 @@ Macros</h2></td></tr>
 <tr class="memdesc:a077386cd667825e1df2a05f1c4e4c14a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register a conversion method with the global yaml factory.  <br /></td></tr>
 <tr class="separator:a077386cd667825e1df2a05f1c4e4c14a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:a7f1579b4cb4e5ec798fcfdace2f41c38" id="r_a7f1579b4cb4e5ec798fcfdace2f41c38"><td class="memTemplParams" colspan="2">template&lt;typename Base &gt; </td></tr>
+<tr class="memitem:a7f1579b4cb4e5ec798fcfdace2f41c38"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a7f1579b4cb4e5ec798fcfdace2f41c38">ezconfig::yaml::Factory</a> = <a class="el" href="factory_8hpp.html#a8940f96efcce2abf154c0bc105425a91">ezconfig::Factory</a>&lt;Base, const YAML::Node &amp;&gt;</td></tr>
+<tr class="separator:a7f1579b4cb4e5ec798fcfdace2f41c38"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:abc31a74c3b51e99af5cf67c1f86bd8df" id="r_abc31a74c3b51e99af5cf67c1f86bd8df"><td class="memTemplParams" colspan="2">template&lt;typename Derived , typename Intermediate  = Derived, typename Base &gt; <br />
+requires ( std::is_base_of_v&lt;Base, Derived&gt; &amp;&amp; YamlParseable&lt;Intermediate&gt; &amp;&amp; std::is_constructible_v&lt;Derived, Intermediate &amp;&amp;&gt;)</td></tr>
+<tr class="memitem:abc31a74c3b51e99af5cf67c1f86bd8df"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#abc31a74c3b51e99af5cf67c1f86bd8df">ezconfig::yaml::AddTo</a> (<a class="el" href="classezconfig_1_1GeneralFactory.html">Factory</a>&lt; Base &gt; &amp;factory, const std::string &amp;tag)</td></tr>
+<tr class="memdesc:abc31a74c3b51e99af5cf67c1f86bd8df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a factory method.  <br /></td></tr>
+<tr class="separator:abc31a74c3b51e99af5cf67c1f86bd8df"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5da2dd5411c51b82f470dbf616ed678b" id="r_a5da2dd5411c51b82f470dbf616ed678b"><td class="memTemplParams" colspan="2">template&lt;typename Base , typename Derived , typename Intermediate  = Derived&gt; <br />
 requires ( std::is_base_of_v&lt;Base, Derived&gt; &amp;&amp; YamlParseable&lt;Intermediate&gt; &amp;&amp; std::is_constructible_v&lt;Derived, Intermediate &amp;&amp;&gt;)</td></tr>
 <tr class="memitem:a5da2dd5411c51b82f470dbf616ed678b"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a5da2dd5411c51b82f470dbf616ed678b">ezconfig::yaml::Add</a> (const std::string &amp;tag)</td></tr>
-<tr class="memdesc:a5da2dd5411c51b82f470dbf616ed678b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a factory method.  <br /></td></tr>
 <tr class="separator:a5da2dd5411c51b82f470dbf616ed678b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae2ae030b9ec68f3608e5e9905e8d77e1" id="r_ae2ae030b9ec68f3608e5e9905e8d77e1"><td class="memTemplParams" colspan="2">template&lt;typename Base &gt; </td></tr>
+<tr class="memitem:ae2ae030b9ec68f3608e5e9905e8d77e1"><td class="memTemplItemLeft" align="right" valign="top">std::unique_ptr&lt; Base &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ae2ae030b9ec68f3608e5e9905e8d77e1">ezconfig::yaml::CreateFrom</a> (<a class="el" href="classezconfig_1_1GeneralFactory.html">Factory</a>&lt; Base &gt; &amp;factory, const YAML::Node &amp;y)</td></tr>
+<tr class="separator:ae2ae030b9ec68f3608e5e9905e8d77e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af46042af966c884dfd82711e13d207ad" id="r_af46042af966c884dfd82711e13d207ad"><td class="memTemplParams" colspan="2">template&lt;typename Base &gt; </td></tr>
 <tr class="memitem:af46042af966c884dfd82711e13d207ad"><td class="memTemplItemLeft" align="right" valign="top">std::unique_ptr&lt; Base &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#af46042af966c884dfd82711e13d207ad">ezconfig::yaml::Create</a> (const YAML::Node &amp;y)</td></tr>
 <tr class="memdesc:af46042af966c884dfd82711e13d207ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create an object from yaml using the global factory.  <br /></td></tr>
@@ -258,6 +272,25 @@ If provided, Intermediate must be a yaml-parsable type.</dd></dl>
 
 </div>
 </div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="a7f1579b4cb4e5ec798fcfdace2f41c38" name="a7f1579b4cb4e5ec798fcfdace2f41c38"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f1579b4cb4e5ec798fcfdace2f41c38">&#9670;&#160;</a></span>Factory</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Base &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classezconfig_1_1GeneralFactory.html">ezconfig::yaml::Factory</a> = <a class="el" href="factory_8hpp.html#a8940f96efcce2abf154c0bc105425a91">ezconfig::Factory</a>&lt;Base, const YAML::Node &amp;&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="yaml_8hpp_source.html#l00059">59</a> of file <a class="el" href="yaml_8hpp_source.html">yaml.hpp</a>.</p>
+
+</div>
+</div>
 <h2 class="groupheader">Function Documentation</h2>
 <a id="a5da2dd5411c51b82f470dbf616ed678b" name="a5da2dd5411c51b82f470dbf616ed678b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5da2dd5411c51b82f470dbf616ed678b">&#9670;&#160;</a></span>Add()</h2>
@@ -277,6 +310,32 @@ requires ( std::is_base_of_v&lt;Base, Derived&gt; &amp;&amp; YamlParseable&lt;In
       </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="yaml_8hpp_source.html#l00096">96</a> of file <a class="el" href="yaml_8hpp_source.html">yaml.hpp</a>.</p>
+
+</div>
+</div>
+<a id="abc31a74c3b51e99af5cf67c1f86bd8df" name="abc31a74c3b51e99af5cf67c1f86bd8df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc31a74c3b51e99af5cf67c1f86bd8df">&#9670;&#160;</a></span>AddTo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Derived , typename Intermediate  = Derived, typename Base &gt; <br />
+requires ( std::is_base_of_v&lt;Base, Derived&gt; &amp;&amp; YamlParseable&lt;Intermediate&gt; &amp;&amp; std::is_constructible_v&lt;Derived, Intermediate &amp;&amp;&gt;)</div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void ezconfig::yaml::AddTo </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classezconfig_1_1GeneralFactory.html">Factory</a>&lt; Base &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>factory</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>tag</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
 <p>Add a factory method. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
@@ -289,7 +348,7 @@ requires ( std::is_base_of_v&lt;Base, Derived&gt; &amp;&amp; YamlParseable&lt;In
 <p>!tag object</p>
 <p>to Derived, where object is yaml-converted to Intermediate. </p>
 
-<p class="definition">Definition at line <a class="el" href="yaml_8hpp_source.html#l00082">82</a> of file <a class="el" href="yaml_8hpp_source.html">yaml.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="yaml_8hpp_source.html#l00085">85</a> of file <a class="el" href="yaml_8hpp_source.html">yaml.hpp</a>.</p>
 
 </div>
 </div>
@@ -325,7 +384,32 @@ template&lt;typename Base &gt; </div>
 </dl>
 <div class="fragment"><div class="line"><span class="keyword">auto</span> obj = yaml::Create&lt;MyBase&gt;(YAML::Load(data));</div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="yaml_8hpp_source.html#l00090">90</a> of file <a class="el" href="yaml_8hpp_source.html">yaml.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="yaml_8hpp_source.html#l00108">108</a> of file <a class="el" href="yaml_8hpp_source.html">yaml.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ae2ae030b9ec68f3608e5e9905e8d77e1" name="ae2ae030b9ec68f3608e5e9905e8d77e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2ae030b9ec68f3608e5e9905e8d77e1">&#9670;&#160;</a></span>CreateFrom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Base &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; Base &gt; ezconfig::yaml::CreateFrom </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classezconfig_1_1GeneralFactory.html">Factory</a>&lt; Base &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>factory</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const YAML::Node &amp;</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="yaml_8hpp_source.html#l00102">102</a> of file <a class="el" href="yaml_8hpp_source.html">yaml.hpp</a>.</p>
 
 </div>
 </div>
