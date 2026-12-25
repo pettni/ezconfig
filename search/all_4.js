@@ -17,7 +17,8 @@ var searchData=
   ['convert_3c_20std_3a_3aunordered_5fmap_3c_20k_2c_20v_2c_20c_2c_20a_20_3e_20_3e_14',['convert&lt; std::unordered_map&lt; K, V, C, A &gt; &gt;',['../structYAML_1_1convert_3_01std_1_1unordered__map_3_01K_00_01V_00_01C_00_01A_01_4_01_4.html',1,'YAML']]],
   ['convert_3c_20std_3a_3avariant_3c_20ts_2e_2e_2e_20_3e_20_3e_15',['convert&lt; std::variant&lt; Ts... &gt; &gt;',['../structYAML_1_1convert_3_01std_1_1variant_3_01Ts_8_8_8_01_4_01_4.html',1,'YAML']]],
   ['convert_3c_20t_20_3e_16',['convert&lt; T &gt;',['../structYAML_1_1convert_3_01T_01_4.html',1,'YAML']]],
-  ['cpp_20file_17',['Register a derived class in its .cpp file',['../index.html#autotoc_md2',1,'']]],
-  ['create_18',['create',['../classezconfig_1_1GeneralFactory.html#a4dd2f5c95dca6e5e7e354b5ec2277a40',1,'ezconfig::GeneralFactory']]],
-  ['creation_20of_20c_20classes_20from_20json_20and_20yaml_19',['ezconfig: Easy creation of C++ classes from json and yaml',['../index.html',1,'']]]
+  ['converters_17',['Optional YAML converters',['../index.html#autotoc_md9',1,'']]],
+  ['cpp_20file_18',['Register a derived class in its .cpp file',['../index.html#autotoc_md2',1,'']]],
+  ['create_19',['create',['../classezconfig_1_1GeneralFactory.html#a4dd2f5c95dca6e5e7e354b5ec2277a40',1,'ezconfig::GeneralFactory']]],
+  ['creation_20of_20c_20classes_20from_20json_20and_20yaml_20',['ezconfig: Easy creation of C++ classes from json and yaml',['../index.html',1,'']]]
 ];

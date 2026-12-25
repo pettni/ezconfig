@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['yaml_0',['YAML',['../index.html#autotoc_md3',1,'']]],
-  ['yaml_1',['ezconfig: Easy creation of C++ classes from json and yaml',['../index.html',1,'']]]
+  ['using_20the_20installed_20package_0',['Using the installed package',['../index.html#autotoc_md8',1,'']]]
 ];

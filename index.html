@@ -207,17 +207,28 @@ Migrating from 0.1 to 0.2.0</h1>
 <p>Keep existing <code>EZ_YAML_REGISTER</code> and <code>EZ_JSON_REGISTER</code> calls, tags, and read calls. Remove the corresponding <code>DECLARE</code> and <code>DEFINE</code> macros. Replace <code>yaml_fwd.hpp</code> and <code>json_fwd.hpp</code> with the full format headers at registration and read sites. Check static library linking as described above. Rebuild consumers with <code>find_package(ezconfig 0.2 CONFIG REQUIRED)</code>.</p>
 <p>For manual registration, replace <code>yaml::Add</code> and <code>json::Add</code> with <code>AddTo</code> and pass the factory explicitly. Replace <code>EZ_FACTORY_*</code>, <code>EZ_GLOBAL_*</code>, and <code>gInstance</code> with a local factory or a <a href="tests/registration.cpp">named accessor</a>. The old factory traits, <code>global.hpp</code>, and <code>macro.hpp</code> are removed. <code>ManyFactory</code> now returns a vector of pointers. Use <code>Factory</code> for one result.</p>
 <h1><a class="anchor" id="autotoc_md8"></a>
-TODOs</h1>
-<ul class="check">
-<li class="checked">Extra yaml types decode</li>
-<li class="unchecked">Extra yaml types encode</li>
-</ul>
-<ul class="check">
-<li class="unchecked">Extra json types decode</li>
-</ul>
-<ul class="check">
-<li class="unchecked">Extra json types encode </li>
-</ul>
+Using the installed package</h1>
+<p>Install the headers and CMake package with <code>cmake -S . -B build</code> followed by <code>cmake --install build --prefix /path/to/prefix</code>. Add that prefix to <code>CMAKE_PREFIX_PATH</code> when configuring the consuming project.</p>
+<div class="fragment"><div class="line">find_package(ezconfig 0.2 CONFIG REQUIRED)</div>
+<div class="line">target_link_libraries(my_app PRIVATE ezconfig::ezconfig)</div>
+</div><!-- fragment --><p>The target requests C++20. Link the parser you use separately, such as <code>yaml-cpp::yaml-cpp</code> or <code>nlohmann_json::nlohmann_json</code>. Only the test build downloads dependencies.</p>
+<h1><a class="anchor" id="autotoc_md9"></a>
+Optional YAML converters</h1>
+<p>Include the corresponding header under <code>ezconfig/yaml_types/</code> before using a conversion. The additional dependencies are needed only for that header.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Header   </th><th class="markdownTableHeadNone">Types   </th><th class="markdownTableHeadNone">Operations    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code><a class="el" href="stl_8hpp_source.html">stl.hpp</a></code>   </td><td class="markdownTableBodyNone">Optional values, unordered maps, filesystem paths, and signed 64-bit durations   </td><td class="markdownTableBodyNone">Decode and encode    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code><a class="el" href="eigen_8hpp_source.html">eigen.hpp</a></code>   </td><td class="markdownTableBodyNone">Eigen vectors, matrices, and quaternions   </td><td class="markdownTableBodyNone">Decode    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code><a class="el" href="enum_8hpp_source.html">enum.hpp</a></code>   </td><td class="markdownTableBodyNone">Scoped enums by name using magic_enum   </td><td class="markdownTableBodyNone">Decode    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code><a class="el" href="hana_8hpp_source.html">hana.hpp</a></code>   </td><td class="markdownTableBodyNone">Boost.Hana structs and tagged variants using <code><a class="el" href="structezconfig_1_1variant__hana__maps.html" title="Type trait for std::variant&lt;&gt; yaml decoding.">ezconfig::variant_hana_maps</a></code>   </td><td class="markdownTableBodyNone">Decode    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code><a class="el" href="smooth_8hpp_source.html">smooth.hpp</a></code>   </td><td class="markdownTableBodyNone">smooth SO2, SE2, SO3, and SE3 using Eigen   </td><td class="markdownTableBodyNone">Decode   </td></tr>
+</table>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->
