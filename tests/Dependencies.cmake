@@ -28,21 +28,29 @@ if(Hana_ADDED)
   target_include_directories(Hana INTERFACE ${Hana_SOURCE_DIR}/include)
 endif()
 
+set(smooth_version 1.1.0)
 cpmaddpackage(
   NAME smooth
-  VERSION master
+  VERSION ${smooth_version}
   GIT_REPOSITORY https://github.com/pettni/smooth.git
-  GIT_TAG master
+  GIT_TAG 08c5d55bd6756526ea9d83fea4685e4ed6fc6186
   DOWNLOAD_ONLY YES
 )
 if(smooth_ADDED)
   add_library(smooth INTERFACE IMPORTED)
-  target_include_directories(smooth INTERFACE ${smooth_SOURCE_DIR}/include)
-  # hack to create version file
-  configure_file(
-    ${smooth_SOURCE_DIR}/config/version.hpp.in
-    ${smooth_SOURCE_DIR}/include/smooth/version.hpp @ONLY
-  )
+  target_include_directories(smooth INTERFACE ${CMAKE_CURRENT_BINARY_DIR}/include ${smooth_SOURCE_DIR}/include)
+  # smooth's version template reads the top-level project version.
+  block()
+    set(CMAKE_PROJECT_VERSION ${smooth_version})
+    string(REPLACE "." ";" parts "${smooth_version}")
+    list(GET parts 0 CMAKE_PROJECT_VERSION_MAJOR)
+    list(GET parts 1 CMAKE_PROJECT_VERSION_MINOR)
+    list(GET parts 2 CMAKE_PROJECT_VERSION_PATCH)
+    configure_file(
+      ${smooth_SOURCE_DIR}/config/version.hpp.in
+      ${CMAKE_CURRENT_BINARY_DIR}/include/smooth/version.hpp @ONLY
+    )
+  endblock()
 endif()
 
 cpmaddpackage(
