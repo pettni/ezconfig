@@ -170,13 +170,33 @@ and `gInstance` with a local factory or a [named accessor](tests/registration.cp
 The old factory traits, `global.hpp`, and `macro.hpp` are removed.
 `ManyFactory` now returns a vector of pointers. Use `Factory` for one result.
 
-## TODOs
+## Using the installed package
 
-- [x] Extra yaml types decode
-- [ ] Extra yaml types encode
-- [ ] Extra json types decode
-- [ ] Extra json types encode
+Install the headers and CMake package with `cmake -S . -B build` followed by
+`cmake --install build --prefix /path/to/prefix`. Add that prefix to
+`CMAKE_PREFIX_PATH` when configuring the consuming project.
 
+```cmake
+find_package(ezconfig 0.2 CONFIG REQUIRED)
+target_link_libraries(my_app PRIVATE ezconfig::ezconfig)
+```
+
+The target requests C++20. Link the parser you use separately, such as
+`yaml-cpp::yaml-cpp` or `nlohmann_json::nlohmann_json`. Only the test build
+downloads dependencies.
+
+## Optional YAML converters
+
+Include the corresponding header under `ezconfig/yaml_types/` before using
+a conversion. The additional dependencies are needed only for that header.
+
+| Header | Types | Operations |
+| --- | --- | --- |
+| `stl.hpp` | Optional values, unordered maps, filesystem paths, and signed 64-bit durations | Decode and encode |
+| `eigen.hpp` | Eigen vectors, matrices, and quaternions | Decode |
+| `enum.hpp` | Scoped enums by name using magic_enum | Decode |
+| `hana.hpp` | Boost.Hana structs and tagged variants using `ezconfig::variant_hana_maps` | Decode |
+| `smooth.hpp` | smooth SO2, SE2, SO3, and SE3 using Eigen | Decode |
 
 <!-- MARKDOWN LINKS AND IMAGES -->
 [doc-link]: https://pettni.github.io/ezconfig

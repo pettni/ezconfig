@@ -16,3 +16,9 @@ jobs:
     - uses: lukka/get-cmake@v4.5.2
     - name: Build cmake workflow
       run: cmake --workflow --preset ci
+    - name: Test installed CMake package
+      run: |
+        cmake --install build --config Release --prefix "$RUNNER_TEMP/ezconfig"
+        cmake -S tests/installed -B build/consumer -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/ezconfig"
+        cmake --build build/consumer
+        build/consumer/consumer
