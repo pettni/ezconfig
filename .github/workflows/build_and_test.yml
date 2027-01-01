@@ -18,7 +18,7 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 60
 
     steps:
@@ -28,7 +28,8 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends cmake ninja-build
+          sudo apt-get install -y --no-install-recommends \
+            cmake ninja-build libboost-dev libcatch2-dev libeigen3-dev libyaml-cpp-dev nlohmann-json3-dev
       - name: Build and test
         run: cmake --workflow --preset ci
       - name: Test installed CMake package

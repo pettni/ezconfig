@@ -1,31 +1,55 @@
 include(${CMAKE_CURRENT_LIST_DIR}/../cmake/CPM.cmake)
 
-cpmaddpackage("gh:catchorg/Catch2@3.16.1")
-include(${Catch2_SOURCE_DIR}/extras/Catch.cmake)
-cpmaddpackage("gh:jbeder/yaml-cpp#yaml-cpp-0.9.0@0.9.0")
-cpmaddpackage("gh:nlohmann/json@3.12.0")
-
-cpmaddpackage(
-  NAME Eigen
-  VERSION 3.4.0
-  URL https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.gz
-  DOWNLOAD_ONLY YES
-)
-if(Eigen_ADDED)
-  add_library(Eigen INTERFACE IMPORTED)
-  target_include_directories(Eigen INTERFACE ${Eigen_SOURCE_DIR})
+find_package(Catch2 3 CONFIG QUIET)
+if(Catch2_FOUND)
+  list(APPEND CMAKE_MODULE_PATH "${Catch2_DIR}")
+  include(Catch)
+else()
+  cpmaddpackage("gh:catchorg/Catch2@3.16.1")
+  include(${Catch2_SOURCE_DIR}/extras/Catch.cmake)
 endif()
 
-cpmaddpackage(
-  NAME Hana
-  VERSION 1.88.0
-  GIT_REPOSITORY https://github.com/boostorg/hana.git
-  GIT_TAG boost-1.88.0
-  DOWNLOAD_ONLY YES
-)
-if(Hana_ADDED)
-  add_library(Hana INTERFACE IMPORTED)
-  target_include_directories(Hana INTERFACE ${Hana_SOURCE_DIR}/include)
+find_package(yaml-cpp 0.8 CONFIG QUIET)
+if(NOT yaml-cpp_FOUND)
+  cpmaddpackage("gh:jbeder/yaml-cpp#yaml-cpp-0.9.0@0.9.0")
+endif()
+
+find_package(nlohmann_json 3.11 CONFIG QUIET)
+if(NOT nlohmann_json_FOUND)
+  cpmaddpackage("gh:nlohmann/json@3.12.0")
+endif()
+
+find_package(Eigen3 3.4 CONFIG QUIET)
+if(TARGET Eigen3::Eigen)
+  add_library(Eigen ALIAS Eigen3::Eigen)
+else()
+  cpmaddpackage(
+    NAME Eigen
+    VERSION 3.4.0
+    URL https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.gz
+    DOWNLOAD_ONLY YES
+  )
+  if(Eigen_ADDED)
+    add_library(Eigen INTERFACE IMPORTED)
+    target_include_directories(Eigen INTERFACE ${Eigen_SOURCE_DIR})
+  endif()
+endif()
+
+find_package(Boost QUIET)
+if(TARGET Boost::headers)
+  add_library(Hana ALIAS Boost::headers)
+else()
+  cpmaddpackage(
+    NAME Hana
+    VERSION 1.88.0
+    GIT_REPOSITORY https://github.com/boostorg/hana.git
+    GIT_TAG boost-1.88.0
+    DOWNLOAD_ONLY YES
+  )
+  if(Hana_ADDED)
+    add_library(Hana INTERFACE IMPORTED)
+    target_include_directories(Hana INTERFACE ${Hana_SOURCE_DIR}/include)
+  endif()
 endif()
 
 set(smooth_version 1.1.0)
