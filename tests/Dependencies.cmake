@@ -83,9 +83,9 @@ endif()
 
 cpmaddpackage(
   NAME magic_enum
-  VERSION v0.9.7
+  VERSION v0.10.0
   GIT_REPOSITORY https://github.com/Neargye/magic_enum.git
-  GIT_TAG v0.9.7
+  GIT_TAG v0.10.0
   DOWNLOAD_ONLY YES
 )
 if(magic_enum_ADDED)
