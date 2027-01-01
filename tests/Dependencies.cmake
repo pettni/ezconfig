@@ -25,8 +25,8 @@ if(TARGET Eigen3::Eigen)
 else()
   cpmaddpackage(
     NAME Eigen
-    VERSION 3.4.0
-    URL https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.gz
+    VERSION 3.4.1
+    URL https://gitlab.com/libeigen/eigen/-/archive/3.4.1/eigen-3.4.1.tar.gz
     DOWNLOAD_ONLY YES
   )
   if(Eigen_ADDED)
