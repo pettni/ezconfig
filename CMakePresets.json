@@ -1,61 +1,59 @@
 {
   "version": 6,
-  "cmakeMinimumRequired": {
-    "major": 3,
-    "minor": 25,
-    "patch": 0
-  },
   "configurePresets": [
     {
       "name": "default",
-      "displayName": "Ninja Multi-Config",
-      "description": "Default build using Ninja generator",
       "generator": "Ninja Multi-Config",
       "binaryDir": "${sourceDir}/build",
       "cacheVariables": {
         "CMAKE_CONFIGURATION_TYPES": "Release;Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": true,
         "BUILD_TESTS": true
-      },
-      "environment": {},
-      "vendor": {}
+      }
     }
   ],
   "buildPresets": [
     {
-      "name": "default",
-      "configurePreset": "default"
+      "name": "release",
+      "configurePreset": "default",
+      "configuration": "Release"
     },
     {
       "name": "debug",
-      "inherits": "default",
+      "configurePreset": "default",
       "configuration": "Debug"
+    },
+    {
+      "name": "default",
+      "inherits": "release"
     }
   ],
   "testPresets": [
     {
-      "name": "default",
+      "name": "release",
       "configurePreset": "default",
+      "configuration": "Release",
       "output": {
         "outputOnFailure": true
       },
       "execution": {
-        "noTestsAction": "error",
-        "stopOnFailure": true
+        "noTestsAction": "error"
       }
     },
     {
       "name": "debug",
-      "inherits": "default",
-      "configuration": "Debug"
-    }
-  ],
-  "packagePresets": [
+      "configurePreset": "default",
+      "configuration": "Debug",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
     {
       "name": "default",
-      "configurePreset": "default",
-      "generators": [
-        "TGZ"
-      ]
+      "inherits": "release"
     }
   ],
   "workflowPresets": [
@@ -76,11 +74,11 @@
         },
         {
           "type": "build",
-          "name": "default"
+          "name": "release"
         },
         {
           "type": "test",
-          "name": "default"
+          "name": "release"
         }
       ]
     }

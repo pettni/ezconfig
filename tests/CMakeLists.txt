@@ -45,22 +45,22 @@ target_link_libraries(test_json PRIVATE testopts nlohmann_json::nlohmann_json)
 catch_discover_tests(test_json)
 
 add_executable(test_yaml test_yaml.cpp)
-target_link_libraries(test_yaml PRIVATE testopts yaml-cpp)
+target_link_libraries(test_yaml PRIVATE testopts yaml-cpp::yaml-cpp)
 catch_discover_tests(test_yaml)
 
 add_library(test_yaml_lib STATIC test_yaml_lib.cpp test_direct_registration.cpp)
-target_link_libraries(test_yaml_lib PUBLIC ezconfig PRIVATE yaml-cpp nlohmann_json::nlohmann_json)
+target_link_libraries(test_yaml_lib PUBLIC ezconfig PRIVATE yaml-cpp::yaml-cpp nlohmann_json::nlohmann_json)
 
 add_executable(test_yaml_linking test_yaml_linking.cpp)
 # The registration-only archive has no symbols referenced by the executable.
 target_link_libraries(
-  test_yaml_linking PRIVATE testopts "$<LINK_LIBRARY:WHOLE_ARCHIVE,test_yaml_lib>" yaml-cpp nlohmann_json::nlohmann_json)
+  test_yaml_linking PRIVATE testopts "$<LINK_LIBRARY:WHOLE_ARCHIVE,test_yaml_lib>" yaml-cpp::yaml-cpp nlohmann_json::nlohmann_json)
 catch_discover_tests(test_yaml_linking)
 
 add_executable(test_readme test_readme.cpp)
-target_link_libraries(test_readme PRIVATE testopts yaml-cpp nlohmann_json::nlohmann_json)
+target_link_libraries(test_readme PRIVATE testopts yaml-cpp::yaml-cpp nlohmann_json::nlohmann_json)
 catch_discover_tests(test_readme)
 
 add_executable(test_yaml_extra test_yaml_extra.cpp)
-target_link_libraries(test_yaml_extra PRIVATE testopts Eigen Hana yaml-cpp smooth magic_enum)
+target_link_libraries(test_yaml_extra PRIVATE testopts Eigen Hana yaml-cpp::yaml-cpp smooth magic_enum)
 catch_discover_tests(test_yaml_extra)

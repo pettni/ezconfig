@@ -8,6 +8,13 @@
 * Uses [nlohmann_json][nlohjson-link] and [yaml-cpp][yamlcpp-link] for parsing.
 * [Documentation][doc-link].
 
+## CMake presets
+
+With CMake 3.25 or newer, Ninja and the test dependencies installed, run
+`cmake --preset default`, then `cmake --build --preset debug` and
+`ctest --preset debug`. Use `release` for an optimized build.
+`cmake --workflow --preset ci` runs both configurations.
+
 ## Examples
 
 Suppose we have a class hierarchy with members that need to be instantiated from config files or
