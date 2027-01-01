@@ -2,6 +2,12 @@ cmake_minimum_required(VERSION 3.25)
 
 include(Dependencies.cmake)
 
+option(ENABLE_COVERAGE "Collect coverage from Debug tests" OFF)
+if(ENABLE_COVERAGE)
+  add_compile_options($<$<CONFIG:Debug>:--coverage>)
+  add_link_options($<$<CONFIG:Debug>:--coverage>)
+endif()
+
 include(CTest)
 set(SANITIZERS "address,leak,undefined")
 
