@@ -1,7 +1,8 @@
 # ezconfig: Easy creation of C++ classes from json and yaml
 
-[![Github][lines-shield]][lines-link]
-[![CI Build and Test][ci-shield]][ci-link]
+[![Docs][doc-shield]][doc-link]
+[![CI][ci-shield]][ci-link]
+[![Coverage][cov-shield]][cov-link]
 [![License][license-shield]][license-link]
 
 * Small header-only library for creating objects from dynamic json or yaml data.
@@ -206,16 +207,15 @@ a conversion. The additional dependencies are needed only for that header.
 | `smooth.hpp` | smooth SO2, SE2, SO3, and SE3 using Eigen | Decode |
 
 <!-- MARKDOWN LINKS AND IMAGES -->
-[doc-link]: https://pettni.github.io/ezconfig
-
-[ci-shield]: https://img.shields.io/github/actions/workflow/status/pettni/ezconfig/build_and_test.yml?style=flat-square
-[ci-link]: https://github.com/pettni/ezconfig/actions/workflows/build_and_test.yml
-
-[license-shield]: https://img.shields.io/github/license/pettni/ezconfig.svg?style=flat-square
-[license-link]: https://github.com/pettni/ezconfig/blob/master/LICENSE
-
-[lines-shield]: https://img.shields.io/tokei/lines/github/pettni/ezconfig?style=flat-square
-[lines-link]: https://github.com/pettni/ezconfig
 
 [yamlcpp-link]: https://github.com/jbeder/yaml-cpp
 [nlohjson-link]: https://github.com/nlohmann/json
+
+[doc-shield]: https://img.shields.io/badge/docs-API-blue?style=flat-square
+[doc-link]: https://pettni.github.io/ezconfig/
+[ci-shield]: https://img.shields.io/github/actions/workflow/status/pettni/ezconfig/build_and_test.yml?branch=master&label=CI&style=flat-square
+[ci-link]: https://github.com/pettni/ezconfig/actions/workflows/build_and_test.yml
+[cov-shield]: https://img.shields.io/badge/coverage-not%20reported-lightgrey?style=flat-square
+[cov-link]: https://github.com/pettni/ezconfig/tree/master/tests
+[license-shield]: https://img.shields.io/github/license/pettni/ezconfig?style=flat-square
+[license-link]: https://github.com/pettni/ezconfig/blob/master/LICENSE
