@@ -215,7 +215,7 @@ a conversion. The additional dependencies are needed only for that header.
 [doc-link]: https://pettni.github.io/ezconfig/
 [ci-shield]: https://img.shields.io/github/actions/workflow/status/pettni/ezconfig/build_and_test.yml?branch=master&label=CI&style=flat-square
 [ci-link]: https://github.com/pettni/ezconfig/actions/workflows/build_and_test.yml
-[cov-shield]: https://img.shields.io/codecov/c/gh/pettni/ezconfig/master?style=flat-square
-[cov-link]: https://codecov.io/gh/pettni/ezconfig
+[cov-shield]: https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fpettni%2Fezconfig%2Fcoverage%2Fcoverage.json&style=flat-square
+[cov-link]: https://github.com/pettni/ezconfig/actions/workflows/build_and_test.yml?query=branch%3Amaster
 [license-shield]: https://img.shields.io/github/license/pettni/ezconfig?style=flat-square
 [license-link]: https://github.com/pettni/ezconfig/blob/master/LICENSE
