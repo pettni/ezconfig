@@ -1,6 +1,6 @@
 include(${CMAKE_CURRENT_LIST_DIR}/../cmake/CPM.cmake)
 
-cpmaddpackage("gh:catchorg/Catch2@3.4.0")
+cpmaddpackage("gh:catchorg/Catch2@3.16.1")
 include(${Catch2_SOURCE_DIR}/extras/Catch.cmake)
 cpmaddpackage("gh:jbeder/yaml-cpp#yaml-cpp-0.9.0@0.9.0")
 cpmaddpackage("gh:nlohmann/json@3.12.0")

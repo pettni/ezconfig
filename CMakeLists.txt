@@ -1,8 +1,7 @@
 cmake_minimum_required(VERSION 3.15)
 project(ezconfig VERSION 0.2.0)
 
-set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+include(GNUInstallDirs)
 
 option(BUILD_TESTS "Build the tests." OFF)
 
@@ -11,17 +10,16 @@ option(BUILD_TESTS "Build the tests." OFF)
 # ---------------------------------------------------------------------------------------
 
 add_library(ezconfig INTERFACE)
+add_library(ezconfig::ezconfig ALIAS ezconfig)
 target_compile_features(ezconfig INTERFACE cxx_std_20)
 target_include_directories(
   ezconfig INTERFACE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-                     $<INSTALL_INTERFACE:include>
+                     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
 )
 
 # ---------------------------------------------------------------------------------------
 # INSTALLATION
 # ---------------------------------------------------------------------------------------
-
-include(GNUInstallDirs)
 
 # Header files
 install(DIRECTORY ${PROJECT_SOURCE_DIR}/include/${PROJECT_NAME}
