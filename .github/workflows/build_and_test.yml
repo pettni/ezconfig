@@ -32,7 +32,15 @@ jobs:
             cmake ninja-build gcovr libboost-dev libcatch2-dev libeigen3-dev libyaml-cpp-dev nlohmann-json3-dev
       - name: Build and test
         run: |
-          cmake --preset default -DENABLE_COVERAGE=ON
+          # Exercise the proposed fallback even if the runner has a system package.
+          case "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" in
+            automation/update-Catch2) package=Catch2 ;;
+            automation/update-json) package=nlohmann_json ;;
+            automation/update-yaml-cpp) package=yaml-cpp ;;
+            automation/update-Eigen) package=Eigen3 ;;
+            automation/update-Hana) package=Boost ;;
+          esac
+          cmake --preset default -DENABLE_COVERAGE=ON ${package:+"-DCMAKE_DISABLE_FIND_PACKAGE_$package=ON"}
           cmake --workflow --preset ci
       - name: Test installed CMake package
         run: |
