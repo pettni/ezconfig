@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
@@ -29,12 +30,27 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            cmake ninja-build libboost-dev libcatch2-dev libeigen3-dev libyaml-cpp-dev nlohmann-json3-dev
+            cmake ninja-build lcov libboost-dev libcatch2-dev libeigen3-dev libyaml-cpp-dev nlohmann-json3-dev
       - name: Build and test
-        run: cmake --workflow --preset ci
+        run: |
+          cmake --preset default -DENABLE_COVERAGE=ON
+          cmake --workflow --preset ci
       - name: Test installed CMake package
         run: |
           cmake --install build --config Release --prefix "$RUNNER_TEMP/ezconfig"
           cmake -S tests/installed -B build/consumer -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/ezconfig"
           cmake --build build/consumer
           build/consumer/consumer
+
+      - name: Collect library coverage
+        run: |
+          lcov --capture --directory build/tests/CMakeFiles --base-directory "$PWD" \
+            --include "$PWD/include/*" -o coverage.info
+          lcov --summary coverage.info
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
+        with:
+          use_oidc: true
+          files: coverage.info
+          disable_search: true
