@@ -57,7 +57,7 @@ cpmaddpackage(
   NAME smooth
   VERSION ${smooth_version}
   GIT_REPOSITORY https://github.com/pettni/smooth.git
-  GIT_TAG 08c5d55bd6756526ea9d83fea4685e4ed6fc6186
+  GIT_TAG 201a25a858eb4e6183a174bede8af9d975aff596
   DOWNLOAD_ONLY YES
 )
 if(smooth_ADDED)
