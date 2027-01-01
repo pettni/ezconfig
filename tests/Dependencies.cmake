@@ -41,9 +41,9 @@ if(TARGET Boost::headers)
 else()
   cpmaddpackage(
     NAME Hana
-    VERSION 1.88.0
+    VERSION 1.93.0
     GIT_REPOSITORY https://github.com/boostorg/hana.git
-    GIT_TAG boost-1.88.0
+    GIT_TAG boost-1.93.0
     DOWNLOAD_ONLY YES
   )
   if(Hana_ADDED)
