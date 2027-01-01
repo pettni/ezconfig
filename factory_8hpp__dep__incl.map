@@ -1,7 +1,7 @@
 <map id="include/ezconfig/factory.hpp" name="include/ezconfig/factory.hpp">
-<area shape="rect" id="Node000001" title="Factory base class." alt="" coords="92,5,273,31"/>
-<area shape="rect" id="Node000002" href="$json_8hpp_source.html" title=" " alt="" coords="5,79,171,105"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,43,105,81,102,77,153,39"/>
-<area shape="rect" id="Node000003" href="$yaml_8hpp_source.html" title=" " alt="" coords="194,79,363,105"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="212,38,264,76,261,81,209,43"/>
+<area shape="rect" id="Node000001" title="Factory base class." alt="" coords="102,5,304,33"/>
+<area shape="rect" id="Node000002" href="$json_8hpp_source.html" title=" " alt="" coords="5,81,191,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,41,118,83,115,78,170,43"/>
+<area shape="rect" id="Node000003" href="$yaml_8hpp_source.html" title=" " alt="" coords="214,81,406,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="236,40,294,81,288,80,234,45"/>
 </map>

@@ -1,4 +1,6 @@
 var searchData=
 [
-  ['and_20yaml_0',['ezconfig: Easy creation of C++ classes from json and yaml',['../index.html',1,'']]]
+  ['0_0',['Migrating from 0.1 to 0.2.0',['../index.html#autotoc_md8',1,'']]],
+  ['0_201_20to_200_202_200_1',['Migrating from 0.1 to 0.2.0',['../index.html#autotoc_md8',1,'']]],
+  ['0_202_200_2',['Migrating from 0.1 to 0.2.0',['../index.html#autotoc_md8',1,'']]]
 ];
