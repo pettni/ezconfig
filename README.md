@@ -118,7 +118,7 @@ cover STL, Eigen, enums, Boost.Hana and smooth types.
 ## Upgrading to 0.3
 
 Change CMake package requests from `0.2` to `0.3`. In both `ezconfig::yaml` and
-`ezconfig::json`, replace `AddTo` with `add_to`. The registration macros are unchanged.
+`ezconfig::json`, replace `AddTo` with `add`. The registration macros are unchanged.
 
 | 0.2 | 0.3 | Factory |
 | --- | --- | --- |

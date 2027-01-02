@@ -43,8 +43,8 @@ void register_types(ezconfig::json::Factory<Sensor> & factory);
 ```
 
 Define each overload once, where the derived types and their converters are
-visible. Here `add_to<Constant, int>` decodes an integer and passes it to the
-constructor. Use `add_to<Constant>` if the parser can decode `Constant` directly.
+visible. Here `add<Constant, int>` decodes an integer and passes it to the
+constructor. Use `add<Constant>` if the parser can decode `Constant` directly.
 
 `sensor.cpp`
 
@@ -55,12 +55,12 @@ namespace app {
 
 void register_types(ezconfig::yaml::Factory<Sensor> & factory)
 {
-  ezconfig::yaml::add_to<Constant, int>(factory, "!constant");
+  ezconfig::yaml::add<Constant, int>(factory, "!constant");
 }
 
 void register_types(ezconfig::json::Factory<Sensor> & factory)
 {
-  ezconfig::json::add_to<Constant, int>(factory, "constant");
+  ezconfig::json::add<Constant, int>(factory, "constant");
 }
 
 }  // namespace app
@@ -127,7 +127,7 @@ target_link_libraries(my_app PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,sensors>")
 ## Use a local factory
 
 A local factory starts empty, independent of macros and `register_types`.
-Populate it with `add_to` and pass it to `create`. Two factories can give
+Populate it with `add` and pass it to `create`. Two factories can give
 the same tag different meanings.
 
 ```cpp
@@ -136,11 +136,11 @@ the same tag different meanings.
 int main()
 {
   ezconfig::yaml::Factory<app::Sensor> yaml;
-  ezconfig::yaml::add_to<app::Constant, int>(yaml, "!local");
+  ezconfig::yaml::add<app::Constant, int>(yaml, "!local");
   auto a = ezconfig::yaml::create(yaml, YAML::Load("!local 42"));
 
   ezconfig::json::Factory<app::Sensor> json;
-  ezconfig::json::add_to<app::Constant, int>(json, "local");
+  ezconfig::json::add<app::Constant, int>(json, "local");
   auto b = ezconfig::json::create(json, {{"local", 42}});
   return a->read() == 42 && b->read() == 42 ? 0 : 1;
 }
@@ -148,11 +148,11 @@ int main()
 
 ## Registration errors
 
-`add_to` throws `std::logic_error` for a duplicate tag in the same factory.
+`add` throws `std::logic_error` for a duplicate tag in the same factory.
 YAML throws the same exception for a missing leading `!` or a bare `!`.
 JSON uses the key of a single-entry object as written.
 
-You can catch registration errors around a local `add_to` or the first
+You can catch registration errors around a local `add` or the first
 call that triggers `register_types`. An exception escaping a macro initializer
 calls `std::terminate`, so a handler in `main` cannot catch it.
 
