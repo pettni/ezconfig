@@ -16,9 +16,6 @@ With CMake 3.25 or newer, Ninja and the test dependencies installed, run
 `ctest --preset debug`. Use `release` for an optimized build.
 `cmake --workflow --preset ci` runs both configurations with Debug coverage and sanitizers.
 
-CI builds in `build/ci`. For standalone CMake builds, use `-DEZCONFIG_BUILD_TESTS=ON`
-and optionally `-DEZCONFIG_ENABLE_SANITIZERS=ON` or `-DEZCONFIG_ENABLE_COVERAGE=ON`.
-
 ## Examples
 
 Suppose we have a class hierarchy with members that need to be instantiated from config files or

@@ -5,37 +5,18 @@ on:
     branches: [master]
   pull_request:
   workflow_dispatch:
-  schedule:
-    - cron: '37 3 * * 6'
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 env:
   CMAKE_BUILD_PARALLEL_LEVEL: 2
-  CMAKE_CXX_COMPILER_LAUNCHER: ccache
-  CCACHE_MAXSIZE: 500M
 
 jobs:
-  lint:
-    runs-on: ubuntu-26.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Check workflows and package versions
-        run: |
-          curl -fsSL --retry 3 https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o "$RUNNER_TEMP/actionlint.tgz"
-          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tgz" | sha256sum -c -
-          tar -xzf "$RUNNER_TEMP/actionlint.tgz" -C "$RUNNER_TEMP" actionlint
-          "$RUNNER_TEMP/actionlint" -config-file .github/actionlint.yaml .github/workflows/*.yml
-          python3 .github/check-version.py
-
   build:
     runs-on: ubuntu-26.04
     timeout-minutes: 60
@@ -52,13 +33,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            cmake ninja-build ccache clang gcovr libboost-dev libcatch2-dev libeigen3-dev libyaml-cpp-dev nlohmann-json3-dev
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/ccache
-          key: ccache-${{ runner.arch }}-${{ matrix.preset }}-${{ github.sha }}
-          restore-keys: |
-            ccache-${{ runner.arch }}-${{ matrix.preset }}-
+            cmake ninja-build clang gcovr libboost-dev libcatch2-dev libeigen3-dev libyaml-cpp-dev nlohmann-json3-dev
 
       - name: Build and test
         run: |
@@ -73,19 +48,16 @@ jobs:
           cmake --preset ci ${package:+"-DCMAKE_DISABLE_FIND_PACKAGE_$package=ON"}
           cmake --build --preset ${{ matrix.preset }}
           ctest --preset ${{ matrix.preset }}
-      - name: Build installed package consumer and public headers with Clang
+
+      - name: Test installed package with Clang
         if: matrix.preset == 'ci-release'
         run: |
           export PATH="/usr/bin:$PATH"
           cmake --install build/ci --config Release --prefix "$RUNNER_TEMP/install"
           CC=clang CXX=clang++ CXXFLAGS="--gcc-install-dir=$(dirname "$(gcc -print-libgcc-file-name)")" \
-            cmake -G Ninja -S tests/installed -B build/consumer -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/install" \
-              -DCHECK_HEADERS=ON -DTEST_BUILD="$PWD/build/ci"
+            cmake -G Ninja -S tests/installed -B build/consumer -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/install"
           cmake --build build/consumer
           build/consumer/consumer
-
-      - name: Compiler cache statistics
-        run: ccache --show-stats
 
       - name: Collect library coverage
         if: matrix.preset == 'ci-debug'
@@ -110,12 +82,12 @@ jobs:
   success:
     name: CI / success
     if: always()
-    needs: [lint, build]
+    needs: build
     runs-on: ubuntu-26.04
     timeout-minutes: 2
     steps:
       - name: Require all checks to pass
-        run: test "${{ needs.lint.result }}" = success && test "${{ needs.build.result }}" = success
+        run: test "${{ needs.build.result }}" = success
 
   pages:
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'

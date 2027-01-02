@@ -2,17 +2,13 @@ cmake_minimum_required(VERSION 3.25)
 
 include(Dependencies.cmake)
 
-if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR AND DEFINED ENABLE_COVERAGE AND NOT DEFINED EZCONFIG_ENABLE_COVERAGE)
-  set(EZCONFIG_ENABLE_COVERAGE "${ENABLE_COVERAGE}")
-endif()
-option(EZCONFIG_ENABLE_COVERAGE "Collect coverage from Debug tests" OFF)
-if(EZCONFIG_ENABLE_COVERAGE)
+option(ENABLE_COVERAGE "Collect coverage from Debug tests" OFF)
+if(ENABLE_COVERAGE)
   add_compile_options($<$<CONFIG:Debug>:--coverage>)
   add_link_options($<$<CONFIG:Debug>:--coverage>)
 endif()
 
 include(CTest)
-option(EZCONFIG_ENABLE_SANITIZERS "Enable sanitizers for Debug tests" OFF)
 set(SANITIZERS "address,leak,undefined")
 
 add_library(testopts INTERFACE)
@@ -20,7 +16,7 @@ target_link_libraries(testopts INTERFACE ezconfig Catch2::Catch2WithMain)
 target_compile_options(
   testopts
   INTERFACE -fdiagnostics-color=always
-            $<$<AND:$<CONFIG:Debug>,$<BOOL:${EZCONFIG_ENABLE_SANITIZERS}>>:-fsanitize=${SANITIZERS}>
+            $<$<CONFIG:Debug>:-fsanitize=${SANITIZERS}>
             -Wall
             -Wcast-align
             -Wconversion
@@ -37,7 +33,7 @@ target_compile_options(
             -Wsign-conversion
             -Wunused
 )
-target_link_options(testopts INTERFACE $<$<AND:$<CONFIG:Debug>,$<BOOL:${EZCONFIG_ENABLE_SANITIZERS}>>:-fsanitize=${SANITIZERS}>)
+target_link_options(testopts INTERFACE $<$<CONFIG:Debug>:-fsanitize=${SANITIZERS}>)
 
 add_executable(test_general registration.cpp test_general.cpp)
 target_link_libraries(test_general PRIVATE testopts)

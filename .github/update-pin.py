@@ -1,7 +1,6 @@
 """Refresh a single test dependency, keeping its version and source metadata together."""
 
 import json
-import os
 import re
 import subprocess
 import sys
@@ -18,10 +17,6 @@ def release(repo):
 
 def replace(pattern, value):
     global text
-    if not revisions:
-        match = re.search(pattern, text, flags=re.MULTILINE)
-        if match:
-            revisions.extend([match[0], value])
     text, count = re.subn(pattern, lambda _: value, text, flags=re.MULTILINE)
     if count != 1:
         raise ValueError(f"Expected one match for {pattern}, found {count}")
@@ -33,7 +28,6 @@ def version(tag):
     return tag
 
 
-revisions = []
 name = sys.argv[1]
 path = Path("cmake/CPM.cmake" if name == "CPM" else "tests/Dependencies.cmake")
 text = path.read_text()
@@ -80,20 +74,3 @@ else:
     replace(r'(?<=gh:' + re.escape(repo) + r')[^"]+', spec)
 
 path.write_text(text)
-
-# The first substitution is the upstream version, before any derived metadata.
-if "GITHUB_OUTPUT" in os.environ:
-    upstream = {
-        "smooth": "pettni/smooth",
-        "CPM": "cpm-cmake/CPM.cmake",
-        "Hana": "boostorg/hana",
-        "magic_enum": "Neargye/magic_enum",
-        "json": "nlohmann/json",
-        "yaml-cpp": "jbeder/yaml-cpp",
-        "Catch2": "catchorg/Catch2",
-    }
-    prefix = {"smooth": "", "Eigen": "", "Hana": "boost-", "yaml-cpp": "yaml-cpp-"}.get(name, "v")
-    old, new = (prefix + ref.split("@")[-1] for ref in revisions)
-    url = "https://gitlab.com/libeigen/eigen/-" if name == "Eigen" else f"https://github.com/{upstream[name]}"
-    with open(os.environ["GITHUB_OUTPUT"], "a") as out:
-        print(f"comparison=[{old} → {new}]({url}/compare/{old}...{new})", file=out)

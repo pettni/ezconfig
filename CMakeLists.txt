@@ -3,10 +3,7 @@ project(ezconfig VERSION 0.2.0)
 
 include(GNUInstallDirs)
 
-if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR AND DEFINED BUILD_TESTS AND NOT DEFINED EZCONFIG_BUILD_TESTS)
-  set(EZCONFIG_BUILD_TESTS "${BUILD_TESTS}")
-endif()
-option(EZCONFIG_BUILD_TESTS "Build the tests." OFF)
+option(BUILD_TESTS "Build the tests." OFF)
 
 # ---------------------------------------------------------------------------------------
 # TARGETS
@@ -76,7 +73,7 @@ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake
 # TESTING
 # ---------------------------------------------------------------------------------------
 
-if(EZCONFIG_BUILD_TESTS)
+if(BUILD_TESTS)
   enable_testing()
   add_subdirectory(tests)
 endif()
