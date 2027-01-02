@@ -5,9 +5,10 @@
  * @brief Decode JSON objects using the same Boost.Hana adaptation as YAML.
  *
  * Include this header before decoding or registering the type. JSON decoding
- * needs only Boost.Hana and nlohmann JSON. Each adapted member requires a
- * matching key, even if the member has a default value. Extra keys are ignored.
- * A handwritten from_json takes precedence.
+ * needs only Boost.Hana and nlohmann JSON. The input must be an object, even
+ * for an empty struct. Each adapted member requires a matching key, even if
+ * the member has a default value. Extra keys are ignored. A handwritten
+ * from_json takes precedence.
  *
  * @code
  * #include <boost/hana/adapt_struct.hpp>
@@ -34,6 +35,8 @@
 
 #pragma once
 
+#include <type_traits>
+
 #include <boost/hana/at_key.hpp>
 #include <boost/hana/concept/struct.hpp>
 #include <boost/hana/for_each.hpp>
@@ -50,7 +53,16 @@ struct nlohmann::adl_serializer<T>
 
   static void from_json(const json & j, T & value)
   {
-    boost::hana::for_each(
-      boost::hana::keys(value), [&](auto key) { j.at(key.c_str()).get_to(boost::hana::at_key(value, key)); });
+    j.get_ref<const json::object_t &>();
+    boost::hana::for_each(boost::hana::keys(value), [&](auto key) {
+      const json & input = j.at(key.c_str());
+      auto & field       = boost::hana::at_key(value, key);
+      using Field        = std::remove_cvref_t<decltype(field)>;
+      if constexpr (requires { field = input.get<Field>(); }) {
+        field = input.get<Field>();
+      } else {
+        input.get_to(field);
+      }
+    });
   }
 };

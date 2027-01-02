@@ -35,14 +35,37 @@ struct Rectangle : Shape
 };
 
 struct Radius
-{ int value; };
+{
+  explicit Radius(int r) : value(r) {}
+  int value;
+};
 
 void from_json(const nlohmann::json & j, Radius & radius) { j.get_to(radius.value); }
 
+struct Id
+{ int value; };
+
+struct Circle
+{
+  Id id;
+  Radius radius{1};
+};
+
+struct Empty
+{};
+
 }  // namespace shapes
+
+template<>
+struct nlohmann::adl_serializer<shapes::Id>
+{
+  static shapes::Id from_json(const json & j) { return {j.get<int>()}; }
+};
 
 BOOST_HANA_ADAPT_STRUCT(shapes::Size, width, height);
 BOOST_HANA_ADAPT_STRUCT(shapes::Radius, value);
+BOOST_HANA_ADAPT_STRUCT(shapes::Circle, id, radius);
+BOOST_HANA_ADAPT_STRUCT(shapes::Empty);
 
 EZ_JSON_REGISTER(shapes::Shape, "rectangle", shapes::Rectangle, shapes::Size);
 EZ_YAML_REGISTER(shapes::Shape, "!rectangle", shapes::Rectangle, shapes::Size);
@@ -63,9 +86,23 @@ TEST_CASE("Hana JSON decoding requires every adapted member")
   REQUIRE_THROWS_AS(invalid.get<shapes::Size>(), nlohmann::json::type_error);
 }
 
-TEST_CASE("Hana preserves handwritten JSON converters")
+TEST_CASE("Empty Hana structs still require JSON objects")
 {
-  REQUIRE(nlohmann::json(5).get<shapes::Radius>().value == 5);
+  REQUIRE_NOTHROW(nlohmann::json::object().get<shapes::Empty>());
+  REQUIRE_THROWS_AS(nlohmann::json::array().get<shapes::Empty>(), nlohmann::json::type_error);
+  REQUIRE_THROWS_AS(nlohmann::json(1).get<shapes::Empty>(), nlohmann::json::type_error);
+}
+
+TEST_CASE("Hana supports value-returning and in-place JSON member converters")
+{
+  const nlohmann::json input = {{"id", 42}, {"radius", 5}};
+  const auto circle          = input.get<shapes::Circle>();
+  REQUIRE(circle.id.value == 42);
+  REQUIRE(circle.radius.value == 5);
+}
+
+TEST_CASE("Hana preserves handwritten JSON encoders")
+{
   const nlohmann::json input   = {{"width", 3}, {"height", 4}};
   const nlohmann::json encoded = input.get<shapes::Size>();
   REQUIRE(encoded == nlohmann::json::array({3, 4}));
