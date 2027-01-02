@@ -60,6 +60,8 @@ std::unique_ptr<Base> create_from(const Factory<Base> & factory, const YAML::Nod
   try {
     return factory.create(tag, y);
   } catch (const detail::TagError & e) {
+    // A registered creator may have failed a nested lookup.
+    if (factory.contains(tag)) { throw; }
     const bool missing = tag.empty() || tag == "?" || tag == "!";
     throw YAML::RepresentationException(
       y.Mark(), missing ? "Missing YAML tag. Expected a tag such as !name." : e.what());

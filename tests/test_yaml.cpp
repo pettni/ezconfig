@@ -190,6 +190,18 @@ TEST_CASE("YamlCustomCreatorError")
   REQUIRE_THROWS_WITH(yaml::create_from(factory, YAML::Load("!custom 1")), "custom error");
 }
 
+TEST_CASE("YamlNestedFactoryError")
+{
+  const Factory<TBase> inner;
+  yaml::Factory<TBase> outer;
+  const auto node = YAML::Load("bad");
+  outer.add(node.Tag(), [&](const YAML::Node & y) { return inner.create(y.Scalar()); });
+
+  REQUIRE_THROWS_WITH(
+    yaml::create_from(outer, node),
+    Catch::Matchers::StartsWith("No tags registered for this factory. Cannot create tag 'bad'"));
+}
+
 TEST_CASE("YamlInvalidTag")
 {
   yaml::Factory<TBase> f;

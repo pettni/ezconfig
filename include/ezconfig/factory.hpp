@@ -57,6 +57,9 @@ public:
     }
   }
 
+  /// Whether a creator is registered for this tag.
+  bool contains(const std::string & tag) const { return m_tags.contains(tag); }
+
   /// Return a sorted snapshot of the registered tags.
   std::vector<std::string> tags() const
   {
