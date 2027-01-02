@@ -22,7 +22,7 @@ concept SmartPointerEligible =
 /// Decode the tagged node as Intermediate and use it to construct Derived.
 template<typename Derived, typename Intermediate = Derived, typename Base>
   requires(std::is_same_v<std::remove_cv_t<Derived>, std::remove_cv_t<Base>> || std::has_virtual_destructor_v<Base>)
-void add_to(Factory<Base> & factory, const std::string & tag)
+void add(Factory<Base> & factory, const std::string & tag)
 {
   if (tag.size() < 2 || tag[0] != '!') { throw std::logic_error("yaml tag must start with !"); }
   factory.add(tag, [](const YAML::Node & y) { return std::make_unique<Derived>(y.as<Intermediate>()); });
@@ -37,7 +37,7 @@ std::vector<std::string> tags()
 
 /// Create an object from a tagged YAML node using the supplied factory.
 template<typename Base>
-std::unique_ptr<Base> create_from(const Factory<Base> & factory, const YAML::Node & y)
+std::unique_ptr<Base> create(const Factory<Base> & factory, const YAML::Node & y)
 {
   return factory.create(y.Tag(), y);
 }
@@ -45,9 +45,7 @@ std::unique_ptr<Base> create_from(const Factory<Base> & factory, const YAML::Nod
 /// Create an object using the default YAML factory.
 template<typename Base>
 std::unique_ptr<Base> create(const YAML::Node & y)
-{
-  return create_from(detail::default_factory<Factory<Base>>(), y);
-}
+{ return ::ezconfig::yaml::create(detail::default_factory<Factory<Base>>(), y); }
 
 }  // namespace ezconfig::yaml
 

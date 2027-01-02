@@ -118,8 +118,13 @@ cover STL, Eigen, enums, Boost.Hana and smooth types.
 ## Upgrading to 0.3
 
 Change CMake package requests from `0.2` to `0.3`. In both `ezconfig::yaml` and
-`ezconfig::json`, replace `AddTo`, `CreateFrom` and `Create` with `add_to`, `create_from`
-and `create`, respectively. The registration macros are unchanged.
+`ezconfig::json`, replace `AddTo` with `add`. The registration macros are unchanged.
+
+| 0.2 | 0.3 | Factory |
+| --- | --- | --- |
+| `Create<Base>(input)` | `create<Base>(input)` | Default for the base and format |
+| `CreateFrom(factory, input)` | `create(factory, input)` | Supplied by the caller, with `Base` deduced |
+
 The former `Decodable<Base>` is now `SmartPointerEligible<Base>`. A virtual destructor
 or a matching `register_types` function enables smart-pointer conversion even if no tags are registered.
 

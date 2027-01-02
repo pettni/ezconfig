@@ -52,12 +52,10 @@ struct Value : NonVirtualBase
 };
 
 template<typename Base>
-concept CanAddJsonValue =
-  requires(ezconfig::json::Factory<Base> & f) { ezconfig::json::add_to<Value, int>(f, "value"); };
+concept CanAddJsonValue = requires(ezconfig::json::Factory<Base> & f) { ezconfig::json::add<Value, int>(f, "value"); };
 
 template<typename Base>
-concept CanAddYamlValue =
-  requires(ezconfig::yaml::Factory<Base> & f) { ezconfig::yaml::add_to<Value, int>(f, "!value"); };
+concept CanAddYamlValue = requires(ezconfig::yaml::Factory<Base> & f) { ezconfig::yaml::add<Value, int>(f, "!value"); };
 
 static_assert(!CanAddJsonValue<NonVirtualBase>);
 static_assert(!CanAddYamlValue<NonVirtualBase>);

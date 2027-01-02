@@ -115,6 +115,6 @@ Factory & default_factory()
 #define EZCONFIG_JOIN(a, b) EZCONFIG_JOIN_IMPL(a, b)
 #define EZCONFIG_REGISTER(format, Base, tag, ...)                                         \
   [[maybe_unused]] static const bool EZCONFIG_JOIN(ezconfig_registration_, __COUNTER__) = \
-    (::ezconfig::format::add_to<__VA_ARGS__>(                                             \
+    (::ezconfig::format::add<__VA_ARGS__>(                                                \
        ::ezconfig::detail::default_factory<::ezconfig::format::Factory<Base>>(), tag),    \
      true)

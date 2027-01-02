@@ -22,7 +22,7 @@ concept SmartPointerEligible =
 /// Decode the tagged value as Intermediate and use it to construct Derived.
 template<typename Derived, typename Intermediate = Derived, typename Base>
   requires(std::is_same_v<std::remove_cv_t<Derived>, std::remove_cv_t<Base>> || std::has_virtual_destructor_v<Base>)
-void add_to(Factory<Base> & factory, const std::string & tag)
+void add(Factory<Base> & factory, const std::string & tag)
 {
   factory.add(tag, [](const nlohmann::json & j) { return std::make_unique<Derived>(j.get<Intermediate>()); });
 }
@@ -36,7 +36,7 @@ std::vector<std::string> tags()
 
 /// Create an object from a tagged JSON value using the supplied factory.
 template<typename Base>
-std::unique_ptr<Base> create_from(const Factory<Base> & factory, const nlohmann::json & json)
+std::unique_ptr<Base> create(const Factory<Base> & factory, const nlohmann::json & json)
 {
   if (!json.is_object() || json.size() != 1) {
     throw std::logic_error("Expected dictionary of size 1 of format {tag: object}");
@@ -47,9 +47,7 @@ std::unique_ptr<Base> create_from(const Factory<Base> & factory, const nlohmann:
 /// Create an object using the default JSON factory.
 template<typename Base>
 std::unique_ptr<Base> create(const nlohmann::json & json)
-{
-  return create_from(detail::default_factory<Factory<Base>>(), json);
-}
+{ return ::ezconfig::json::create(detail::default_factory<Factory<Base>>(), json); }
 
 }  // namespace ezconfig::json
 
