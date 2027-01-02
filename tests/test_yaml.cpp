@@ -14,7 +14,7 @@ public:
 };
 
 struct Unregistered {};
-static_assert(!yaml::Decodable<Unregistered>);
+static_assert(!yaml::SmartPointerEligible<Unregistered>);
 
 class TDerived1 : public TBase
 {
@@ -58,9 +58,9 @@ struct YAML::convert<TDerived3>
 
 void register_types(yaml::Factory<TBase> & f)
 {
-  yaml::AddTo<TDerived1, std::string>(f, "!d1");
-  yaml::AddTo<TDerived2, int>(f, "!d2");
-  yaml::AddTo<TDerived3>(f, "!d3");
+  yaml::add<TDerived1, std::string>(f, "!d1");
+  yaml::add<TDerived2, int>(f, "!d2");
+  yaml::add<TDerived3>(f, "!d3");
 }
 
 namespace yaml_registration {
@@ -75,7 +75,7 @@ int registrations = 0;
 void register_types(yaml::Factory<Value> & f)
 {
   ++registrations;
-  yaml::AddTo<Value, int>(f, "!value");
+  yaml::add<Value, int>(f, "!value");
 }
 
 struct RetryValue : TDerived2
@@ -88,8 +88,8 @@ int attempts = 0;
 void register_types(yaml::Factory<RetryValue> & f)
 {
   ++attempts;
-  yaml::AddTo<RetryValue, int>(f, "!value");
-  if (attempts == 1) { yaml::AddTo<RetryValue, int>(f, "!value"); }
+  yaml::add<RetryValue, int>(f, "!value");
+  if (attempts == 1) { yaml::add<RetryValue, int>(f, "!value"); }
 }
 
 }  // namespace yaml_registration
@@ -99,9 +99,9 @@ TEST_CASE("YamlLazyRegistration")
   using namespace yaml_registration;
   const auto node = YAML::Load("!value 42");
   REQUIRE(registrations == 0);
-  REQUIRE(yaml::Create<Value>(node)->id() == "42");
+  REQUIRE(yaml::create<Value>(node)->id() == "42");
   REQUIRE(registrations == 1);
-  REQUIRE(yaml::Create<Value>(node)->id() == "42");
+  REQUIRE(yaml::create<Value>(node)->id() == "42");
   REQUIRE(node.as<std::unique_ptr<Value>>()->id() == "42");
   REQUIRE(node.as<std::shared_ptr<Value>>()->id() == "42");
   REQUIRE(registrations == 1);
@@ -111,9 +111,9 @@ TEST_CASE("YamlRegistrationRetry")
 {
   using namespace yaml_registration;
   const auto node = YAML::Load("!value 42");
-  REQUIRE_THROWS_AS(yaml::Create<RetryValue>(node), std::logic_error);
+  REQUIRE_THROWS_AS(yaml::create<RetryValue>(node), std::logic_error);
   REQUIRE(attempts == 1);
-  REQUIRE(yaml::Create<RetryValue>(node)->id() == "42");
+  REQUIRE(yaml::create<RetryValue>(node)->id() == "42");
   REQUIRE(attempts == 2);
 }
 
@@ -121,22 +121,22 @@ TEST_CASE("YamlLocalFactories")
 {
   yaml::Factory<TBase> strings;
   yaml::Factory<TBase> integers;
-  yaml::AddTo<TDerived1, std::string>(strings, "!local");
-  yaml::AddTo<TDerived2, int>(integers, "!local");
+  yaml::add<TDerived1, std::string>(strings, "!local");
+  yaml::add<TDerived2, int>(integers, "!local");
   const auto node = YAML::Load("!local +42");
-  REQUIRE(yaml::CreateFrom(strings, node)->id() == "+42");
-  REQUIRE(yaml::CreateFrom(integers, node)->id() == "42");
+  REQUIRE(yaml::create(strings, node)->id() == "+42");
+  REQUIRE(yaml::create(integers, node)->id() == "42");
 }
 
 TEST_CASE("YamlCreate")
 {
-  auto d1 = yaml::Create<TBase>(YAML::Load(R"(
+  auto d1 = yaml::create<TBase>(YAML::Load(R"(
 !d1
 hello
 )"));
   REQUIRE(d1->id() == "hello");
 
-  auto d2 = yaml::Create<TBase>(YAML::Load(R"(
+  auto d2 = yaml::create<TBase>(YAML::Load(R"(
 !d2
 123
 )"));
@@ -145,21 +145,21 @@ hello
 
 TEST_CASE("YamlCreateDirect")
 {
-  auto d3 = yaml::Create<TBase>(YAML::Load("!d3 {x: 1, y: 2}"));
+  auto d3 = yaml::create<TBase>(YAML::Load("!d3 {x: 1, y: 2}"));
   REQUIRE(d3->id() == "3");
 }
 
 TEST_CASE("YamlUnknownTag")
 {
   const auto node = YAML::Load("!unknown 123");
-  REQUIRE_THROWS_AS(yaml::Create<TBase>(node), std::logic_error);
+  REQUIRE_THROWS_AS(yaml::create<TBase>(node), std::logic_error);
 }
 
 TEST_CASE("YamlInvalidTag")
 {
   yaml::Factory<TBase> f;
-  REQUIRE_THROWS_AS((yaml::AddTo<TDerived1, std::string>(f, "d3")), std::logic_error);
-  REQUIRE_THROWS_AS((yaml::AddTo<TDerived1, std::string>(f, "!")), std::logic_error);
+  REQUIRE_THROWS_AS((yaml::add<TDerived1, std::string>(f, "d3")), std::logic_error);
+  REQUIRE_THROWS_AS((yaml::add<TDerived1, std::string>(f, "!")), std::logic_error);
 }
 
 TEST_CASE("YamlAsUnique")

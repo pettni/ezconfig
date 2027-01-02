@@ -38,6 +38,18 @@ TEST_CASE("AddExisting")
   REQUIRE_THROWS_AS(factory.add("d3", creator), std::logic_error);
 }
 
+TEST_CASE("TagsAreASortedSnapshot")
+{
+  Factory<TestBase> factory;
+  REQUIRE(factory.tags().empty());
+  auto creator = [] { return std::make_unique<TestDerived3>(); };
+  factory.add("z", creator);
+  const auto before = factory.tags();
+  factory.add("a", creator);
+  REQUIRE(before == std::vector<std::string>{"z"});
+  REQUIRE(factory.tags() == std::vector<std::string>{"a", "z"});
+}
+
 TEST_CASE("CreateDoesNotExist") { REQUIRE_THROWS_AS(test_factory().create("d5"), std::logic_error); }
 
 TEST_CASE("CreateMany")
@@ -50,6 +62,7 @@ TEST_CASE("CreateMany")
     return results;
   });
 
+  REQUIRE(factory.tags() == std::vector<std::string>{"many"});
   const auto results = factory.create("many");
   REQUIRE(results.size() == 2);
   REQUIRE(results[0]->id() == 1);

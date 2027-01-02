@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.15)
-project(ezconfig VERSION 0.2.0)
+project(ezconfig VERSION 0.3.0)
 
 include(GNUInstallDirs)
 

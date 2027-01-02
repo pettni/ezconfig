@@ -5,7 +5,7 @@
 [![Coverage][cov-shield]][cov-link]
 [![License][license-shield]][license-link]
 
-* Small header-only library for creating objects from dynamic json or yaml data.
+* Small header-only library for creating objects from dynamic json or yaml data. Requires C++20.
 * Uses [nlohmann_json][nlohjson-link] and [yaml-cpp][yamlcpp-link] for parsing.
 * [Documentation][doc-link].
 
@@ -109,11 +109,28 @@ Use each tag once per base and format. Compile registration files directly
 into your target or an object library so the linker keeps them. For explicit
 registration, see [the YAML tests](https://github.com/pettni/ezconfig/blob/master/tests/test_yaml.cpp).
 
+Use `factory.tags()` on a `Factory` or `ManyFactory` for a sorted copy of its tags.
+For the default factories, call `ezconfig::yaml::tags<MyBase>()` or `ezconfig::json::tags<MyBase>()`.
+
+The optional [YAML converters](https://github.com/pettni/ezconfig/tree/master/include/ezconfig/yaml_types)
+cover STL, Eigen, enums, Boost.Hana and smooth types.
+
+## Upgrading to 0.3
+
+Change CMake package requests from `0.2` to `0.3`. In both `ezconfig::yaml` and
+`ezconfig::json`, replace `AddTo` with `add`. The registration macros are unchanged.
+
+| 0.2 | 0.3 | Factory |
+| --- | --- | --- |
+| `Create<Base>(input)` | `create<Base>(input)` | Default for the base and format |
+| `CreateFrom(factory, input)` | `create(factory, input)` | Supplied by the caller, with `Base` deduced |
+
+The former `Decodable<Base>` is now `SmartPointerEligible<Base>`. A virtual destructor
+or a matching `register_types` function enables smart-pointer conversion even if no tags are registered.
+
 When upgrading from 0.1, keep `EZ_YAML_REGISTER` and `EZ_JSON_REGISTER`,
 remove the declaration and definition macros, and include `ezconfig/yaml.hpp`
 or `ezconfig/json.hpp` in place of the forward headers.
-The optional [YAML converters](https://github.com/pettni/ezconfig/tree/master/include/ezconfig/yaml_types)
-cover STL, Eigen, enums, Boost.Hana and smooth types.
 
 ## Build and test
 
@@ -121,7 +138,7 @@ Install with `cmake -S . -B build` and `cmake --install build --prefix /path/to/
 Add the prefix to `CMAKE_PREFIX_PATH` and link your parser separately.
 
 ```cmake
-find_package(ezconfig 0.2 CONFIG REQUIRED)
+find_package(ezconfig 0.3 CONFIG REQUIRED)
 target_link_libraries(my_app PRIVATE ezconfig::ezconfig)
 ```
 

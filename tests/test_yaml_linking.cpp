@@ -11,12 +11,14 @@
 
 TEST_CASE("YamlCreateLinked")
 {
+  REQUIRE(ezconfig::yaml::tags<mylib::TBase>() == std::vector<std::string>{"!d1", "!d2", "!d3"});
+
   const auto y1 = YAML::Load(R"(
 !d1
 hello
 )");
 
-  auto d1 = ezconfig::yaml::Create<mylib::TBase>(y1);
+  auto d1 = ezconfig::yaml::create<mylib::TBase>(y1);
   REQUIRE(d1->id() == "hello");
 
   const auto y2 = YAML::Load(R"(
@@ -24,7 +26,7 @@ hello
 123
 )");
 
-  auto d2 = ezconfig::yaml::Create<mylib::TBase>(y2);
+  auto d2 = ezconfig::yaml::create<mylib::TBase>(y2);
   REQUIRE(d2->id() == "123");
 
   const auto y3 = YAML::Load(R"(
@@ -46,8 +48,10 @@ hello
 
 TEST_CASE("JsonCreateLinked")
 {
+  REQUIRE(ezconfig::json::tags<mylib::TBase>() == std::vector<std::string>{"d1", "d3"});
+
   const nlohmann::json intermediate = {{"d1", "hello"}};
-  REQUIRE(ezconfig::json::Create<mylib::TBase>(intermediate)->id() == "hello");
+  REQUIRE(ezconfig::json::create<mylib::TBase>(intermediate)->id() == "hello");
 
   const nlohmann::json direct = {{"d3", 124}};
   REQUIRE(direct.get<std::shared_ptr<mylib::TBase>>()->id() == "124");
