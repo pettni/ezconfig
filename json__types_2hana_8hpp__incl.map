@@ -1,15 +1,17 @@
 <map id="include/ezconfig/json_types/hana.hpp" name="include/ezconfig/json_types/hana.hpp">
-<area shape="rect" id="Node000001" title="Decode JSON objects using the same Boost.Hana adaptation as YAML." alt="" coords="402,5,559,50"/>
+<area shape="rect" id="Node000001" title="Convert JSON objects using the same Boost.Hana adaptation as YAML." alt="" coords="391,5,548,50"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,106,97,134"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="399,41,265,66,110,101,100,104,98,99,109,95,264,61,404,39"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="121,106,288,134"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="417,50,260,104,258,99,412,51"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="312,98,460,143"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="460,49,420,90,417,85,455,51"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="484,106,666,134"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="504,48,553,96,548,95,502,53"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="689,106,845,134"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="549,48,713,101,708,101,549,53"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="869,106,1014,134"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="560,39,857,95,878,103,873,102,856,101,559,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="388,41,259,66,110,101,100,104,98,99,109,95,258,61,393,40"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="121,106,181,134"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="388,45,296,69,195,101,190,102,188,97,193,95,295,64,393,43"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="205,106,372,134"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="429,50,329,102,327,97,424,51"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="396,98,544,143"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="471,48,472,84,468,81,468,52"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="568,106,750,134"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="516,48,621,100,615,99,514,53"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="773,106,929,134"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="549,45,783,102,778,103,548,50"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="953,106,1098,134"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="549,36,729,60,941,95,963,103,958,102,940,101,728,65,549,41"/>
 </map>

@@ -90,7 +90,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Decode std::variant&lt;&gt; from yaml.  
+<p>Convert tagged std::variant&lt;&gt; to/from yaml.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="hana__fwd_8hpp_source.html">hana_fwd.hpp</a>&gt;</code></p>
@@ -98,13 +98,15 @@ $(function() {
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:aa2b2beff859e94a79b8a302f4ced91ad" id="r_aa2b2beff859e94a79b8a302f4ced91ad"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2b2beff859e94a79b8a302f4ced91ad">decode</a> (const Node &amp;yaml, std::variant&lt; Ts... &gt; &amp;obj)</td></tr>
+<tr class="memitem:a3aa65bc3eed53a9b88ed3e84284a7e82" id="r_a3aa65bc3eed53a9b88ed3e84284a7e82"><td class="memTemplParams" colspan="2">template&lt;typename = void&gt; </td></tr>
+<tr class="memitem:a3aa65bc3eed53a9b88ed3e84284a7e82 template"><td class="memItemLeft" align="right" valign="top">static Node&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3aa65bc3eed53a9b88ed3e84284a7e82">encode</a> (const std::variant&lt; Ts... &gt; &amp;obj)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename... Ts&gt;<br />
-struct YAML::convert&lt; std::variant&lt; Ts... &gt; &gt;</div><p>Decode std::variant&lt;&gt; from yaml. </p>
+struct YAML::convert&lt; std::variant&lt; Ts... &gt; &gt;</div><p>Convert tagged std::variant&lt;&gt; to/from yaml. </p>
 <p><a class="el" href="structezconfig_1_1variant__hana__maps.html">ezconfig::variant_hana_maps</a> must be specialized for std::variant&lt;Ts...&gt;, and the yaml must contain a tag that matches a key in the map. </p>
 
-<p class="definition">Definition at line <a class="el" href="hana__fwd_8hpp_source.html#l00061">61</a> of file <a class="el" href="hana__fwd_8hpp_source.html">hana_fwd.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hana__fwd_8hpp_source.html#l00035">35</a> of file <a class="el" href="hana__fwd_8hpp_source.html">hana_fwd.hpp</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="aa2b2beff859e94a79b8a302f4ced91ad" name="aa2b2beff859e94a79b8a302f4ced91ad"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa2b2beff859e94a79b8a302f4ced91ad">&#9670;&#160;</a></span>decode()</h2>
@@ -135,7 +137,38 @@ template&lt;typename... Ts&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="yaml__types_2hana_8hpp_source.html#l00032">32</a> of file <a class="el" href="yaml__types_2hana_8hpp_source.html">hana.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="yaml__types_2hana_8hpp_source.html#l00045">45</a> of file <a class="el" href="yaml__types_2hana_8hpp_source.html">hana.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a3aa65bc3eed53a9b88ed3e84284a7e82" name="a3aa65bc3eed53a9b88ed3e84284a7e82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3aa65bc3eed53a9b88ed3e84284a7e82">&#9670;&#160;</a></span>encode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Ts&gt; </div>
+<div class="memtemplate">
+template&lt;typename&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Node YAML::convert&lt; std::variant&lt; Ts... &gt; &gt;::encode </td>
+          <td>(</td>
+          <td class="paramtype">const std::variant&lt; Ts... &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>obj</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="yaml__types_2hana_8hpp_source.html#l00053">53</a> of file <a class="el" href="yaml__types_2hana_8hpp_source.html">hana.hpp</a>.</p>
 
 </div>
 </div>

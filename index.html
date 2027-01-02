@@ -163,8 +163,10 @@ JSON</h2>
 </div><!-- fragment --><p>Omit the fourth argument if the derived class itself can be decoded. Include the corresponding ezconfig header at the read site too.</p>
 <p>Use each tag once per base and format. Compile registration files directly into your target or an object library so the linker keeps them. For explicit registration, see <a href="https://github.com/pettni/ezconfig/blob/master/docs/registration.md">Registration and linking</a>.</p>
 <p>Use <span class="tt">factory.tags()</span> on a <span class="tt">Factory</span> or <span class="tt">ManyFactory</span> for a sorted copy of its tags. For the default factories, call <span class="tt">ezconfig::yaml::tags&lt;MyBase&gt;()</span> or <span class="tt">ezconfig::json::tags&lt;MyBase&gt;()</span>.</p>
-<p>The optional <a href="https://github.com/pettni/ezconfig/tree/master/include/ezconfig/yaml_types">YAML converters</a> cover STL, Eigen, enums, Boost.Hana and smooth types.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+Read and write configuration values</h1>
+<p>Use the JSON and YAML converters to round-trip Boost.Hana structs, scoped enums, durations, Eigen types, smooth poses and tagged variants. Include only the converters you use. Factory registration still handles construction only, so save the configuration values you need to reconstruct an object.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 Upgrading to 0.3</h1>
 <p>Change CMake package requests from <span class="tt">0.2</span> to <span class="tt">0.3</span>. In both <span class="tt">ezconfig::yaml</span> and <span class="tt">ezconfig::json</span>, replace <span class="tt">AddTo</span> with <span class="tt">add</span>. The registration macros are unchanged.</p>
 <table class="markdownTable">
@@ -177,7 +179,7 @@ Upgrading to 0.3</h1>
 </table>
 <p>The former <span class="tt">Decodable&lt;Base&gt;</span> is now <span class="tt">SmartPointerEligible&lt;Base&gt;</span>. A virtual destructor or a matching <span class="tt">register_types</span> function enables smart-pointer conversion even if no tags are registered.</p>
 <p>When upgrading from 0.1, keep <span class="tt">EZ_YAML_REGISTER</span> and <span class="tt">EZ_JSON_REGISTER</span>, remove the declaration and definition macros, and include <span class="tt"><a class="el" href="yaml_8hpp_source.html">ezconfig/yaml.hpp</a></span> or <span class="tt"><a class="el" href="json_8hpp_source.html">ezconfig/json.hpp</a></span> in place of the forward headers.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 Build and test</h1>
 <p>Install with <span class="tt">cmake -S . -B build</span> and <span class="tt">cmake --install build --prefix /path/to/prefix</span>. Add the prefix to <span class="tt">CMAKE_PREFIX_PATH</span> and link your parser separately.</p>
 <div class="fragment"><div class="line">find_package(ezconfig 0.3 CONFIG REQUIRED)</div>

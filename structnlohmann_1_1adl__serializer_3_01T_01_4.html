@@ -85,7 +85,6 @@ $(function() {
 <div class="header">
   <div class="summary">
 <a href="#pub-static-methods">Static Public Member Functions</a> &#124;
-<a href="#pub-static-attribs">Static Public Attributes</a> &#124;
 <a href="structnlohmann_1_1adl__serializer_3_01T_01_4-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">nlohmann::adl_serializer&lt; T &gt; Struct Template Reference</div></div>
 </div><!--header-->
@@ -93,25 +92,61 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a726c26ada718efa12e68d164cbb869c8" id="r_a726c26ada718efa12e68d164cbb869c8"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a726c26ada718efa12e68d164cbb869c8">to_json</a> (json &amp;j, T value)</td></tr>
 <tr class="memitem:a3d9cc6731aac948e18818a5bb3e699ba" id="r_a3d9cc6731aac948e18818a5bb3e699ba"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3d9cc6731aac948e18818a5bb3e699ba">from_json</a> (const json &amp;j, T &amp;value)</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
-Static Public Attributes</h2></td></tr>
-<tr class="memitem:aa2b1b28e163715d1d6924a7414bfdf9c" id="r_aa2b1b28e163715d1d6924a7414bfdf9c"><td class="memItemLeft" align="right" valign="top">static constexpr auto &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2b1b28e163715d1d6924a7414bfdf9c">to_json</a> = nlohmann::to_json</td></tr>
+<tr class="memitem:ae60abf0e6993b7e1470e1f0a64f01390" id="r_ae60abf0e6993b7e1470e1f0a64f01390"><td class="memTemplParams" colspan="2">template&lt;typename Json, typename Value&gt; </td></tr>
+<tr class="memitem:ae60abf0e6993b7e1470e1f0a64f01390 template"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae60abf0e6993b7e1470e1f0a64f01390">to_json</a> (Json &amp;j, Value &amp;&amp;value)</td></tr>
+<tr class="memitem:a2d19a81ae3d661ffda816e84125a195b" id="r_a2d19a81ae3d661ffda816e84125a195b"><td class="memTemplParams" colspan="2">template&lt;typename Json&gt; </td></tr>
+<tr class="memitem:a2d19a81ae3d661ffda816e84125a195b template"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d19a81ae3d661ffda816e84125a195b">from_json</a> (const Json &amp;j, T &amp;value)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><div class="compoundTemplParams">template&lt;typename T&gt;<br />
-requires ( boost::hana::Struct&lt;T&gt;::value &amp;&amp; !requires(const nlohmann::json &amp; j, T &amp; value) { nlohmann::from_json(j, value); })<br />
+<div class="textblock"><div class="compoundTemplParams">template&lt;<a class="el" href="conceptezconfig_1_1ScopedEnum.html">ezconfig::ScopedEnum</a> T&gt;<br />
+requires ezconfig::json::use_enum_names&lt;T&gt;<br />
 struct nlohmann::adl_serializer&lt; T &gt;</div>
-<p class="definition">Definition at line <a class="el" href="json__types_2hana_8hpp_source.html#l00049">49</a> of file <a class="el" href="json__types_2hana_8hpp_source.html">hana.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="json__types_2enum_8hpp_source.html#l00040">40</a> of file <a class="el" href="json__types_2enum_8hpp_source.html">enum.hpp</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a3d9cc6731aac948e18818a5bb3e699ba" name="a3d9cc6731aac948e18818a5bb3e699ba"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3d9cc6731aac948e18818a5bb3e699ba">&#9670;&#160;</a></span>from_json()</h2>
+<a id="a2d19a81ae3d661ffda816e84125a195b" name="a2d19a81ae3d661ffda816e84125a195b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d19a81ae3d661ffda816e84125a195b">&#9670;&#160;</a></span>from_json() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T&gt; </div>
+template&lt;<a class="el" href="conceptezconfig_1_1ScopedEnum.html">ezconfig::ScopedEnum</a> T&gt; </div>
+<div class="memtemplate">
+template&lt;typename Json&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void nlohmann::adl_serializer&lt; T &gt;::from_json </td>
+          <td>(</td>
+          <td class="paramtype">const Json &amp;</td>          <td class="paramname"><span class="paramname"><em>j</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="json__types_2hana_8hpp_source.html#l00064">64</a> of file <a class="el" href="json__types_2hana_8hpp_source.html">hana.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a3d9cc6731aac948e18818a5bb3e699ba" name="a3d9cc6731aac948e18818a5bb3e699ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d9cc6731aac948e18818a5bb3e699ba">&#9670;&#160;</a></span>from_json() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="conceptezconfig_1_1ScopedEnum.html">ezconfig::ScopedEnum</a> T&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -134,29 +169,70 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="json__types_2hana_8hpp_source.html#l00054">54</a> of file <a class="el" href="json__types_2hana_8hpp_source.html">hana.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="json__types_2enum_8hpp_source.html#l00049">49</a> of file <a class="el" href="json__types_2enum_8hpp_source.html">enum.hpp</a>.</p>
 
 </div>
 </div>
-<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
-<a id="aa2b1b28e163715d1d6924a7414bfdf9c" name="aa2b1b28e163715d1d6924a7414bfdf9c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa2b1b28e163715d1d6924a7414bfdf9c">&#9670;&#160;</a></span>to_json</h2>
+<a id="a726c26ada718efa12e68d164cbb869c8" name="a726c26ada718efa12e68d164cbb869c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a726c26ada718efa12e68d164cbb869c8">&#9670;&#160;</a></span>to_json() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T&gt; </div>
+template&lt;<a class="el" href="conceptezconfig_1_1ScopedEnum.html">ezconfig::ScopedEnum</a> T&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">auto&amp; nlohmann::adl_serializer&lt; T &gt;::to_json = nlohmann::to_json</td>
+          <td class="memname">void nlohmann::adl_serializer&lt; T &gt;::to_json </td>
+          <td>(</td>
+          <td class="paramtype">json &amp;</td>          <td class="paramname"><span class="paramname"><em>j</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="json__types_2enum_8hpp_source.html#l00042">42</a> of file <a class="el" href="json__types_2enum_8hpp_source.html">enum.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ae60abf0e6993b7e1470e1f0a64f01390" name="ae60abf0e6993b7e1470e1f0a64f01390"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae60abf0e6993b7e1470e1f0a64f01390">&#9670;&#160;</a></span>to_json() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="conceptezconfig_1_1ScopedEnum.html">ezconfig::ScopedEnum</a> T&gt; </div>
+<div class="memtemplate">
+template&lt;typename Json, typename Value&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void nlohmann::adl_serializer&lt; T &gt;::to_json </td>
+          <td>(</td>
+          <td class="paramtype">Json &amp;</td>          <td class="paramname"><span class="paramname"><em>j</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Value &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -165,7 +241,8 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
-<hr/>The documentation for this struct was generated from the following file:<ul>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>include/ezconfig/json_types/<a class="el" href="json__types_2enum_8hpp_source.html">enum.hpp</a></li>
 <li>include/ezconfig/json_types/<a class="el" href="json__types_2hana_8hpp_source.html">hana.hpp</a></li>
 </ul>
 </div><!-- contents -->

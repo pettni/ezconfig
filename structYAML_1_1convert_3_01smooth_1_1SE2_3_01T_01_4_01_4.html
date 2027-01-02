@@ -90,7 +90,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Decode se2 from yaml.  
+<p>Encode SE2 with nested translation and orientation and decode from YAML.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="smooth__fwd_8hpp_source.html">smooth_fwd.hpp</a>&gt;</code></p>
@@ -98,16 +98,17 @@ $(function() {
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a687fc8ee0188ac7ce531f5954698ee75" id="r_a687fc8ee0188ac7ce531f5954698ee75"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a687fc8ee0188ac7ce531f5954698ee75">decode</a> (const Node &amp;yaml, smooth::SE2&lt; T &gt; &amp;obj)</td></tr>
+<tr class="memitem:a0344929057800dc905c20e29c92122cc" id="r_a0344929057800dc905c20e29c92122cc"><td class="memItemLeft" align="right" valign="top">static Node&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0344929057800dc905c20e29c92122cc">encode</a> (const smooth::SE2&lt; T &gt; &amp;obj)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T&gt;<br />
-struct YAML::convert&lt; smooth::SE2&lt; T &gt; &gt;</div><p>Decode se2 from yaml. </p>
+struct YAML::convert&lt; smooth::SE2&lt; T &gt; &gt;</div><p>Encode SE2 with nested translation and orientation and decode from YAML. </p>
 <p>Supported formats</p>
 <p>Format 1: x: &lt;floating&gt; y: &lt;floating&gt; yaw: &lt;floating&gt; [radians]</p>
 <p>Format 2: x: &lt;floating&gt; y: &lt;floating&gt; qw: &lt;floating&gt; qz: &lt;floating&gt;</p>
 <p>Format 3: translation: &lt;vec2&gt; orientation: &lt;so2&gt; </p>
 
-<p class="definition">Definition at line <a class="el" href="smooth__fwd_8hpp_source.html#l00056">56</a> of file <a class="el" href="smooth__fwd_8hpp_source.html">smooth_fwd.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="smooth__fwd_8hpp_source.html#l00057">57</a> of file <a class="el" href="smooth__fwd_8hpp_source.html">smooth_fwd.hpp</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a687fc8ee0188ac7ce531f5954698ee75" name="a687fc8ee0188ac7ce531f5954698ee75"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a687fc8ee0188ac7ce531f5954698ee75">&#9670;&#160;</a></span>decode()</h2>
@@ -138,13 +139,42 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="smooth_8hpp_source.html#l00051">51</a> of file <a class="el" href="smooth_8hpp_source.html">smooth.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="yaml__types_2smooth_8hpp_source.html#l00046">46</a> of file <a class="el" href="yaml__types_2smooth_8hpp_source.html">smooth.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a0344929057800dc905c20e29c92122cc" name="a0344929057800dc905c20e29c92122cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0344929057800dc905c20e29c92122cc">&#9670;&#160;</a></span>encode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Node YAML::convert&lt; smooth::SE2&lt; T &gt; &gt;::encode </td>
+          <td>(</td>
+          <td class="paramtype">const smooth::SE2&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>obj</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="yaml__types_2smooth_8hpp_source.html#l00062">62</a> of file <a class="el" href="yaml__types_2smooth_8hpp_source.html">smooth.hpp</a>.</p>
 
 </div>
 </div>
 <hr/>The documentation for this struct was generated from the following files:<ul>
 <li>include/ezconfig/yaml_types/<a class="el" href="smooth__fwd_8hpp_source.html">smooth_fwd.hpp</a></li>
-<li>include/ezconfig/yaml_types/<a class="el" href="smooth_8hpp_source.html">smooth.hpp</a></li>
+<li>include/ezconfig/yaml_types/<a class="el" href="yaml__types_2smooth_8hpp_source.html">smooth.hpp</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->

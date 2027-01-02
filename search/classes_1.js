@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['convert_3c_20eigen_3a_3amatrix_3c_20t_2c_20rows_2c_20cols_2c_20opts_20_3e_20_3e_0',['convert&lt; Eigen::Matrix&lt; T, Rows, Cols, Opts &gt; &gt;',['../structYAML_1_1convert_3_01Eigen_1_1Matrix_3_01T_00_01Rows_00_01Cols_00_01Opts_01_4_01_4.html',1,'YAML']]],
+  ['convert_3c_20eigen_3a_3amatrix_3c_20t_2c_20rows_2c_20cols_2c_20opts_2c_20maxrows_2c_20maxcols_20_3e_20_3e_0',['convert&lt; Eigen::Matrix&lt; T, Rows, Cols, Opts, MaxRows, MaxCols &gt; &gt;',['../structYAML_1_1convert_3_01Eigen_1_1Matrix_3_01T_00_01Rows_00_01Cols_00_01Opts_00_01MaxRows_00_01MaxCols_01_4_01_4.html',1,'YAML']]],
   ['convert_3c_20eigen_3a_3aquaternion_3c_20t_2c_20opts_20_3e_20_3e_1',['convert&lt; Eigen::Quaternion&lt; T, Opts &gt; &gt;',['../structYAML_1_1convert_3_01Eigen_1_1Quaternion_3_01T_00_01Opts_01_4_01_4.html',1,'YAML']]],
   ['convert_3c_20smooth_3a_3ase2_3c_20t_20_3e_20_3e_2',['convert&lt; smooth::SE2&lt; T &gt; &gt;',['../structYAML_1_1convert_3_01smooth_1_1SE2_3_01T_01_4_01_4.html',1,'YAML']]],
   ['convert_3c_20smooth_3a_3ase3_3c_20t_20_3e_20_3e_3',['convert&lt; smooth::SE3&lt; T &gt; &gt;',['../structYAML_1_1convert_3_01smooth_1_1SE3_3_01T_01_4_01_4.html',1,'YAML']]],

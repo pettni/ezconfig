@@ -1,0 +1,13 @@
+<map id="include/ezconfig/json_types/enum.hpp" name="include/ezconfig/json_types/enum.hpp">
+<area shape="rect" id="Node000001" title="Read and write selected scoped enums as JSON strings with magic_enum." alt="" coords="245,5,403,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,227,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="267,52,164,94,162,90,271,49"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="251,98,397,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="326,48,326,84,322,81,322,53"/>
+<area shape="rect" id="Node000004" href="$meta_8hpp_source.html" title=" " alt="" coords="420,98,516,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="363,48,435,90,429,90,362,53"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="381,174,451,201"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="461,125,435,163,432,159,456,127"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="474,174,566,201"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="479,124,505,162,500,160,476,129"/>
+</map>
