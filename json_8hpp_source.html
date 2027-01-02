@@ -101,52 +101,53 @@ $(function() {
 </div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Derived, <span class="keyword">typename</span> Intermediate = Derived, <span class="keyword">typename</span> Base&gt;</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keywordtype">void</span> add(Factory&lt;Base&gt; &amp; factory, <span class="keyword">const</span> std::string &amp; tag)</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>{</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>  factory.<a class="code hl_function" href="classezconfig_1_1GeneralFactory.html#af9237e090c2d1ea0e05ed8141f04aa76">add</a>(tag, [](<span class="keyword">const</span> nlohmann::json &amp; j) { <span class="keywordflow">return</span> std::make_unique&lt;Derived&gt;(j.get&lt;Intermediate&gt;()); });</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>}</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Base&gt;</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>std::vector&lt;std::string&gt; tags()</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>{</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>  <span class="keywordflow">return</span> detail::default_factory&lt;Factory&lt;Base&gt;&gt;().tags();</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>}</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span></div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Base&gt;</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>std::unique_ptr&lt;Base&gt; create(<span class="keyword">const</span> Factory&lt;Base&gt; &amp; factory, <span class="keyword">const</span> nlohmann::json &amp; json)</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>{</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>  <span class="keywordflow">if</span> (!json.is_object() || json.size() != 1) {</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keywordflow">throw</span> std::logic_error(<span class="stringliteral">&quot;Expected dictionary of size 1 of format {tag: object}&quot;</span>);</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>  }</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>  <span class="keywordflow">return</span> factory.create(json.begin().key(), json.begin().value());</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>}</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span></div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Base&gt;</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>std::unique_ptr&lt;Base&gt; create(<span class="keyword">const</span> nlohmann::json &amp; json)</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>{ return ::ezconfig::json::create(detail::default_factory&lt;Factory&lt;Base&gt;&gt;(), json); }</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>}  <span class="comment">// namespace ezconfig::json</span></div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="keyword">template</span>&lt;ezconfig::json::SmartPo<span class="keywordtype">int</span>erEligible Base&gt;</div>
-<div class="foldopen" id="foldopen00054" data-start="{" data-end="};">
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="structnlohmann_1_1adl__serializer_3_01std_1_1shared__ptr_3_01Base_01_4_01_4.html">   54</a></span><span class="keyword">struct </span>nlohmann::adl_serializer&lt;std::shared_ptr&lt;Base&gt;&gt;</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>{</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  <span class="keyword">static</span> <span class="keywordtype">void</span> from_json(<span class="keyword">const</span> json &amp; j, std::shared_ptr&lt;Base&gt; &amp; ptr)</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  {</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    ptr = ezconfig::json::create&lt;Base&gt;(j);</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>  }</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>};</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>  <span class="keyword">requires</span>(std::is_same_v&lt;std::remove_cv_t&lt;Derived&gt;, std::remove_cv_t&lt;Base&gt;&gt; || std::has_virtual_destructor_v&lt;Base&gt;)</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keywordtype">void</span> add(Factory&lt;Base&gt; &amp; factory, <span class="keyword">const</span> std::string &amp; tag)</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>{</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>  factory.<a class="code hl_function" href="classezconfig_1_1GeneralFactory.html#af9237e090c2d1ea0e05ed8141f04aa76">add</a>(tag, [](<span class="keyword">const</span> nlohmann::json &amp; j) { <span class="keywordflow">return</span> std::make_unique&lt;Derived&gt;(j.get&lt;Intermediate&gt;()); });</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>}</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Base&gt;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>std::vector&lt;std::string&gt; tags()</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>{</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>  <span class="keywordflow">return</span> detail::default_factory&lt;Factory&lt;Base&gt;&gt;().tags();</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>}</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Base&gt;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>std::unique_ptr&lt;Base&gt; create(<span class="keyword">const</span> Factory&lt;Base&gt; &amp; factory, <span class="keyword">const</span> nlohmann::json &amp; json)</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>{</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  <span class="keywordflow">if</span> (!json.is_object() || json.size() != 1) {</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordflow">throw</span> std::logic_error(<span class="stringliteral">&quot;Expected dictionary of size 1 of format {tag: object}&quot;</span>);</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>  }</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>  <span class="keywordflow">return</span> factory.create(json.begin().key(), json.begin().value());</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>}</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Base&gt;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>std::unique_ptr&lt;Base&gt; create(<span class="keyword">const</span> nlohmann::json &amp; json)</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>{ return ::ezconfig::json::create(detail::default_factory&lt;Factory&lt;Base&gt;&gt;(), json); }</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>}  <span class="comment">// namespace ezconfig::json</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="keyword">template</span>&lt;ezconfig::json::SmartPo<span class="keywordtype">int</span>erEligible Base&gt;</div>
+<div class="foldopen" id="foldopen00055" data-start="{" data-end="};">
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="structnlohmann_1_1adl__serializer_3_01std_1_1shared__ptr_3_01Base_01_4_01_4.html">   55</a></span><span class="keyword">struct </span>nlohmann::adl_serializer&lt;std::shared_ptr&lt;Base&gt;&gt;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>{</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  <span class="keyword">static</span> <span class="keywordtype">void</span> from_json(<span class="keyword">const</span> json &amp; j, std::shared_ptr&lt;Base&gt; &amp; ptr)</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    ptr = ezconfig::json::create&lt;Base&gt;(j);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  }</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>};</div>
 </div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="keyword">template</span>&lt;ezconfig::json::SmartPo<span class="keywordtype">int</span>erEligible Base&gt;</div>
-<div class="foldopen" id="foldopen00063" data-start="{" data-end="};">
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="structnlohmann_1_1adl__serializer_3_01std_1_1unique__ptr_3_01Base_01_4_01_4.html">   63</a></span><span class="keyword">struct </span>nlohmann::adl_serializer&lt;std::unique_ptr&lt;Base&gt;&gt;</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>{</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>  <span class="keyword">static</span> <span class="keywordtype">void</span> from_json(<span class="keyword">const</span> json &amp; j, std::unique_ptr&lt;Base&gt; &amp; ptr)</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>  {</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    ptr = ezconfig::json::create&lt;Base&gt;(j);</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>  }</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>};</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="keyword">template</span>&lt;ezconfig::json::SmartPo<span class="keywordtype">int</span>erEligible Base&gt;</div>
+<div class="foldopen" id="foldopen00064" data-start="{" data-end="};">
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="structnlohmann_1_1adl__serializer_3_01std_1_1unique__ptr_3_01Base_01_4_01_4.html">   64</a></span><span class="keyword">struct </span>nlohmann::adl_serializer&lt;std::unique_ptr&lt;Base&gt;&gt;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>{</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>  <span class="keyword">static</span> <span class="keywordtype">void</span> from_json(<span class="keyword">const</span> json &amp; j, std::unique_ptr&lt;Base&gt; &amp; ptr)</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>  {</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    ptr = ezconfig::json::create&lt;Base&gt;(j);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>  }</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>};</div>
 </div>
 <div class="ttc" id="aclassezconfig_1_1GeneralFactory_html_af9237e090c2d1ea0e05ed8141f04aa76"><div class="ttname"><a href="classezconfig_1_1GeneralFactory.html#af9237e090c2d1ea0e05ed8141f04aa76">ezconfig::GeneralFactory::add</a></div><div class="ttdeci">void add(const std::string &amp;tag, GeneratorT factory)</div><div class="ttdoc">Add a factory method to the factory.</div><div class="ttdef"><b>Definition</b> <a href="factory_8hpp_source.html#l00045">factory.hpp:45</a></div></div>
 <div class="ttc" id="aconceptezconfig_1_1json_1_1SmartPointerEligible_html"><div class="ttname"><a href="conceptezconfig_1_1json_1_1SmartPointerEligible.html">ezconfig::json::SmartPointerEligible</a></div><div class="ttdoc">Whether ezconfig provides JSON conversions for unique_ptr&lt;Base&gt; and shared_ptr&lt;Base&gt;.</div><div class="ttdef"><b>Definition</b> <a href="#l00019">json.hpp:19</a></div></div>

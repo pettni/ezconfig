@@ -161,7 +161,7 @@ JSON</h2>
 <div class="line"> </div>
 <div class="line">EZ_JSON_REGISTER(MyBase, <span class="stringliteral">&quot;mytag&quot;</span>, MyDerived, MyDerived::Config);</div>
 </div><!-- fragment --><p>Omit the fourth argument if the derived class itself can be decoded. Include the corresponding ezconfig header at the read site too.</p>
-<p>Use each tag once per base and format. Compile registration files directly into your target or an object library so the linker keeps them. For explicit registration, see <a href="https://github.com/pettni/ezconfig/blob/master/tests/test_yaml.cpp">the YAML tests</a>.</p>
+<p>Use each tag once per base and format. Compile registration files directly into your target or an object library so the linker keeps them. For explicit registration, see <a href="https://github.com/pettni/ezconfig/blob/master/docs/registration.md">Registration and linking</a>.</p>
 <p>Use <span class="tt">factory.tags()</span> on a <span class="tt">Factory</span> or <span class="tt">ManyFactory</span> for a sorted copy of its tags. For the default factories, call <span class="tt">ezconfig::yaml::tags&lt;MyBase&gt;()</span> or <span class="tt">ezconfig::json::tags&lt;MyBase&gt;()</span>.</p>
 <p>The optional <a href="https://github.com/pettni/ezconfig/tree/master/include/ezconfig/yaml_types">YAML converters</a> cover STL, Eigen, enums, Boost.Hana and smooth types.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
