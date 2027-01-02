@@ -11,7 +11,13 @@
 
 ## CMake presets
 
-With CMake 3.25 or newer, Ninja and the test dependencies installed, run
+On Ubuntu 26.04, install the test dependencies with
+
+```bash
+sudo apt install cmake ninja-build git g++ libboost-dev libcatch2-dev libeigen3-dev libmagicenum-dev libyaml-cpp-dev nlohmann-json3-dev
+```
+
+CMake fetches `smooth` from `master` for the tests. With CMake 3.25 or newer, run
 `cmake --preset default`, then `cmake --build --preset debug` and
 `ctest --preset debug`. Use `release` for an optimized build.
 `cmake --workflow --preset ci` runs both configurations with Debug coverage and sanitizers.

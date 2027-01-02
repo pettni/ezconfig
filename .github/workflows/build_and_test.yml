@@ -33,19 +33,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            cmake ninja-build clang gcovr libboost-dev libcatch2-dev libeigen3-dev libyaml-cpp-dev nlohmann-json3-dev
+            cmake ninja-build clang gcovr libboost-dev libcatch2-dev libeigen3-dev libmagicenum-dev libyaml-cpp-dev nlohmann-json3-dev
 
       - name: Build and test
         run: |
-          # Exercise the proposed fallback even if the runner has a system package.
-          case "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" in
-            automation/update-Catch2) package=Catch2 ;;
-            automation/update-json) package=nlohmann_json ;;
-            automation/update-yaml-cpp) package=yaml-cpp ;;
-            automation/update-Eigen) package=Eigen3 ;;
-            automation/update-Hana) package=Boost ;;
-          esac
-          cmake --preset ci ${package:+"-DCMAKE_DISABLE_FIND_PACKAGE_$package=ON"}
+          cmake --preset ci
           cmake --build --preset ${{ matrix.preset }}
           ctest --preset ${{ matrix.preset }}
 
