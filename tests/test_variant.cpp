@@ -1,5 +1,6 @@
 // Copyright (c) 2023 Petter Nilsson. MIT License. https://github.com/pettni/ezconfig
 
+#include <optional>
 #include <string>
 #include <variant>
 #include <vector>
@@ -8,6 +9,7 @@
 
 #include "ezconfig/json_types/variant.hpp"
 #include "ezconfig/yaml_types/hana.hpp"
+#include "ezconfig/yaml_types/stl.hpp"
 
 namespace hana = boost::hana;
 using nlohmann::json;
@@ -51,20 +53,37 @@ TEST_CASE("A YAML variant cannot overwrite a payload tag")
   REQUIRE(json::parse(json(single).dump()).get<Nested>() == single);
 }
 
-using Raw = std::variant<YAML::Node>;
+using Raw = std::variant<YAML::Node, std::optional<YAML::Node>, int>;
 
 template<>
 struct ezconfig::variant_hana_maps<Raw>
 {
-  static constexpr auto value = hana::make_tuple(hana::make_pair("!raw", hana::type_c<YAML::Node>));
+  static constexpr auto value = hana::make_tuple(
+    hana::make_pair("!raw", hana::type_c<YAML::Node>),
+    hana::make_pair("!maybe", hana::type_c<std::optional<YAML::Node>>),
+    hana::make_pair("tag:example.org,2002:number", hana::type_c<int>));
 };
 
 TEST_CASE("Tagging a YAML variant leaves the original node unchanged")
 {
   const auto payload = YAML::Load("{key: 4}");
   const auto tag     = payload.Tag();
-  REQUIRE(YAML::Node(Raw{payload}).Tag() == "!raw");
+  const auto input   = YAML::Load(YAML::Dump(YAML::Node(Raw{payload})));
+  REQUIRE(input.Tag() == "!raw");
   REQUIRE(payload.Tag() == tag);
+  const auto output = YAML::Node(input.as<Raw>());
+  REQUIRE(output.Tag() == "!raw");
+  REQUIRE(output["key"].as<int>() == 4);
+  REQUIRE(YAML::Node(Raw{std::optional<YAML::Node>{payload}}).Tag() == "!maybe");
+  REQUIRE(payload.Tag() == tag);
+  REQUIRE_THROWS_AS(YAML::Node(Raw{std::optional<YAML::Node>{}}), YAML::RepresentationException);
+}
+
+TEST_CASE("YAML variants preserve full tag URIs")
+{
+  const auto value = YAML::Load("!<tag:example.org,2002:number> 42").as<Raw>();
+  REQUIRE(std::get<int>(value) == 42);
+  REQUIRE(std::get<int>(YAML::Load(YAML::Dump(YAML::Node(value))).as<Raw>()) == 42);
 }
 
 TEST_CASE("Variant reads require a single known tag and a matching payload")

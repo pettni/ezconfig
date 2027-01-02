@@ -18,7 +18,7 @@
 namespace ezconfig {
 
 /**
- * @brief Map YAML tags to variant alternatives. JSON uses the same tags without the leading !.
+ * @brief Map YAML tags to variant alternatives. JSON uses local tags without the leading !.
  *
  * @code
  * using MyVariant = std::variant<double, std::string, int>;
@@ -59,7 +59,7 @@ std::string variant_tag(const std::variant<Ts...> & obj)
 template<typename... Ts, typename Action>
 bool visit_variant_tag(std::string_view tag, Action action)
 {
-  if (tag.size() < 2 || tag.front() != '!') { return false; }
+  if (tag.empty()) { return false; }
 
   const auto & map = variant_hana_maps<std::variant<Ts...>>::value;
   int matches      = 0;

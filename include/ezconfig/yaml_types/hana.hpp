@@ -5,10 +5,8 @@
 #include <type_traits>
 
 #include <boost/hana/at_key.hpp>
-#include <boost/hana/first.hpp>
 #include <boost/hana/for_each.hpp>
 #include <boost/hana/keys.hpp>
-#include <boost/hana/second.hpp>
 #include <yaml-cpp/yaml.h>
 
 #include "hana_fwd.hpp"
@@ -49,26 +47,28 @@ bool convert<std::variant<Ts...>>::decode(const Node & yaml, std::variant<Ts...>
 }
 
 template<typename... Ts>
+template<typename>
 Node convert<std::variant<Ts...>>::encode(const std::variant<Ts...> & obj)
 {
   const auto tag = ::ezconfig::detail::variant_tag(obj);
   Node node;
-  const bool valid = ::ezconfig::detail::visit_variant_tag<Ts...>(tag, [&]<typename T> {
-    const auto & payload = std::get<T>(obj);
-    if constexpr (std::is_same_v<T, Node>) {
-      node = Clone(payload);  // A Node copy would also tag the caller's node.
-    } else {
-      node = payload;
-    }
-  });
-  if (!valid) { throw RepresentationException(Mark::null_mark(), "Expected a unique tag for the variant alternative"); }
+  const bool valid = ::ezconfig::detail::visit_variant_tag<Ts...>(tag, [&]<typename T> { node = std::get<T>(obj); });
+  if (!valid || tag == "?" || tag == "!") {
+    throw RepresentationException(Mark::null_mark(), "Expected a unique tag for the variant alternative");
+  }
+  // yaml-cpp emits null without its tag, losing the active alternative.
+  if (!node.IsDefined() || node.IsNull()) {
+    throw RepresentationException(Mark::null_mark(), "Cannot tag a null YAML variant payload");
+  }
   const auto & payload_tag = node.Tag();
-  if (!payload_tag.empty() && payload_tag != "?" && payload_tag != "!") {
+  if (!payload_tag.empty() && payload_tag != "?" && payload_tag != "!" && payload_tag != tag) {
     throw RepresentationException(
       node.Mark(), "A YAML node can have only one tag. Payload already has '" + payload_tag + "'");
   }
-  node.SetTag(tag);
-  return node;
+  // A converter can return a handle to a node owned by the caller.
+  auto tagged = Clone(node);
+  tagged.SetTag(tag);
+  return tagged;
 }
 
 }  // namespace YAML

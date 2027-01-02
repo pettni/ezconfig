@@ -35,6 +35,8 @@ template<typename... Ts>
 struct convert<std::variant<Ts...>>
 {
   static bool decode(const Node & yaml, std::variant<Ts...> & obj);
+
+  template<typename = void>
   static Node encode(const std::variant<Ts...> & obj);
 };
 
