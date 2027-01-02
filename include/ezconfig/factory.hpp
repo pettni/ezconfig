@@ -49,6 +49,15 @@ public:
     }
   }
 
+  /// Return a sorted snapshot of the registered tags.
+  std::vector<std::string> tags() const
+  {
+    std::vector<std::string> result;
+    result.reserve(m_tags.size());
+    for (const auto & [tag, generator] : m_tags) { result.push_back(tag); }
+    return result;
+  }
+
   /**
    * @brief Create an object.
    */
@@ -106,6 +115,6 @@ Factory & default_factory()
 #define EZCONFIG_JOIN(a, b) EZCONFIG_JOIN_IMPL(a, b)
 #define EZCONFIG_REGISTER(format, Base, tag, ...)                                         \
   [[maybe_unused]] static const bool EZCONFIG_JOIN(ezconfig_registration_, __COUNTER__) = \
-    (::ezconfig::format::AddTo<__VA_ARGS__>(                                              \
-       ::ezconfig::detail::default_factory<::ezconfig::format::Factory<Base>>(), tag),     \
+    (::ezconfig::format::add_to<__VA_ARGS__>(                                             \
+       ::ezconfig::detail::default_factory<::ezconfig::format::Factory<Base>>(), tag),    \
      true)

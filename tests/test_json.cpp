@@ -17,7 +17,7 @@ public:
 };
 
 struct Unregistered {};
-static_assert(!json::Decodable<Unregistered>);
+static_assert(!json::SmartPointerEligible<Unregistered>);
 
 class TDerived1 : public TBase
 {
@@ -57,15 +57,15 @@ void from_json(const nlohmann::json & j, TDerived3 & p)
 
 void register_types(json::Factory<TBase> & f)
 {
-  json::AddTo<TDerived1, std::string>(f, "d1");
-  json::AddTo<TDerived2, int>(f, "d2");
-  json::AddTo<TDerived3>(f, "d3");
+  json::add_to<TDerived1, std::string>(f, "d1");
+  json::add_to<TDerived2, int>(f, "d2");
+  json::add_to<TDerived3>(f, "d3");
   f.add("hello", [](const nlohmann::json &) { return std::unique_ptr<TBase>{}; });
 }
 
 TEST_CASE("JsonCustomCreator")
 {
-  REQUIRE_FALSE(json::Create<TBase>({{"hello", nullptr}}));
+  REQUIRE_FALSE(json::create<TBase>({{"hello", nullptr}}));
 }
 
 namespace json_registration {
@@ -80,7 +80,7 @@ int registrations = 0;
 void register_types(json::Factory<Value> & f)
 {
   ++registrations;
-  json::AddTo<Value, int>(f, "value");
+  json::add_to<Value, int>(f, "value");
 }
 
 struct RetryValue : TDerived2
@@ -93,8 +93,8 @@ int attempts = 0;
 void register_types(json::Factory<RetryValue> & f)
 {
   ++attempts;
-  json::AddTo<RetryValue, int>(f, "value");
-  if (attempts == 1) { json::AddTo<RetryValue, int>(f, "value"); }
+  json::add_to<RetryValue, int>(f, "value");
+  if (attempts == 1) { json::add_to<RetryValue, int>(f, "value"); }
 }
 
 }  // namespace json_registration
@@ -106,7 +106,7 @@ TEST_CASE("JsonLazyRegistration")
   REQUIRE(registrations == 0);
   REQUIRE(input.get<std::unique_ptr<Value>>()->id() == "42");
   REQUIRE(registrations == 1);
-  REQUIRE(json::Create<Value>(input)->id() == "42");
+  REQUIRE(json::create<Value>(input)->id() == "42");
   REQUIRE(input.get<std::shared_ptr<Value>>()->id() == "42");
   REQUIRE(registrations == 1);
 }
@@ -115,9 +115,9 @@ TEST_CASE("JsonRegistrationRetry")
 {
   using namespace json_registration;
   const nlohmann::json input = {{"value", 42}};
-  REQUIRE_THROWS_WITH(json::Create<RetryValue>(input), "Tag 'value' already present");
+  REQUIRE_THROWS_WITH(json::create<RetryValue>(input), "Tag 'value' already present");
   REQUIRE(attempts == 1);
-  REQUIRE(json::Create<RetryValue>(input)->id() == "42");
+  REQUIRE(json::create<RetryValue>(input)->id() == "42");
   REQUIRE(attempts == 2);
 }
 
@@ -125,27 +125,27 @@ TEST_CASE("JsonLocalFactories")
 {
   json::Factory<TBase> strings;
   json::Factory<TBase> integers;
-  json::AddTo<TDerived1, std::string>(strings, "local");
-  json::AddTo<TDerived2, int>(integers, "local");
+  json::add_to<TDerived1, std::string>(strings, "local");
+  json::add_to<TDerived2, int>(integers, "local");
   const nlohmann::json text = {{"local", "hello"}};
   const nlohmann::json number = {{"local", 42}};
-  REQUIRE(json::CreateFrom(strings, text)->id() == "hello");
-  REQUIRE(json::CreateFrom(integers, number)->id() == "42");
+  REQUIRE(json::create_from(strings, text)->id() == "hello");
+  REQUIRE(json::create_from(integers, number)->id() == "42");
 
   const auto array = nlohmann::json::array({42});
-  REQUIRE_THROWS_AS(json::CreateFrom(integers, array), std::logic_error);
+  REQUIRE_THROWS_AS(json::create_from(integers, array), std::logic_error);
 }
 
 TEST_CASE("JsonCreateIntermediate")
 {
-  auto d1 = json::Create<TBase>(nlohmann::json::parse(R"(
+  auto d1 = json::create<TBase>(nlohmann::json::parse(R"(
   {
     "d1": "hello"
   }
 )"));
   REQUIRE(d1->id() == "hello");
 
-  auto d2 = json::Create<TBase>(nlohmann::json::parse(R"(
+  auto d2 = json::create<TBase>(nlohmann::json::parse(R"(
   {
     "d2": 123
   }
@@ -155,7 +155,7 @@ TEST_CASE("JsonCreateIntermediate")
 
 TEST_CASE("JsonCreateDirect")
 {
-  auto d3 = json::Create<TBase>(nlohmann::json::parse(R"(
+  auto d3 = json::create<TBase>(nlohmann::json::parse(R"(
   {
     "d3": {
         "x": 1,
@@ -169,25 +169,25 @@ TEST_CASE("JsonCreateDirect")
 TEST_CASE("JsonTooLong")
 {
   const nlohmann::json input = {{"d1", "hello"}, {"d2", 123}};
-  REQUIRE_THROWS_AS(json::Create<TBase>(input), std::logic_error);
+  REQUIRE_THROWS_AS(json::create<TBase>(input), std::logic_error);
 }
 
 TEST_CASE("JsonNotObject")
 {
   const auto input = nlohmann::json::array({"hello"});
-  REQUIRE_THROWS_AS(json::Create<TBase>(input), std::logic_error);
+  REQUIRE_THROWS_AS(json::create<TBase>(input), std::logic_error);
 }
 
 TEST_CASE("JsonEmptyObject")
 {
   const auto input = nlohmann::json::object();
-  REQUIRE_THROWS_AS(json::Create<TBase>(input), std::logic_error);
+  REQUIRE_THROWS_AS(json::create<TBase>(input), std::logic_error);
 }
 
 TEST_CASE("JsonUnknownTag")
 {
   const nlohmann::json input = {{"unknown", "hello"}};
-  REQUIRE_THROWS_WITH(json::Create<TBase>(input), Catch::Matchers::StartsWith("Could not find tag 'unknown'."));
+  REQUIRE_THROWS_WITH(json::create<TBase>(input), Catch::Matchers::StartsWith("Could not find tag 'unknown'."));
 }
 
 TEST_CASE("JsonAsUnique")

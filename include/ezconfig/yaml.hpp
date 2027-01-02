@@ -14,47 +14,58 @@ namespace ezconfig::yaml {
 template<typename Base>
 using Factory = ezconfig::Factory<Base, const YAML::Node &>;
 
+/// Whether ezconfig provides YAML conversions for unique_ptr<Base> and shared_ptr<Base>.
 template<typename Base>
-concept Decodable = requires(Factory<Base> & f) { register_types(f); } || std::has_virtual_destructor_v<Base>;
+concept SmartPointerEligible =
+  requires(Factory<Base> & f) { register_types(f); } || std::has_virtual_destructor_v<Base>;
 
 /// Decode the tagged node as Intermediate and use it to construct Derived.
 template<typename Derived, typename Intermediate = Derived, typename Base>
-void AddTo(Factory<Base> & factory, const std::string & tag)
+void add_to(Factory<Base> & factory, const std::string & tag)
 {
   if (tag.size() < 2 || tag[0] != '!') { throw std::logic_error("yaml tag must start with !"); }
   factory.add(tag, [](const YAML::Node & y) { return std::make_unique<Derived>(y.as<Intermediate>()); });
 }
 
+/// Return the sorted tags registered with the default YAML factory.
 template<typename Base>
-std::unique_ptr<Base> CreateFrom(const Factory<Base> & factory, const YAML::Node & y)
+std::vector<std::string> tags()
+{
+  return detail::default_factory<Factory<Base>>().tags();
+}
+
+/// Create an object from a tagged YAML node using the supplied factory.
+template<typename Base>
+std::unique_ptr<Base> create_from(const Factory<Base> & factory, const YAML::Node & y)
 {
   return factory.create(y.Tag(), y);
 }
 
+/// Create an object using the default YAML factory.
 template<typename Base>
-std::unique_ptr<Base> Create(const YAML::Node & y)
+std::unique_ptr<Base> create(const YAML::Node & y)
 {
-  return CreateFrom(detail::default_factory<Factory<Base>>(), y);
+  return create_from(detail::default_factory<Factory<Base>>(), y);
 }
 
 }  // namespace ezconfig::yaml
 
-template<ezconfig::yaml::Decodable Base>
+template<ezconfig::yaml::SmartPointerEligible Base>
 struct YAML::convert<std::shared_ptr<Base>>
 {
   static bool decode(const YAML::Node & y, std::shared_ptr<Base> & ptr)
   {
-    ptr = ezconfig::yaml::Create<Base>(y);
+    ptr = ezconfig::yaml::create<Base>(y);
     return true;
   }
 };
 
-template<ezconfig::yaml::Decodable Base>
+template<ezconfig::yaml::SmartPointerEligible Base>
 struct YAML::convert<std::unique_ptr<Base>>
 {
   static bool decode(const YAML::Node & y, std::unique_ptr<Base> & ptr)
   {
-    ptr = ezconfig::yaml::Create<Base>(y);
+    ptr = ezconfig::yaml::create<Base>(y);
     return true;
   }
 };
