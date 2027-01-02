@@ -8,7 +8,16 @@
       "cacheVariables": {
         "CMAKE_CONFIGURATION_TYPES": "Release;Debug",
         "CMAKE_EXPORT_COMPILE_COMMANDS": true,
-        "BUILD_TESTS": true
+        "EZCONFIG_BUILD_TESTS": true
+      }
+    },
+    {
+      "name": "ci",
+      "inherits": "default",
+      "binaryDir": "${sourceDir}/build/ci",
+      "cacheVariables": {
+        "EZCONFIG_ENABLE_COVERAGE": true,
+        "EZCONFIG_ENABLE_SANITIZERS": true
       }
     }
   ],
@@ -21,6 +30,16 @@
     {
       "name": "debug",
       "configurePreset": "default",
+      "configuration": "Debug"
+    },
+    {
+      "name": "ci-release",
+      "configurePreset": "ci",
+      "configuration": "Release"
+    },
+    {
+      "name": "ci-debug",
+      "configurePreset": "ci",
       "configuration": "Debug"
     },
     {
@@ -52,6 +71,28 @@
       }
     },
     {
+      "name": "ci-release",
+      "configurePreset": "ci",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
+    {
+      "name": "ci-debug",
+      "configurePreset": "ci",
+      "configuration": "Debug",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
+    {
       "name": "default",
       "inherits": "release"
     }
@@ -62,23 +103,23 @@
       "steps": [
         {
           "type": "configure",
-          "name": "default"
+          "name": "ci"
         },
         {
           "type": "build",
-          "name": "debug"
+          "name": "ci-debug"
         },
         {
           "type": "test",
-          "name": "debug"
+          "name": "ci-debug"
         },
         {
           "type": "build",
-          "name": "release"
+          "name": "ci-release"
         },
         {
           "type": "test",
-          "name": "release"
+          "name": "ci-release"
         }
       ]
     }
