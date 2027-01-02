@@ -57,9 +57,9 @@ void from_json(const nlohmann::json & j, TDerived3 & p)
 
 void register_types(json::Factory<TBase> & f)
 {
-  json::add_to<TDerived1, std::string>(f, "d1");
-  json::add_to<TDerived2, int>(f, "d2");
-  json::add_to<TDerived3>(f, "d3");
+  json::add<TDerived1, std::string>(f, "d1");
+  json::add<TDerived2, int>(f, "d2");
+  json::add<TDerived3>(f, "d3");
   f.add("hello", [](const nlohmann::json &) { return std::unique_ptr<TBase>{}; });
 }
 
@@ -80,7 +80,7 @@ int registrations = 0;
 void register_types(json::Factory<Value> & f)
 {
   ++registrations;
-  json::add_to<Value, int>(f, "value");
+  json::add<Value, int>(f, "value");
 }
 
 struct RetryValue : TDerived2
@@ -93,8 +93,8 @@ int attempts = 0;
 void register_types(json::Factory<RetryValue> & f)
 {
   ++attempts;
-  json::add_to<RetryValue, int>(f, "value");
-  if (attempts == 1) { json::add_to<RetryValue, int>(f, "value"); }
+  json::add<RetryValue, int>(f, "value");
+  if (attempts == 1) { json::add<RetryValue, int>(f, "value"); }
 }
 
 }  // namespace json_registration
@@ -125,8 +125,8 @@ TEST_CASE("JsonLocalFactories")
 {
   json::Factory<TBase> strings;
   json::Factory<TBase> integers;
-  json::add_to<TDerived1, std::string>(strings, "local");
-  json::add_to<TDerived2, int>(integers, "local");
+  json::add<TDerived1, std::string>(strings, "local");
+  json::add<TDerived2, int>(integers, "local");
   const nlohmann::json text = {{"local", "hello"}};
   const nlohmann::json number = {{"local", 42}};
   REQUIRE(json::create(strings, text)->id() == "hello");
@@ -228,7 +228,7 @@ TEST_CASE("JsonConstructorError")
   };
 
   json::Factory<TBase> factory;
-  json::add_to<Throwing, int>(factory, "throw");
+  json::add<Throwing, int>(factory, "throw");
   REQUIRE_THROWS_AS(json::create(factory, {{"throw", 1}}), nlohmann::json::out_of_range);
 }
 

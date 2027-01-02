@@ -59,9 +59,9 @@ struct YAML::convert<TDerived3>
 
 void register_types(yaml::Factory<TBase> & f)
 {
-  yaml::add_to<TDerived1, std::string>(f, "!d1");
-  yaml::add_to<TDerived2, int>(f, "!d2");
-  yaml::add_to<TDerived3>(f, "!d3");
+  yaml::add<TDerived1, std::string>(f, "!d1");
+  yaml::add<TDerived2, int>(f, "!d2");
+  yaml::add<TDerived3>(f, "!d3");
 }
 
 namespace yaml_registration {
@@ -76,7 +76,7 @@ int registrations = 0;
 void register_types(yaml::Factory<Value> & f)
 {
   ++registrations;
-  yaml::add_to<Value, int>(f, "!value");
+  yaml::add<Value, int>(f, "!value");
 }
 
 struct RetryValue : TDerived2
@@ -89,8 +89,8 @@ int attempts = 0;
 void register_types(yaml::Factory<RetryValue> & f)
 {
   ++attempts;
-  yaml::add_to<RetryValue, int>(f, "!value");
-  if (attempts == 1) { yaml::add_to<RetryValue, int>(f, "!value"); }
+  yaml::add<RetryValue, int>(f, "!value");
+  if (attempts == 1) { yaml::add<RetryValue, int>(f, "!value"); }
 }
 
 }  // namespace yaml_registration
@@ -122,8 +122,8 @@ TEST_CASE("YamlLocalFactories")
 {
   yaml::Factory<TBase> strings;
   yaml::Factory<TBase> integers;
-  yaml::add_to<TDerived1, std::string>(strings, "!local");
-  yaml::add_to<TDerived2, int>(integers, "!local");
+  yaml::add<TDerived1, std::string>(strings, "!local");
+  yaml::add<TDerived2, int>(integers, "!local");
   const auto node = YAML::Load("!local +42");
   REQUIRE(yaml::create(strings, node)->id() == "+42");
   REQUIRE(yaml::create(integers, node)->id() == "42");
@@ -205,8 +205,8 @@ TEST_CASE("YamlNestedFactoryError")
 TEST_CASE("YamlInvalidTag")
 {
   yaml::Factory<TBase> f;
-  REQUIRE_THROWS_AS((yaml::add_to<TDerived1, std::string>(f, "d3")), std::logic_error);
-  REQUIRE_THROWS_AS((yaml::add_to<TDerived1, std::string>(f, "!")), std::logic_error);
+  REQUIRE_THROWS_AS((yaml::add<TDerived1, std::string>(f, "d3")), std::logic_error);
+  REQUIRE_THROWS_AS((yaml::add<TDerived1, std::string>(f, "!")), std::logic_error);
 }
 
 TEST_CASE("YamlAsUnique")
