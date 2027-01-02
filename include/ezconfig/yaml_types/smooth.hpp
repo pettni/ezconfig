@@ -2,6 +2,8 @@
 
 #pragma once
 
+#include <cmath>
+
 #include <yaml-cpp/yaml.h>
 
 #include "eigen.hpp"
@@ -9,23 +11,39 @@
 
 namespace YAML {
 
+namespace detail {
+
+template<typename T, int N>
+bool rescale_rotation(Eigen::Vector<T, N> & coeffs)
+{
+  if (!coeffs.allFinite()) { return false; }
+  const T scale = coeffs.cwiseAbs().maxCoeff();
+  if (scale == 0) { return false; }
+  // Keep the sum of squares in range when smooth normalizes the coefficients.
+  coeffs /= scale;
+  return true;
+}
+
+}  // namespace detail
+
 template<typename T>
 bool convert<smooth::SO2<T>>::decode(const Node & yaml, smooth::SO2<T> & obj)
 {
   if (yaml.IsScalar()) {
-    obj = smooth::SO2<T>(yaml.as<T>());
+    const T angle = yaml.as<T>();
+    if (!std::isfinite(angle)) { return false; }
+    obj = smooth::SO2<T>(angle);
     return true;
   }
   if (!yaml.IsMap()) { return false; }
 
   const bool prefixed = yaml["qz"] || yaml["qw"];
-  const auto z = yaml[prefixed ? "qz" : "z"];
-  const auto w = yaml[prefixed ? "qw" : "w"];
+  const auto z        = yaml[prefixed ? "qz" : "z"];
+  const auto w        = yaml[prefixed ? "qw" : "w"];
   if (!z || !w) { return false; }
-  const T sine = z.as<T>();
-  const T cosine = w.as<T>();
-  if (sine == 0 && cosine == 0) { return false; }
-  obj = smooth::SO2<T>(sine, cosine);
+  Eigen::Vector2<T> coeffs{z.as<T>(), w.as<T>()};
+  if (!detail::rescale_rotation(coeffs)) { return false; }
+  obj = smooth::SO2<T>(coeffs[0], coeffs[1]);
   return true;
 }
 
@@ -48,7 +66,9 @@ bool convert<smooth::SE2<T>>::decode(const Node & yaml, smooth::SE2<T> & obj)
 template<typename T>
 bool convert<smooth::SO3<T>>::decode(const Node & yaml, smooth::SO3<T> & obj)
 {
-  obj = smooth::SO3<T>(yaml.as<Eigen::Quaternion<T>>());
+  auto quat = yaml.as<Eigen::Quaternion<T>>();
+  if (!detail::rescale_rotation(quat.coeffs())) { return false; }
+  obj = smooth::SO3<T>(quat);
   return true;
 }
 
