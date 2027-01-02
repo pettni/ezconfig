@@ -129,11 +129,11 @@ TEST_CASE("JsonLocalFactories")
   json::add_to<TDerived2, int>(integers, "local");
   const nlohmann::json text = {{"local", "hello"}};
   const nlohmann::json number = {{"local", 42}};
-  REQUIRE(json::create_from(strings, text)->id() == "hello");
-  REQUIRE(json::create_from(integers, number)->id() == "42");
+  REQUIRE(json::create(strings, text)->id() == "hello");
+  REQUIRE(json::create(integers, number)->id() == "42");
 
   const auto array = nlohmann::json::array({42});
-  REQUIRE_THROWS_AS(json::create_from(integers, array), std::logic_error);
+  REQUIRE_THROWS_AS(json::create(integers, array), std::logic_error);
 }
 
 TEST_CASE("JsonCreateIntermediate")

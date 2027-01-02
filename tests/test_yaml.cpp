@@ -124,8 +124,8 @@ TEST_CASE("YamlLocalFactories")
   yaml::add_to<TDerived1, std::string>(strings, "!local");
   yaml::add_to<TDerived2, int>(integers, "!local");
   const auto node = YAML::Load("!local +42");
-  REQUIRE(yaml::create_from(strings, node)->id() == "+42");
-  REQUIRE(yaml::create_from(integers, node)->id() == "42");
+  REQUIRE(yaml::create(strings, node)->id() == "+42");
+  REQUIRE(yaml::create(integers, node)->id() == "42");
 }
 
 TEST_CASE("YamlCreate")
