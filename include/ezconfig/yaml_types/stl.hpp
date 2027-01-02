@@ -137,6 +137,10 @@ Node convert<std::chrono::duration<int64_t, std::ratio<Num, Den>>>::encode(
     if (detail::duration_cast_overflows<std::chrono::nanoseconds>(obj)) {
       throw RepresentationException{Mark::null_mark(), "Duration conversion overflow"};
     }
+    using ToNanoseconds = std::ratio_divide<R, std::nano>;
+    if (obj.count() % ToNanoseconds::den != 0) {
+      throw RepresentationException{Mark::null_mark(), "Duration cannot be represented exactly in nanoseconds"};
+    }
     return Node(std::chrono::duration_cast<std::chrono::nanoseconds>(obj));
   }
 }

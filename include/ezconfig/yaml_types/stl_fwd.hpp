@@ -50,7 +50,11 @@ struct convert<std::filesystem::path>
  * @brief Convert a chrono type to/from yaml.
  *
  * Use a signed 64-bit integer immediately followed by a unit, e.g. "-40ms".
- * Conversion to coarser units truncates toward zero. Supported suffixes are
+ * Decoding truncates fractional ticks toward zero. For periods without a
+ * matching suffix, encoding throws RepresentationException if conversion
+ * to nanoseconds would lose precision or overflow.
+ *
+ * Supported suffixes are
  * - h: hours
  * - m: minutes
  * - s: seconds

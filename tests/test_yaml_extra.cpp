@@ -234,6 +234,19 @@ TEST_CASE("stl_chrono_conversion_overflow")
   REQUIRE_THROWS_AS(YAML::Node(TwoSeconds{std::numeric_limits<std::int64_t>::max()}), YAML::RepresentationException);
 }
 
+TEST_CASE("stl_chrono_custom_period")
+{
+  using Tick = std::chrono::duration<std::int64_t, std::ratio<1, 60>>;
+
+  REQUIRE_THROWS_AS(YAML::Node(Tick{1}), YAML::RepresentationException);
+  REQUIRE_THROWS_AS(YAML::Node(Tick{-1}), YAML::RepresentationException);
+
+  const auto exact = YAML::Node(Tick{3});
+  REQUIRE(exact.Scalar() == "50000000ns");
+  REQUIRE(exact.as<Tick>() == Tick{3});
+  REQUIRE(YAML::Load("-49999999ns").as<Tick>() == Tick{-2});
+}
+
 TEST_CASE("stl_chrono_round_trip")
 {
   using namespace std::chrono_literals;
