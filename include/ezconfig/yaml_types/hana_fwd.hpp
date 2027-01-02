@@ -6,38 +6,8 @@
 
 #include <boost/hana/concept/struct.hpp>
 
+#include "../variant_hana_maps.hpp"
 #include "detail/convert_fwd.hpp"
-
-namespace ezconfig {
-
-/**
- * @brief Type trait for std::variant<> yaml decoding
- *
- * Specializations should define a member "value" that maps
- * yaml tags to type instantiations.
- *
- * Example:
- * @code
- * #include <boost/hana/tuple.hpp>
- *
- * using MyVariant = std::variant<double, string, int>;
- *
- * // Specialize type trait for MyVariant type
- * template<>
- * struct ezconfig::variant_hana_maps<MyVariant>
- * {
- *   static constexpr auto value = boost::hana::make_tuple(
- *     boost::hana::make_pair("!double", boost::hana::type_c<double>),
- *     boost::hana::make_pair("!int", boost::hana::type_c<int>),
- *     boost::hana::make_pair("!string", boost::hana::type_c<std::string>));
- * };
- * @endcode
- */
-template<typename T>
-struct variant_hana_maps
-{};
-
-}  // namespace ezconfig
 
 namespace YAML {
 
@@ -56,7 +26,7 @@ struct convert<T>
 };
 
 /**
- * @brief Decode std::variant<> from yaml.
+ * @brief Convert tagged std::variant<> to/from yaml.
  *
  * @ref ezconfig::variant_hana_maps must be specialized for std::variant<Ts...>, and the
  * yaml must contain a tag that matches a key in the map.
@@ -65,6 +35,7 @@ template<typename... Ts>
 struct convert<std::variant<Ts...>>
 {
   static bool decode(const Node & yaml, std::variant<Ts...> & obj);
+  static Node encode(const std::variant<Ts...> & obj);
 };
 
 }  // namespace YAML

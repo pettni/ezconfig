@@ -77,6 +77,10 @@ target_link_libraries(
   test_yaml_linking PRIVATE testopts "$<LINK_LIBRARY:WHOLE_ARCHIVE,test_yaml_lib>" yaml-cpp::yaml-cpp nlohmann_json::nlohmann_json)
 catch_discover_tests(test_yaml_linking)
 
+add_executable(test_variant test_variant.cpp)
+target_link_libraries(test_variant PRIVATE testopts Boost::headers nlohmann_json::nlohmann_json yaml-cpp::yaml-cpp)
+catch_discover_tests(test_variant)
+
 add_executable(test_readme test_readme.cpp)
 target_link_libraries(test_readme PRIVATE testopts yaml-cpp::yaml-cpp nlohmann_json::nlohmann_json)
 catch_discover_tests(test_readme)
