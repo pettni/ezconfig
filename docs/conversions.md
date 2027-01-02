@@ -120,8 +120,9 @@ including `std::optional` fields and fields with defaults. To set an optional to
 `std::nullopt`, write `{"retries": null}` in JSON or `retries: null` in YAML.
 
 For `std::optional` fields, include `<ezconfig/yaml_types/stl.hpp>` for YAML.
-[nlohmann JSON 3.12.0](https://github.com/nlohmann/json/releases/tag/v3.12.0)
-added built-in support. With 3.11, provide your own JSON conversion.
+JSON uses the installed nlohmann converters. Version 3.11 needs a custom
+converter. Some 3.12 packages can write optionals but lack
+`get<std::optional<T>>()`. Provide a decoder in that case.
 
 The parsers handle duplicate keys and numeric conversions. These examples
 show how their defaults affect an `int` field.

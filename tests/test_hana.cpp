@@ -93,17 +93,24 @@ TEST_CASE("Hana YAML decoding requires defaulted fields and ignores extra keys")
   REQUIRE(YAML::Load("{width: 3, height: 4, color: red}").as<shapes::Size>().height == 4);
 }
 
+template<typename Json>
+void check_optional_fields()
+{
+  // Some 3.12 packages support optional decoding while the upstream tag only supports encoding.
+  if constexpr (requires(const Json & input) { input.template get<std::optional<int>>(); }) {
+    REQUIRE_THROWS_AS(Json::parse("{}").template get<RetryConfig>(), typename Json::out_of_range);
+    REQUIRE(Json::parse(R"({"retries": null})").template get<RetryConfig>().retries == std::nullopt);
+    REQUIRE(Json::parse(R"({"retries": 5})").template get<RetryConfig>().retries == 5);
+  }
+}
+
 TEST_CASE("Hana decoders require an explicit null for an empty optional")
 {
   REQUIRE_THROWS_AS(YAML::Load("{}").as<RetryConfig>(), YAML::InvalidNode);
   REQUIRE(YAML::Load("retries: null").as<RetryConfig>().retries == std::nullopt);
   REQUIRE(YAML::Load("retries: 5").as<RetryConfig>().retries == 5);
 
-#if NLOHMANN_JSON_VERSION_MAJOR > 3 || (NLOHMANN_JSON_VERSION_MAJOR == 3 && NLOHMANN_JSON_VERSION_MINOR >= 12)
-  REQUIRE_THROWS_AS(nlohmann::json::parse("{}").get<RetryConfig>(), nlohmann::json::out_of_range);
-  REQUIRE(nlohmann::json::parse(R"({"retries": null})").get<RetryConfig>().retries == std::nullopt);
-  REQUIRE(nlohmann::json::parse(R"({"retries": 5})").get<RetryConfig>().retries == 5);
-#endif
+  check_optional_fields<nlohmann::json>();
 }
 
 TEST_CASE("JSON and YAML factories share a Hana adaptation")
