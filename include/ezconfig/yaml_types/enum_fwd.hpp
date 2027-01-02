@@ -2,25 +2,21 @@
 
 #pragma once
 
-#include <type_traits>
-
+#include "../meta.hpp"
 #include "detail/convert_fwd.hpp"
-
-namespace ezconfig {
-
-template<typename T>
-concept ScopedEnum = std::is_enum_v<T> && !std::is_convertible_v<T, std::underlying_type_t<T>>;
-
-}  // namespace ezconfig
 
 namespace YAML {
 
 /**
- * @brief Decode an enum from yaml.
+ * @brief Convert scoped enums to and from YAML scalars using magic_enum names.
+ *
+ * Unknown names fail decoding. Encoding a value without a reflected name
+ * throws YAML::RepresentationException.
  */
 template<ezconfig::ScopedEnum T>
 struct convert<T>
 {
+  static Node encode(T value);
   static bool decode(const Node & yaml, T & obj);
 };
 

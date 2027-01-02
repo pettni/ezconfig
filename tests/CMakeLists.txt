@@ -46,6 +46,12 @@ add_executable(test_linking test_general.cpp)
 target_link_libraries(test_linking PRIVATE testopts reg_test_lib)
 catch_discover_tests(test_linking)
 
+add_executable(test_enum test_enum.cpp)
+target_link_libraries(
+  test_enum PRIVATE testopts magic_enum::magic_enum nlohmann_json::nlohmann_json yaml-cpp::yaml-cpp
+)
+catch_discover_tests(test_enum)
+
 add_executable(test_json test_json.cpp)
 target_link_libraries(test_json PRIVATE testopts nlohmann_json::nlohmann_json)
 catch_discover_tests(test_json)
