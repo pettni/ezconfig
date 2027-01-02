@@ -47,7 +47,7 @@ std::unique_ptr<Base> create_from(const Factory<Base> & factory, const nlohmann:
 template<typename Base>
 std::unique_ptr<Base> create(const nlohmann::json & json)
 {
-  return create_from(detail::default_factory<Factory<Base>>(), json);
+  return ::ezconfig::json::create_from(detail::default_factory<Factory<Base>>(), json);
 }
 
 }  // namespace ezconfig::json

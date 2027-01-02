@@ -45,7 +45,7 @@ std::unique_ptr<Base> create_from(const Factory<Base> & factory, const YAML::Nod
 template<typename Base>
 std::unique_ptr<Base> create(const YAML::Node & y)
 {
-  return create_from(detail::default_factory<Factory<Base>>(), y);
+  return ::ezconfig::yaml::create_from(detail::default_factory<Factory<Base>>(), y);
 }
 
 }  // namespace ezconfig::yaml
