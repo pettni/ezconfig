@@ -50,7 +50,7 @@ TEST_CASE("TagsAreASortedSnapshot")
   REQUIRE(factory.tags() == std::vector<std::string>{"a", "z"});
 }
 
-TEST_CASE("CreateDoesNotExist") { REQUIRE_THROWS_AS(test_factory().create("d5"), std::logic_error); }
+TEST_CASE("CreateDoesNotExist") { REQUIRE_THROWS_AS(test_factory().create("d5"), std::runtime_error); }
 
 TEST_CASE("CreateMany")
 {

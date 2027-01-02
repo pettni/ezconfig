@@ -1,6 +1,7 @@
 // Copyright (c) 2023 Petter Nilsson. MIT License. https://github.com/pettni/ezconfig
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/matchers/catch_matchers_string.hpp>
 
 #include "ezconfig/yaml.hpp"
 
@@ -149,10 +150,44 @@ TEST_CASE("YamlCreateDirect")
   REQUIRE(d3->id() == "3");
 }
 
+TEST_CASE("YamlMissingTag")
+{
+  for (const auto * input : {"42", "'quoted'", "null"}) {
+    REQUIRE_THROWS_WITH(yaml::create<TBase>(YAML::Load(input)), Catch::Matchers::ContainsSubstring("Missing YAML tag"));
+  }
+}
+
 TEST_CASE("YamlUnknownTag")
 {
-  const auto node = YAML::Load("!unknown 123");
-  REQUIRE_THROWS_AS(yaml::create<TBase>(node), std::logic_error);
+  const auto node = YAML::Load("\n  !unknown 123");
+  REQUIRE_THROWS_AS(yaml::create<TBase>(node), std::runtime_error);
+  REQUIRE_THROWS_WITH(
+    yaml::create<TBase>(node), Catch::Matchers::ContainsSubstring("line 2, column 3: Could not find tag '!unknown'"));
+}
+
+TEST_CASE("YamlConversionError")
+{
+  const auto node = YAML::Load("!d3\nx: 1\ny: bad");
+  try {
+    yaml::create<TBase>(node);
+    FAIL("Expected a conversion error");
+  } catch (const YAML::Exception & e) {
+    REQUIRE_THAT(e.what(), Catch::Matchers::ContainsSubstring("line 3, column 4: Could not decode YAML tag '!d3'"));
+    REQUIRE_THROWS_AS(std::rethrow_if_nested(e), YAML::BadConversion);
+  }
+
+  const auto missing = YAML::Load("\n  !d3 {x: 1}");
+  REQUIRE_THROWS_WITH(
+    yaml::create<TBase>(missing),
+    Catch::Matchers::ContainsSubstring("line 2, column 3: Could not decode YAML tag '!d3'"));
+}
+
+TEST_CASE("YamlCustomCreatorError")
+{
+  yaml::Factory<TBase> factory;
+  factory.add(
+    "!custom", [](const YAML::Node &) -> std::unique_ptr<TBase> { throw std::runtime_error("custom error"); });
+  REQUIRE_THROWS_WITH(yaml::create_from(factory, YAML::Load("!custom 1")), "custom error");
 }
 
 TEST_CASE("YamlInvalidTag")

@@ -2,12 +2,28 @@
 
 #pragma once
 
+#include <exception>
+
 #include <nlohmann/json.hpp>
 
 #include "factory.hpp"
 
 /// Register a derived type at namespace scope in one implementation file.
 #define EZ_JSON_REGISTER(Base, tag, ...) EZCONFIG_REGISTER(json, Base, tag, __VA_ARGS__)
+
+namespace ezconfig::detail {
+
+template<typename T>
+auto decode_json(const nlohmann::json & j, const std::string & tag)
+{
+  try {
+    return j.get<T>();
+  } catch (const nlohmann::json::exception & e) {
+    std::throw_with_nested(std::runtime_error("Could not decode JSON tag '" + tag + "': " + e.what()));
+  }
+}
+
+}  // namespace ezconfig::detail
 
 namespace ezconfig::json {
 
@@ -23,7 +39,9 @@ concept SmartPointerEligible =
 template<typename Derived, typename Intermediate = Derived, typename Base>
 void add_to(Factory<Base> & factory, const std::string & tag)
 {
-  factory.add(tag, [](const nlohmann::json & j) { return std::make_unique<Derived>(j.get<Intermediate>()); });
+  factory.add(tag, [tag](const nlohmann::json & j) {
+    return std::make_unique<Derived>(detail::decode_json<Intermediate>(j, tag));
+  });
 }
 
 /// Return the sorted tags registered with the default JSON factory.
@@ -38,7 +56,8 @@ template<typename Base>
 std::unique_ptr<Base> create_from(const Factory<Base> & factory, const nlohmann::json & json)
 {
   if (!json.is_object() || json.size() != 1) {
-    throw std::logic_error("Expected dictionary of size 1 of format {tag: object}");
+    const auto actual = json.is_object() ? "object with " + std::to_string(json.size()) + " keys" : json.type_name();
+    throw std::runtime_error("Expected a JSON object with exactly one tag as its key, got " + actual);
   }
   return factory.create(json.begin().key(), json.begin().value());
 }

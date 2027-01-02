@@ -19,6 +19,13 @@
 
 namespace ezconfig {
 
+namespace detail {
+
+struct TagError : std::runtime_error
+{ using std::runtime_error::runtime_error; };
+
+}  // namespace detail
+
 /**
  * @brief A Factory creates objects in a class hierarchy.
  *
@@ -38,6 +45,7 @@ public:
 
   /**
    * @brief Add a factory method to the factory.
+   * @throws std::logic_error if the tag is already registered.
    *
    * @param tag
    * @param factory
@@ -60,22 +68,28 @@ public:
 
   /**
    * @brief Create an object.
+   * @throws std::runtime_error if the tag is missing or unregistered.
    */
   OutputT create(const std::string & tag, auto &&... args) const
   {
     if (auto it = m_tags.find(tag); it != m_tags.end()) {
       return std::invoke(it->second, std::forward<decltype(args)>(args)...);
-    } else {
-      std::stringstream ss;
-      ss << "Could not find tag '" << tag << "'. ";
-      ss << "Available tags: [";
-      for (auto i = 0u; const auto & [tag_i, f] : m_tags) {
-        ss << "'" << tag_i << "'";
-        if (++i < m_tags.size()) { ss << ", "; }
-      }
-      ss << "]";
-      throw std::logic_error(ss.str());
     }
+    if (tag.empty()) { throw detail::TagError("Missing tag. Expected a non-empty tag."); }
+    if (m_tags.empty()) {
+      throw detail::TagError(
+        "No tags registered for this factory. Cannot create tag '" + tag
+        + "'. Register types or link the registration object files directly into the target.");
+    }
+
+    std::stringstream ss;
+    ss << "Could not find tag '" << tag << "'. Available tags: [";
+    for (auto i = 0u; const auto & [tag_i, f] : m_tags) {
+      ss << "'" << tag_i << "'";
+      if (++i < m_tags.size()) { ss << ", "; }
+    }
+    ss << "]";
+    throw detail::TagError(ss.str());
   }
 
 private:
