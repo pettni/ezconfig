@@ -2,8 +2,7 @@
 
 #pragma once
 
-#include <algorithm>
-#include <iterator>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -29,15 +28,21 @@ bool convert<Eigen::Matrix<T, Rows, Cols, Opts>>::decode(const Node & yaml, Eige
       const auto data = yaml.as<std::vector<T>>();
       obj = Eigen::Map<const Eigen::Matrix<T, Rows, Cols>>(data.data(), static_cast<Eigen::Index>(data.size()));
     } else if (yaml.IsMap()) {
-      // count x,y,z keys
-      auto counter = [](const auto & item) {
-        const auto k = item.first.template as<std::string>();
-        return k == "x" || k == "y" || k == "z";
-      };
-      const Eigen::Index N = std::count_if(std::begin(yaml), std::end(yaml), counter);
-      check_size(N, Rows, "vector entries");
-      obj.resize(N);
-      for (auto i = 0u; i < N; ++i) { obj(i) = yaml[char('x' + i)].as<T>(); }
+      std::map<std::string, T> coordinates;
+      for (const auto & item : yaml) {
+        const auto key = item.first.as<std::string>();
+        if (key != "x" && key != "y" && key != "z") { continue; }
+        if (!coordinates.emplace(key, item.second.as<T>()).second) {
+          throw YAML::ParserException{item.first.Mark(), "Duplicate coordinate '" + key + "'"};
+        }
+      }
+      if (!coordinates.contains("x") || (coordinates.contains("z") && !coordinates.contains("y"))) {
+        throw YAML::ParserException{yaml.Mark(), "Expected coordinates x, x/y or x/y/z"};
+      }
+      const auto size = static_cast<Eigen::Index>(coordinates.size());
+      check_size(size, Rows, "vector entries");
+      obj.resize(size);
+      for (Eigen::Index i = 0; const auto & [key, value] : coordinates) { obj(i++) = value; }
     } else {
       throw YAML::ParserException{yaml.Mark(), "Expected sequence or map"};
     }
