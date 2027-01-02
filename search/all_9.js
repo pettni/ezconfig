@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['json_0',['JSON',['../index.html#autotoc_md4',1,'']]],
-  ['json_20and_20yaml_1',['ezconfig: Easy creation of C++ classes from json and yaml',['../index.html',1,'']]]
+  ['hana_2ehpp_0',['hana.hpp',['../json__types_2hana_8hpp.html',1,'']]]
 ];

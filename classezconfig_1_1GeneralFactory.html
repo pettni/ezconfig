@@ -105,6 +105,8 @@ Public Types</h2></td></tr>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:af9237e090c2d1ea0e05ed8141f04aa76" id="r_af9237e090c2d1ea0e05ed8141f04aa76"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af9237e090c2d1ea0e05ed8141f04aa76">add</a> (const std::string &amp;tag, GeneratorT factory)</td></tr>
 <tr class="memdesc:af9237e090c2d1ea0e05ed8141f04aa76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a factory method to the factory.  <br /></td></tr>
+<tr class="memitem:accd094425bdadef129382be6a8acb5f0" id="r_accd094425bdadef129382be6a8acb5f0"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#accd094425bdadef129382be6a8acb5f0">tags</a> () const</td></tr>
+<tr class="memdesc:accd094425bdadef129382be6a8acb5f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a sorted snapshot of the registered tags.  <br /></td></tr>
 <tr class="memitem:a4dd2f5c95dca6e5e7e354b5ec2277a40" id="r_a4dd2f5c95dca6e5e7e354b5ec2277a40"><td class="memItemLeft" align="right" valign="top">OutputT&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4dd2f5c95dca6e5e7e354b5ec2277a40">create</a> (const std::string &amp;tag, auto &amp;&amp;... args) const</td></tr>
 <tr class="memdesc:a4dd2f5c95dca6e5e7e354b5ec2277a40"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create an object.  <br /></td></tr>
 </table>
@@ -232,7 +234,38 @@ template&lt;bool many, typename Base, typename... Args&gt; </div>
 
 <p>Create an object. </p>
 
-<p class="definition">Definition at line <a class="el" href="factory_8hpp_source.html#l00055">55</a> of file <a class="el" href="factory_8hpp_source.html">factory.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="factory_8hpp_source.html#l00064">64</a> of file <a class="el" href="factory_8hpp_source.html">factory.hpp</a>.</p>
+
+</div>
+</div>
+<a id="accd094425bdadef129382be6a8acb5f0" name="accd094425bdadef129382be6a8acb5f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#accd094425bdadef129382be6a8acb5f0">&#9670;&#160;</a></span>tags()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;bool many, typename Base, typename... Args&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::string &gt; <a class="el" href="classezconfig_1_1GeneralFactory.html">ezconfig::GeneralFactory</a>&lt; many, Base, Args &gt;::tags </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return a sorted snapshot of the registered tags. </p>
+
+<p class="definition">Definition at line <a class="el" href="factory_8hpp_source.html#l00053">53</a> of file <a class="el" href="factory_8hpp_source.html">factory.hpp</a>.</p>
 
 </div>
 </div>

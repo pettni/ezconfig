@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['yaml_0',['YAML',['../index.html#autotoc_md3',1,'']]],
-  ['yaml_1',['ezconfig: Easy creation of C++ classes from json and yaml',['../index.html',1,'']]]
+  ['tags_0',['tags',['../classezconfig_1_1GeneralFactory.html#accd094425bdadef129382be6a8acb5f0',1,'ezconfig::GeneralFactory']]],
+  ['test_1',['Build and test',['../index.html#autotoc_md6',1,'']]],
+  ['to_200_203_2',['Upgrading to 0.3',['../index.html#autotoc_md5',1,'']]]
 ];

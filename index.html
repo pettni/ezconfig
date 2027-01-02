@@ -85,7 +85,7 @@ $(function() {
 <div class="textblock"><p><a class="anchor" id="md_README"></a></p>
 <p><a href="https://pettni.github.io/ezconfig/"><img src="https://img.shields.io/badge/docs-API-blue?style=flat-square" alt="Docs" class="inline"/></a> <a href="https://github.com/pettni/ezconfig/actions/workflows/build_and_test.yml"><img src="https://img.shields.io/github/actions/workflow/status/pettni/ezconfig/build_and_test.yml?branch=master&amp;label=CI&amp;style=flat-square" alt="CI" class="inline"/></a> <a href="https://pettni.github.io/ezconfig/coverage/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fpettni.github.io%2Fezconfig%2Fcoverage%2Fbadge%2Fcoverage.json&amp;query=%24.line_percent&amp;suffix=%25&amp;label=coverage&amp;color=blue&amp;style=flat-square" alt="Coverage" class="inline"/></a> <a href="https://github.com/pettni/ezconfig/blob/master/LICENSE"><img src="https://img.shields.io/github/license/pettni/ezconfig?style=flat-square" alt="License" class="inline"/></a></p>
 <ul>
-<li>Small header-only library for creating objects from dynamic json or yaml data.</li>
+<li>Small header-only library for creating objects from dynamic json or yaml data. Requires C++20.</li>
 <li>Uses <a href="https://github.com/nlohmann/json">nlohmann_json</a> and <a href="https://github.com/jbeder/yaml-cpp">yaml-cpp</a> for parsing.</li>
 <li><a href="https://pettni.github.io/ezconfig/">Documentation</a>.</li>
 </ul>
@@ -162,11 +162,25 @@ JSON</h2>
 <div class="line">EZ_JSON_REGISTER(MyBase, <span class="stringliteral">&quot;mytag&quot;</span>, MyDerived, MyDerived::Config);</div>
 </div><!-- fragment --><p>Omit the fourth argument if the derived class itself can be decoded. Include the corresponding ezconfig header at the read site too.</p>
 <p>Use each tag once per base and format. Compile registration files directly into your target or an object library so the linker keeps them. For explicit registration, see <a href="https://github.com/pettni/ezconfig/blob/master/tests/test_yaml.cpp">the YAML tests</a>.</p>
-<p>When upgrading from 0.1, keep <span class="tt">EZ_YAML_REGISTER</span> and <span class="tt">EZ_JSON_REGISTER</span>, remove the declaration and definition macros, and include <span class="tt"><a class="el" href="yaml_8hpp_source.html">ezconfig/yaml.hpp</a></span> or <span class="tt"><a class="el" href="json_8hpp_source.html">ezconfig/json.hpp</a></span> in place of the forward headers. The optional <a href="https://github.com/pettni/ezconfig/tree/master/include/ezconfig/yaml_types">YAML converters</a> cover STL, Eigen, enums, Boost.Hana and smooth types.</p>
+<p>Use <span class="tt">factory.tags()</span> on a <span class="tt">Factory</span> or <span class="tt">ManyFactory</span> for a sorted copy of its tags. For the default factories, call <span class="tt">ezconfig::yaml::tags&lt;MyBase&gt;()</span> or <span class="tt">ezconfig::json::tags&lt;MyBase&gt;()</span>.</p>
+<p>The optional <a href="https://github.com/pettni/ezconfig/tree/master/include/ezconfig/yaml_types">YAML converters</a> cover STL, Eigen, enums, Boost.Hana and smooth types.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+Upgrading to 0.3</h1>
+<p>Change CMake package requests from <span class="tt">0.2</span> to <span class="tt">0.3</span>. In both <span class="tt">ezconfig::yaml</span> and <span class="tt">ezconfig::json</span>, replace <span class="tt">AddTo</span> with <span class="tt">add</span>. The registration macros are unchanged.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">0.2  </th><th class="markdownTableHeadNone">0.3  </th><th class="markdownTableHeadNone">Factory  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">Create&lt;Base&gt;(input)</span>  </td><td class="markdownTableBodyNone"><span class="tt">create&lt;Base&gt;(input)</span>  </td><td class="markdownTableBodyNone">Default for the base and format  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">CreateFrom(factory, input)</span>  </td><td class="markdownTableBodyNone"><span class="tt">create(factory, input)</span>  </td><td class="markdownTableBodyNone">Supplied by the caller, with <span class="tt">Base</span> deduced  </td></tr>
+</table>
+<p>The former <span class="tt">Decodable&lt;Base&gt;</span> is now <span class="tt">SmartPointerEligible&lt;Base&gt;</span>. A virtual destructor or a matching <span class="tt">register_types</span> function enables smart-pointer conversion even if no tags are registered.</p>
+<p>When upgrading from 0.1, keep <span class="tt">EZ_YAML_REGISTER</span> and <span class="tt">EZ_JSON_REGISTER</span>, remove the declaration and definition macros, and include <span class="tt"><a class="el" href="yaml_8hpp_source.html">ezconfig/yaml.hpp</a></span> or <span class="tt"><a class="el" href="json_8hpp_source.html">ezconfig/json.hpp</a></span> in place of the forward headers.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 Build and test</h1>
 <p>Install with <span class="tt">cmake -S . -B build</span> and <span class="tt">cmake --install build --prefix /path/to/prefix</span>. Add the prefix to <span class="tt">CMAKE_PREFIX_PATH</span> and link your parser separately.</p>
-<div class="fragment"><div class="line">find_package(ezconfig 0.2 CONFIG REQUIRED)</div>
+<div class="fragment"><div class="line">find_package(ezconfig 0.3 CONFIG REQUIRED)</div>
 <div class="line">target_link_libraries(my_app PRIVATE ezconfig::ezconfig)</div>
 </div><!-- fragment --><p>To run the tests on Ubuntu 26.04, install the packages below. CMake fetches <span class="tt">smooth</span> from <span class="tt">master</span>.</p>
 <div class="fragment"><div class="line">sudo apt install cmake ninja-build git g++ libboost-dev libcatch2-dev libeigen3-dev libmagicenum-dev libyaml-cpp-dev nlohmann-json3-dev</div>

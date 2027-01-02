@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['scopedenum_0',['ScopedEnum',['../conceptezconfig_1_1ScopedEnum.html',1,'ezconfig']]]
+  ['of_20c_20classes_20from_20json_20and_20yaml_0',['ezconfig: Easy creation of C++ classes from json and yaml',['../index.html',1,'']]]
 ];

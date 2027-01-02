@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['variant_5fhana_5fmaps_0',['variant_hana_maps',['../structezconfig_1_1variant__hana__maps.html',1,'ezconfig']]]
+  ['scopedenum_0',['ScopedEnum',['../conceptezconfig_1_1ScopedEnum.html',1,'ezconfig']]],
+  ['smartpointereligible_1',['SmartPointerEligible',['../conceptezconfig_1_1json_1_1SmartPointerEligible.html',1,'ezconfig::json'],['../conceptezconfig_1_1yaml_1_1SmartPointerEligible.html',1,'ezconfig::yaml']]]
 ];

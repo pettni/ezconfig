@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['manyfactory_0',['ManyFactory',['../factory_8hpp.html#aff070be8efec3c4e804f034d6f5a4363',1,'ezconfig']]]
+  ['in_20its_20cpp_20file_0',['Register a derived class in its .cpp file',['../index.html#autotoc_md2',1,'']]],
+  ['its_20cpp_20file_1',['Register a derived class in its .cpp file',['../index.html#autotoc_md2',1,'']]]
 ];

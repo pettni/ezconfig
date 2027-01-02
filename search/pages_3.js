@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['derived_20class_20in_20its_20cpp_20file_0',['Register a derived class in its .cpp file',['../index.html#autotoc_md2',1,'']]]
+  ['build_20and_20test_0',['Build and test',['../index.html#autotoc_md6',1,'']]]
 ];
