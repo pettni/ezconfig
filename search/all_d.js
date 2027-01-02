@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['test_0',['Build and test',['../index.html#autotoc_md5',1,'']]]
+  ['scopedenum_0',['ScopedEnum',['../conceptezconfig_1_1ScopedEnum.html',1,'ezconfig']]]
 ];

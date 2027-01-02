@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['of_20c_20classes_20from_20json_20and_20yaml_0',['ezconfig: Easy creation of C++ classes from json and yaml',['../index.html',1,'']]]
+  ['manyfactory_0',['ManyFactory',['../factory_8hpp.html#aff070be8efec3c4e804f034d6f5a4363',1,'ezconfig']]]
 ];
