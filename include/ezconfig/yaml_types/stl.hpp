@@ -7,6 +7,7 @@
 #include <yaml-cpp/yaml.h>
 
 #include "../detail/duration.hpp"
+#include "detail/encode.hpp"
 #include "stl_fwd.hpp"
 
 namespace YAML {
@@ -26,7 +27,7 @@ template<typename T>
 Node convert<std::optional<T>>::encode(const std::optional<T> & obj)
 {
   if (obj.has_value()) {
-    return Node(*obj);
+    return ezconfig::detail::encode_yaml(*obj);
   } else {
     return Node(Null);
   }

@@ -1,5 +1,6 @@
 // Copyright (c) 2023 Petter Nilsson. MIT License. https://github.com/pettni/ezconfig
 
+#include <cstdint>
 #include <limits>
 #include <vector>
 
@@ -33,6 +34,13 @@ TEST_CASE("Eigen column vectors use flat arrays")
   REQUIRE(yaml.as<std::vector<double>>() == std::vector<double>{1.125, -2, 3});
   check_round_trip(Eigen::VectorXd(vec), {1.125, -2, 3});
   check_round_trip(Eigen::VectorXd{}, json::array());
+}
+
+TEST_CASE("Eigen byte coefficients round-trip as numbers")
+{
+  check_round_trip(Eigen::Vector2<std::uint8_t>{49, 255}, {49, 255});
+  check_round_trip(Eigen::Vector2<std::int8_t>{-1, 49}, {-1, 49});
+  REQUIRE(json::array({65}).get<Eigen::Matrix<char, 1, 1>>()(0) == 'A');
 }
 
 TEST_CASE("Eigen matrices use rows regardless of storage order")

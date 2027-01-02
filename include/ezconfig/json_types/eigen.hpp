@@ -39,8 +39,10 @@ T decode_eigen_scalar(const nlohmann::json & value)
     return static_cast<T>(number);
   } else if constexpr (std::is_integral_v<T> && !std::is_same_v<T, bool>) {
     if (!value.is_number_integer()) { throw json::type_error::create(302, "Expected an integer", &value); }
-    const bool fits = value.is_number_unsigned() ? std::in_range<T>(value.get<json::number_unsigned_t>())
-                                                 : std::in_range<T>(value.get<json::number_integer_t>());
+    // std::in_range excludes plain char and the wide character types.
+    using Integer   = std::conditional_t<std::is_signed_v<T>, std::make_signed_t<T>, std::make_unsigned_t<T>>;
+    const bool fits = value.is_number_unsigned() ? std::in_range<Integer>(value.get<json::number_unsigned_t>())
+                                                 : std::in_range<Integer>(value.get<json::number_integer_t>());
     if (!fits) { throw json::out_of_range::create(406, "Eigen coefficient out of range", &value); }
   }
   return value.get<T>();

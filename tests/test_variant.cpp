@@ -1,5 +1,6 @@
 // Copyright (c) 2023 Petter Nilsson. MIT License. https://github.com/pettni/ezconfig
 
+#include <cstdint>
 #include <optional>
 #include <string>
 #include <variant>
@@ -53,7 +54,7 @@ TEST_CASE("A YAML variant cannot overwrite a payload tag")
   REQUIRE(json::parse(json(single).dump()).get<Nested>() == single);
 }
 
-using Raw = std::variant<YAML::Node, std::optional<YAML::Node>, int>;
+using Raw = std::variant<YAML::Node, std::optional<YAML::Node>, int, std::vector<std::uint8_t>>;
 
 template<>
 struct ezconfig::variant_hana_maps<Raw>
@@ -61,6 +62,7 @@ struct ezconfig::variant_hana_maps<Raw>
   static constexpr auto value = hana::make_tuple(
     hana::make_pair("!raw", hana::type_c<YAML::Node>),
     hana::make_pair("!maybe", hana::type_c<std::optional<YAML::Node>>),
+    hana::make_pair("!bytes", hana::type_c<std::vector<std::uint8_t>>),
     hana::make_pair("tag:example.org,2002:number", hana::type_c<int>));
 };
 
@@ -84,6 +86,13 @@ TEST_CASE("YAML variants preserve full tag URIs")
   const auto value = YAML::Load("!<tag:example.org,2002:number> 42").as<Raw>();
   REQUIRE(std::get<int>(value) == 42);
   REQUIRE(std::get<int>(YAML::Load(YAML::Dump(YAML::Node(value))).as<Raw>()) == 42);
+}
+
+TEST_CASE("Tagged YAML byte sequences keep their numeric values")
+{
+  const std::vector<std::uint8_t> bytes{49, 255};
+  const auto decoded = YAML::Load(YAML::Dump(YAML::Node(Raw{bytes}))).as<Raw>();
+  REQUIRE(std::get<std::vector<std::uint8_t>>(decoded) == bytes);
 }
 
 TEST_CASE("Variant reads require a single known tag and a matching payload")

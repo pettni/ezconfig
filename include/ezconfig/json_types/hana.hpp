@@ -60,18 +60,19 @@ struct nlohmann::adl_serializer<T>
     }
   }
 
-  static void from_json(const json & j, T & value)
+  template<typename Json>
+  static void from_json(const Json & j, T & value)
   {
     if constexpr (requires { nlohmann::from_json(j, value); }) {
       nlohmann::from_json(j, value);
     } else {
-      j.get_ref<const json::object_t &>();
+      j.template get_ref<const typename Json::object_t &>();
       boost::hana::for_each(boost::hana::keys(value), [&](auto key) {
-        const json & input = j.at(key.c_str());
+        const auto & input = j.at(key.c_str());
         auto & field       = boost::hana::at_key(value, key);
         using Field        = std::remove_cvref_t<decltype(field)>;
-        if constexpr (requires { field = input.get<Field>(); }) {
-          field = input.get<Field>();
+        if constexpr (requires { field = input.template get<Field>(); }) {
+          field = input.template get<Field>();
         } else {
           input.get_to(field);
         }

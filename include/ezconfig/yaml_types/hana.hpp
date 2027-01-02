@@ -9,6 +9,7 @@
 #include <boost/hana/keys.hpp>
 #include <yaml-cpp/yaml.h>
 
+#include "detail/encode.hpp"
 #include "hana_fwd.hpp"
 
 namespace YAML {
@@ -19,8 +20,9 @@ template<typename>
 Node convert<T>::encode(const T & t)
 {
   Node yaml(NodeType::Map);
-  boost::hana::for_each(
-    boost::hana::keys(t), [&](auto key) { yaml[boost::hana::to<char const *>(key)] = boost::hana::at_key(t, key); });
+  boost::hana::for_each(boost::hana::keys(t), [&](auto key) {
+    yaml[boost::hana::to<char const *>(key)] = ezconfig::detail::encode_yaml(boost::hana::at_key(t, key));
+  });
   return yaml;
 }
 
@@ -52,7 +54,8 @@ Node convert<std::variant<Ts...>>::encode(const std::variant<Ts...> & obj)
 {
   const auto tag = ::ezconfig::detail::variant_tag(obj);
   Node node;
-  const bool valid = ::ezconfig::detail::visit_variant_tag<Ts...>(tag, [&]<typename T> { node = std::get<T>(obj); });
+  const bool valid = ::ezconfig::detail::visit_variant_tag<Ts...>(
+    tag, [&]<typename T> { node = ezconfig::detail::encode_yaml(std::get<T>(obj)); });
   if (!valid || tag == "?" || tag == "!") {
     throw RepresentationException(Mark::null_mark(), "Expected a unique tag for the variant alternative");
   }

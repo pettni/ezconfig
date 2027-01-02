@@ -8,6 +8,7 @@
 
 #include <yaml-cpp/yaml.h>
 
+#include "detail/encode.hpp"
 #include "eigen_fwd.hpp"
 
 namespace YAML {
@@ -17,12 +18,12 @@ Node convert<Eigen::Matrix<T, Rows, Cols, Opts, MaxRows, MaxCols>>::encode(const
 {
   Node yaml(NodeType::Sequence);
   if constexpr (Cols == 1) {
-    for (Eigen::Index i = 0; i < obj.rows(); ++i) { yaml.push_back(obj(i)); }
+    for (Eigen::Index i = 0; i < obj.rows(); ++i) { yaml.push_back(ezconfig::detail::encode_yaml(obj(i))); }
   } else {
     if (obj.rows() == 0) { throw RepresentationException{Mark::null_mark(), "Cannot encode a matrix with no rows"}; }
     for (Eigen::Index i = 0; i < obj.rows(); ++i) {
       Node row(NodeType::Sequence);
-      for (Eigen::Index j = 0; j < obj.cols(); ++j) { row.push_back(obj(i, j)); }
+      for (Eigen::Index j = 0; j < obj.cols(); ++j) { row.push_back(ezconfig::detail::encode_yaml(obj(i, j))); }
       yaml.push_back(row);
     }
   }
@@ -47,7 +48,7 @@ bool convert<Eigen::Matrix<T, Rows, Cols, Opts, MaxRows, MaxCols>>::decode(const
       check_size(static_cast<Eigen::Index>(yaml.size()), Rows, MaxRows, "vector entries");
       const auto data = yaml.as<std::vector<T>>();
       obj.resize(static_cast<Eigen::Index>(data.size()));
-      for (Eigen::Index i = 0; const auto & value : data) { obj(i++) = value; }
+      for (Eigen::Index i = 0; i < obj.rows(); ++i) { obj(i) = data[static_cast<std::size_t>(i)]; }
     } else if (yaml.IsMap()) {
       std::map<std::string, T> coordinates;
       for (const auto & item : yaml) {
@@ -92,10 +93,10 @@ template<typename T, int Opts>
 Node convert<Eigen::Quaternion<T, Opts>>::encode(const Eigen::Quaternion<T, Opts> & obj)
 {
   Node yaml(NodeType::Map);
-  yaml["w"] = obj.w();
-  yaml["x"] = obj.x();
-  yaml["y"] = obj.y();
-  yaml["z"] = obj.z();
+  yaml["w"] = ezconfig::detail::encode_yaml(obj.w());
+  yaml["x"] = ezconfig::detail::encode_yaml(obj.x());
+  yaml["y"] = ezconfig::detail::encode_yaml(obj.y());
+  yaml["z"] = ezconfig::detail::encode_yaml(obj.z());
   return yaml;
 }
 

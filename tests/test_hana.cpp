@@ -2,6 +2,7 @@
 
 #include <memory>
 #include <optional>
+#include <string>
 
 #include <boost/hana/adapt_struct.hpp>
 #include <catch2/catch_test_macros.hpp>
@@ -160,11 +161,19 @@ struct Segment
 struct Drawing
 { std::unique_ptr<Shape> shape; };
 
+struct FirstKey
+{ std::string key; };
+
+template<typename Json>
+void from_json(const Json & j, FirstKey & value)
+{ value.key = j.begin().key(); }
+
 }  // namespace shapes
 
 BOOST_HANA_ADAPT_STRUCT(shapes::Point, x, y);
 BOOST_HANA_ADAPT_STRUCT(shapes::Segment, start, end);
 BOOST_HANA_ADAPT_STRUCT(shapes::Drawing, shape);
+BOOST_HANA_ADAPT_STRUCT(shapes::FirstKey, key);
 
 // Explicit instantiation must not require an encoder for the polymorphic pointer.
 template struct YAML::convert<shapes::Drawing>;
@@ -196,6 +205,12 @@ TEST_CASE("Hana provides JSON encoding alongside a handwritten decoder")
   shapes::Radius radius{0};
   nlohmann::json(5).get_to(radius);
   REQUIRE(nlohmann::json(radius) == nlohmann::json{{"value", 5}});
+}
+
+TEST_CASE("Handwritten Hana decoders receive the original JSON object order")
+{
+  const auto input = nlohmann::ordered_json::parse(R"({"z":1,"a":2})");
+  REQUIRE(input.get<shapes::FirstKey>().key == "z");
 }
 
 TEST_CASE("Hana structs can still contain decode-only members")
