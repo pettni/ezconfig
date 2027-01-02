@@ -91,7 +91,9 @@ $(function() {
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
 CMake presets</h1>
-<p>With CMake 3.25 or newer, Ninja and the test dependencies installed, run <span class="tt">cmake --preset default</span>, then <span class="tt">cmake --build --preset debug</span> and <span class="tt">ctest --preset debug</span>. Use <span class="tt">release</span> for an optimized build. <span class="tt">cmake --workflow --preset ci</span> runs both configurations.</p>
+<p>On Ubuntu 26.04, install the test dependencies with</p>
+<div class="fragment"><div class="line">sudo apt install cmake ninja-build git g++ libboost-dev libcatch2-dev libeigen3-dev libmagicenum-dev libyaml-cpp-dev nlohmann-json3-dev</div>
+</div><!-- fragment --><p>CMake fetches <span class="tt">smooth</span> from <span class="tt">master</span> for the tests. With CMake 3.25 or newer, run <span class="tt">cmake --preset default</span>, then <span class="tt">cmake --build --preset debug</span> and <span class="tt">ctest --preset debug</span>. Use <span class="tt">release</span> for an optimized build. <span class="tt">cmake --workflow --preset ci</span> runs both configurations with Debug coverage and sanitizers.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
 Examples</h1>
 <p>Suppose we have a class hierarchy with members that need to be instantiated from config files or some other dynamic data. </p><div class="fragment"><div class="line"><span class="preprocessor">#include &lt;cassert&gt;</span></div>
