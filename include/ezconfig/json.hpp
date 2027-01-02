@@ -53,7 +53,7 @@ std::vector<std::string> tags()
 
 /// Create an object from a tagged JSON value using the supplied factory.
 template<typename Base>
-std::unique_ptr<Base> create_from(const Factory<Base> & factory, const nlohmann::json & json)
+std::unique_ptr<Base> create(const Factory<Base> & factory, const nlohmann::json & json)
 {
   if (!json.is_object() || json.size() != 1) {
     const auto actual = json.is_object() ? "object with " + std::to_string(json.size()) + " keys" : json.type_name();
@@ -65,9 +65,7 @@ std::unique_ptr<Base> create_from(const Factory<Base> & factory, const nlohmann:
 /// Create an object using the default JSON factory.
 template<typename Base>
 std::unique_ptr<Base> create(const nlohmann::json & json)
-{
-  return ::ezconfig::json::create_from(detail::default_factory<Factory<Base>>(), json);
-}
+{ return ::ezconfig::json::create(detail::default_factory<Factory<Base>>(), json); }
 
 }  // namespace ezconfig::json
 

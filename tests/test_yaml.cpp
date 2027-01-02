@@ -125,8 +125,8 @@ TEST_CASE("YamlLocalFactories")
   yaml::add_to<TDerived1, std::string>(strings, "!local");
   yaml::add_to<TDerived2, int>(integers, "!local");
   const auto node = YAML::Load("!local +42");
-  REQUIRE(yaml::create_from(strings, node)->id() == "+42");
-  REQUIRE(yaml::create_from(integers, node)->id() == "42");
+  REQUIRE(yaml::create(strings, node)->id() == "+42");
+  REQUIRE(yaml::create(integers, node)->id() == "42");
 }
 
 TEST_CASE("YamlCreate")
@@ -187,7 +187,7 @@ TEST_CASE("YamlCustomCreatorError")
   yaml::Factory<TBase> factory;
   factory.add(
     "!custom", [](const YAML::Node &) -> std::unique_ptr<TBase> { throw std::runtime_error("custom error"); });
-  REQUIRE_THROWS_WITH(yaml::create_from(factory, YAML::Load("!custom 1")), "custom error");
+  REQUIRE_THROWS_WITH(yaml::create(factory, YAML::Load("!custom 1")), "custom error");
 }
 
 TEST_CASE("YamlNestedFactoryError")
@@ -198,7 +198,7 @@ TEST_CASE("YamlNestedFactoryError")
   outer.add(node.Tag(), [&](const YAML::Node & y) { return inner.create(y.Scalar()); });
 
   REQUIRE_THROWS_WITH(
-    yaml::create_from(outer, node),
+    yaml::create(outer, node),
     Catch::Matchers::StartsWith("No tags registered for this factory. Cannot create tag 'bad'"));
 }
 

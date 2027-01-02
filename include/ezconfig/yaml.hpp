@@ -54,7 +54,7 @@ std::vector<std::string> tags()
 
 /// Create an object from a tagged YAML node using the supplied factory.
 template<typename Base>
-std::unique_ptr<Base> create_from(const Factory<Base> & factory, const YAML::Node & y)
+std::unique_ptr<Base> create(const Factory<Base> & factory, const YAML::Node & y)
 {
   const auto & tag = y.Tag();
   try {
@@ -71,9 +71,7 @@ std::unique_ptr<Base> create_from(const Factory<Base> & factory, const YAML::Nod
 /// Create an object using the default YAML factory.
 template<typename Base>
 std::unique_ptr<Base> create(const YAML::Node & y)
-{
-  return ::ezconfig::yaml::create_from(detail::default_factory<Factory<Base>>(), y);
-}
+{ return ::ezconfig::yaml::create(detail::default_factory<Factory<Base>>(), y); }
 
 }  // namespace ezconfig::yaml
 

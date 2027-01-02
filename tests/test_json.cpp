@@ -129,11 +129,11 @@ TEST_CASE("JsonLocalFactories")
   json::add_to<TDerived2, int>(integers, "local");
   const nlohmann::json text = {{"local", "hello"}};
   const nlohmann::json number = {{"local", 42}};
-  REQUIRE(json::create_from(strings, text)->id() == "hello");
-  REQUIRE(json::create_from(integers, number)->id() == "42");
+  REQUIRE(json::create(strings, text)->id() == "hello");
+  REQUIRE(json::create(integers, number)->id() == "42");
 
   const auto array = nlohmann::json::array({42});
-  REQUIRE_THROWS_AS(json::create_from(integers, array), std::runtime_error);
+  REQUIRE_THROWS_AS(json::create(integers, array), std::runtime_error);
 }
 
 TEST_CASE("JsonCreateIntermediate")
@@ -204,7 +204,7 @@ TEST_CASE("JsonEmptyFactory")
   const nlohmann::json input = {{"d1", "hello"}};
   using Catch::Matchers::ContainsSubstring;
   REQUIRE_THROWS_WITH(
-    json::create_from(factory, input),
+    json::create(factory, input),
     ContainsSubstring("No tags registered") && ContainsSubstring("'d1'") && ContainsSubstring("link the registration"));
 }
 
@@ -229,7 +229,7 @@ TEST_CASE("JsonConstructorError")
 
   json::Factory<TBase> factory;
   json::add_to<Throwing, int>(factory, "throw");
-  REQUIRE_THROWS_AS(json::create_from(factory, {{"throw", 1}}), nlohmann::json::out_of_range);
+  REQUIRE_THROWS_AS(json::create(factory, {{"throw", 1}}), nlohmann::json::out_of_range);
 }
 
 TEST_CASE("JsonAsUnique")
