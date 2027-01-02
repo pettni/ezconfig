@@ -46,6 +46,12 @@ add_executable(test_linking test_general.cpp)
 target_link_libraries(test_linking PRIVATE testopts reg_test_lib)
 catch_discover_tests(test_linking)
 
+add_executable(test_enum test_enum.cpp)
+target_link_libraries(
+  test_enum PRIVATE testopts magic_enum::magic_enum nlohmann_json::nlohmann_json yaml-cpp::yaml-cpp
+)
+catch_discover_tests(test_enum)
+
 add_executable(test_json test_json.cpp)
 target_link_libraries(test_json PRIVATE testopts nlohmann_json::nlohmann_json)
 catch_discover_tests(test_json)
@@ -53,6 +59,10 @@ catch_discover_tests(test_json)
 add_executable(test_hana test_hana.cpp)
 target_link_libraries(test_hana PRIVATE testopts Boost::headers nlohmann_json::nlohmann_json yaml-cpp::yaml-cpp)
 catch_discover_tests(test_hana)
+
+add_executable(test_chrono test_chrono.cpp)
+target_link_libraries(test_chrono PRIVATE testopts nlohmann_json::nlohmann_json yaml-cpp::yaml-cpp)
+catch_discover_tests(test_chrono)
 
 add_executable(test_yaml test_yaml.cpp)
 target_link_libraries(test_yaml PRIVATE testopts yaml-cpp::yaml-cpp)
@@ -67,11 +77,24 @@ target_link_libraries(
   test_yaml_linking PRIVATE testopts "$<LINK_LIBRARY:WHOLE_ARCHIVE,test_yaml_lib>" yaml-cpp::yaml-cpp nlohmann_json::nlohmann_json)
 catch_discover_tests(test_yaml_linking)
 
+add_executable(test_variant test_variant.cpp)
+target_link_libraries(test_variant PRIVATE testopts Boost::headers nlohmann_json::nlohmann_json yaml-cpp::yaml-cpp)
+catch_discover_tests(test_variant)
+
 add_executable(test_readme test_readme.cpp)
 target_link_libraries(test_readme PRIVATE testopts yaml-cpp::yaml-cpp nlohmann_json::nlohmann_json)
 catch_discover_tests(test_readme)
+
+add_executable(test_eigen test_eigen.cpp)
+target_link_libraries(test_eigen PRIVATE testopts Eigen3::Eigen yaml-cpp::yaml-cpp nlohmann_json::nlohmann_json)
+catch_discover_tests(test_eigen)
 
 add_executable(test_yaml_extra test_yaml_extra.cpp)
 target_link_libraries(test_yaml_extra PRIVATE testopts Eigen3::Eigen Boost::headers yaml-cpp::yaml-cpp
                                              smooth::smooth magic_enum::magic_enum)
 catch_discover_tests(test_yaml_extra)
+
+add_executable(test_smooth test_smooth.cpp)
+target_link_libraries(test_smooth PRIVATE testopts Eigen3::Eigen smooth::smooth yaml-cpp::yaml-cpp
+                                          nlohmann_json::nlohmann_json)
+catch_discover_tests(test_smooth)

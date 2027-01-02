@@ -5,6 +5,9 @@
 
 namespace ezconfig {
 
+template<typename T>
+concept ScopedEnum = std::is_enum_v<T> && !std::is_convertible_v<T, std::underlying_type_t<T>>;
+
 template<typename _Tp, typename... _Types>
 constexpr std::size_t index_in_typepack()
 {

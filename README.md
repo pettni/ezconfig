@@ -112,8 +112,12 @@ registration, see [Registration and linking](https://github.com/pettni/ezconfig/
 Use `factory.tags()` on a `Factory` or `ManyFactory` for a sorted copy of its tags.
 For the default factories, call `ezconfig::yaml::tags<MyBase>()` or `ezconfig::json::tags<MyBase>()`.
 
-The optional [YAML converters](https://github.com/pettni/ezconfig/tree/master/include/ezconfig/yaml_types)
-cover STL, Eigen, enums, Boost.Hana and smooth types.
+## Read and write configuration values
+
+Use the [JSON and YAML converters](docs/conversions.md) to round-trip Boost.Hana
+structs, scoped enums, durations, Eigen types, smooth poses and tagged variants.
+Include only the converters you use. Factory registration still handles construction
+only, so save the configuration values you need to reconstruct an object.
 
 ## Upgrading to 0.3
 
