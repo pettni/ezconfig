@@ -1,9 +1,5 @@
 var searchData=
 [
-  ['a_20derived_20class_20in_20its_20cpp_20file_0',['Register a derived class in its .cpp file',['../index.html#autotoc_md3',1,'']]],
-  ['add_1',['add',['../classezconfig_1_1GeneralFactory.html#af9237e090c2d1ea0e05ed8141f04aa76',1,'ezconfig::GeneralFactory']]],
-  ['adl_5fserializer_3c_20std_3a_3ashared_5fptr_3c_20base_20_3e_20_3e_2',['adl_serializer&lt; std::shared_ptr&lt; Base &gt; &gt;',['../structnlohmann_1_1adl__serializer_3_01std_1_1shared__ptr_3_01Base_01_4_01_4.html',1,'nlohmann']]],
-  ['adl_5fserializer_3c_20std_3a_3aunique_5fptr_3c_20base_20_3e_20_3e_3',['adl_serializer&lt; std::unique_ptr&lt; Base &gt; &gt;',['../structnlohmann_1_1adl__serializer_3_01std_1_1unique__ptr_3_01Base_01_4_01_4.html',1,'nlohmann']]],
-  ['and_20linking_4',['Initialization and linking',['../index.html#autotoc_md6',1,'']]],
-  ['and_20yaml_5',['ezconfig: Easy creation of C++ classes from json and yaml',['../index.html',1,'']]]
+  ['decodable_0',['Decodable',['../conceptezconfig_1_1json_1_1Decodable.html',1,'ezconfig::json'],['../conceptezconfig_1_1yaml_1_1Decodable.html',1,'ezconfig::yaml']]],
+  ['derived_20class_20in_20its_20cpp_20file_1',['Register a derived class in its .cpp file',['../index.html#autotoc_md2',1,'']]]
 ];
