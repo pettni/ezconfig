@@ -308,6 +308,27 @@ TEST_CASE("eigen_vec_map_wrongsize")
   REQUIRE_THROWS_AS(YAML::Load("{x: 1., y: 2., z: 3.}").as<Eigen::Vector2d>(), YAML::ParserException);
 }
 
+TEST_CASE("eigen_vec_map_coordinates")
+{
+  REQUIRE(YAML::Load("{x: 1}").as<Eigen::VectorXd>().isApprox(Eigen::VectorXd{{1}}));
+  REQUIRE(YAML::Load("{y: 2, x: 1}").as<Eigen::VectorXd>().isApprox(Eigen::Vector2d{1, 2}));
+  REQUIRE_THROWS_AS(YAML::Load("{x: 1, x: 2}").as<Eigen::Vector2d>(), YAML::ParserException);
+  REQUIRE_THROWS_AS(YAML::Load("{x: 1, z: 3}").as<Eigen::Vector2d>(), YAML::ParserException);
+}
+
+TEST_CASE("eigen_vec_map_rejects_invalid_coordinates")
+{
+  const Eigen::VectorXd original{{7, 8}};
+  auto vec = original;
+  for (const auto * input : {"{}", "{yaw: 1}", "{y: 2}", "{x: 1, z: 3}", "{x: 1, y: 2, y: 3}"}) {
+    CAPTURE(input);
+    REQUIRE_THROWS_AS(YAML::convert<Eigen::VectorXd>::decode(YAML::Load(input), vec), YAML::ParserException);
+    REQUIRE(vec.isApprox(original));
+  }
+  REQUIRE_THROWS_AS(YAML::convert<Eigen::VectorXd>::decode(YAML::Load("{x: 1, y: bad}"), vec), YAML::BadConversion);
+  REQUIRE(vec.isApprox(original));
+}
+
 TEST_CASE("eigen_mat_static")
 {
   REQUIRE(YAML::Load("[[1., 2., 3.], [4., 5., 6.]]")
@@ -387,7 +408,16 @@ TEST_CASE("smooth_so2")
   const smooth::SO2d expected{std::atan2(4., 3.)};
   REQUIRE(YAML::Load("{qz: 4., qw: 3.}").as<smooth::SO2d>().isApprox(expected));
   REQUIRE(YAML::Load("{z: 4., w: 3.}").as<smooth::SO2d>().isApprox(expected));
+  REQUIRE(YAML::Load("{qz: 4e200, qw: 3e200}").as<smooth::SO2d>().isApprox(expected));
+  REQUIRE(YAML::Load("{z: 4e-200, w: 3e-200}").as<smooth::SO2d>().isApprox(expected));
   REQUIRE(YAML::Load("0.5").as<smooth::SO2d>().isApprox(smooth::SO2d{0.5}));
+}
+
+TEST_CASE("smooth_so2_rejects_nonfinite_rotations")
+{
+  REQUIRE_THROWS_AS(YAML::Load(".nan").as<smooth::SO2d>(), YAML::BadConversion);
+  REQUIRE_THROWS_AS(YAML::Load("{qz: 1, qw: .inf}").as<smooth::SO2d>(), YAML::BadConversion);
+  REQUIRE_THROWS_AS(YAML::Load("{z: .nan, w: 1}").as<smooth::SO2d>(), YAML::BadConversion);
 }
 
 TEST_CASE("smooth_so2_rejects_invalid_maps")
@@ -403,9 +433,25 @@ TEST_CASE("smooth_se2")
 {
   const smooth::SE2d expected{smooth::SO2d{std::atan2(4., 3.)}, Eigen::Vector2d{1, -2}};
   REQUIRE(YAML::Load("{x: 1., y: -2., qz: 4., qw: 3.}").as<smooth::SE2d>().isApprox(expected));
+  const auto with_yaw = YAML::Load("{yaw: 0, y: -2, x: 1, frame: map}").as<smooth::SE2d>();
+  REQUIRE(with_yaw.isApprox(smooth::SE2d{smooth::SO2d{0.}, Eigen::Vector2d{1, -2}}));
   REQUIRE(YAML::Load("{translation: [1., -2.], orientation: {z: 4., w: 3.}}")
             .as<smooth::SE2d>()
             .isApprox(expected));
+}
+
+TEST_CASE("smooth_so3_scaled_quaternions")
+{
+  const smooth::SO3d expected{Eigen::Quaterniond{0.6, 0., 0., 0.8}};
+  REQUIRE(YAML::Load("{w: 3e200, x: 0, y: 0, z: 4e200}").as<smooth::SO3d>().isApprox(expected));
+  REQUIRE(YAML::Load("{qw: 3e-200, qx: 0, qy: 0, qz: 4e-200}").as<smooth::SO3d>().isApprox(expected));
+}
+
+TEST_CASE("smooth_so3_rejects_invalid_rotations")
+{
+  REQUIRE_THROWS_AS(YAML::Load("{w: 0, x: 0, y: 0, z: 0}").as<smooth::SO3d>(), YAML::BadConversion);
+  REQUIRE_THROWS_AS(YAML::Load("{qw: 1, qx: .nan, qy: 0, qz: 0}").as<smooth::SO3d>(), YAML::BadConversion);
+  REQUIRE_THROWS_AS(YAML::Load("{w: 1, x: 0, y: -.inf, z: 0}").as<smooth::SO3d>(), YAML::BadConversion);
 }
 
 TEST_CASE("smooth")
@@ -430,6 +476,7 @@ orientation:
   )";
 
   auto pose_str2 = R"(
+  frame: map
   x: 1.
   y: -1.
   z: 1.
