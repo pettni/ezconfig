@@ -10,27 +10,31 @@
 namespace YAML {
 
 /**
- * @brief Decode an Eigen vector or matrix from YAML.
+ * @brief Convert an Eigen vector or matrix to and from YAML.
  *
- * A matrix is a sequence of rows. A column vector is a list, e.g. "[1, 2, 3]",
- * or, for vectors of size at most 3, a dictionary like
- * "{x: 1, y: 2, z: 3}".
+ * Column vectors (Cols == 1) use a flat sequence, e.g. "[1, 2, 3]".
+ * Decoding also accepts coordinate maps like "{x: 1, y: 2, z: 3}".
+ * Other matrices use a nonempty sequence of rows. Encoding a matrix
+ * with no rows throws RepresentationException.
  */
-template<typename T, int Rows, int Cols, int Opts>
-struct convert<Eigen::Matrix<T, Rows, Cols, Opts>>
+template<typename T, int Rows, int Cols, int Opts, int MaxRows, int MaxCols>
+struct convert<Eigen::Matrix<T, Rows, Cols, Opts, MaxRows, MaxCols>>
 {
-  static bool decode(const Node & yaml, Eigen::Matrix<T, Rows, Cols, Opts> & obj);
+  using Matrix = Eigen::Matrix<T, Rows, Cols, Opts, MaxRows, MaxCols>;
+  static bool decode(const Node & yaml, Matrix & obj);
+  static Node encode(const Matrix & obj);
 };
 
 /**
- * @brief Decode an Eigen quaternion from yaml.
+ * @brief Convert an Eigen quaternion to and from YAML.
  *
- * The YAML representation is a map with keys {w, x, y, z}, or with keys {qw, qx, qy, qz}.
+ * The map uses keys {w, x, y, z}. Decoding also accepts {qw, qx, qy, qz}.
  */
 template<typename T, int Opts>
 struct convert<Eigen::Quaternion<T, Opts>>
 {
   static bool decode(const Node & yaml, Eigen::Quaternion<T, Opts> & obj);
+  static Node encode(const Eigen::Quaternion<T, Opts> & obj);
 };
 
 }  // namespace YAML

@@ -81,6 +81,10 @@ add_executable(test_readme test_readme.cpp)
 target_link_libraries(test_readme PRIVATE testopts yaml-cpp::yaml-cpp nlohmann_json::nlohmann_json)
 catch_discover_tests(test_readme)
 
+add_executable(test_eigen test_eigen.cpp)
+target_link_libraries(test_eigen PRIVATE testopts Eigen3::Eigen yaml-cpp::yaml-cpp nlohmann_json::nlohmann_json)
+catch_discover_tests(test_eigen)
+
 add_executable(test_yaml_extra test_yaml_extra.cpp)
 target_link_libraries(test_yaml_extra PRIVATE testopts Eigen3::Eigen Boost::headers yaml-cpp::yaml-cpp
                                              smooth::smooth magic_enum::magic_enum)

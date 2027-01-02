@@ -12,21 +12,42 @@
 
 namespace YAML {
 
-template<typename T, int Rows, int Cols, int Opts>
-bool convert<Eigen::Matrix<T, Rows, Cols, Opts>>::decode(const Node & yaml, Eigen::Matrix<T, Rows, Cols, Opts> & obj)
+template<typename T, int Rows, int Cols, int Opts, int MaxRows, int MaxCols>
+Node convert<Eigen::Matrix<T, Rows, Cols, Opts, MaxRows, MaxCols>>::encode(const Matrix & obj)
 {
-  const auto check_size = [&](Eigen::Index actual, int expected, const char * dimension) {
+  Node yaml(NodeType::Sequence);
+  if constexpr (Cols == 1) {
+    for (Eigen::Index i = 0; i < obj.rows(); ++i) { yaml.push_back(obj(i)); }
+  } else {
+    if (obj.rows() == 0) { throw RepresentationException{Mark::null_mark(), "Cannot encode a matrix with no rows"}; }
+    for (Eigen::Index i = 0; i < obj.rows(); ++i) {
+      Node row(NodeType::Sequence);
+      for (Eigen::Index j = 0; j < obj.cols(); ++j) { row.push_back(obj(i, j)); }
+      yaml.push_back(row);
+    }
+  }
+  return yaml;
+}
+
+template<typename T, int Rows, int Cols, int Opts, int MaxRows, int MaxCols>
+bool convert<Eigen::Matrix<T, Rows, Cols, Opts, MaxRows, MaxCols>>::decode(const Node & yaml, Matrix & obj)
+{
+  const auto check_size = [&](Eigen::Index actual, int expected, int maximum, const char * dimension) {
     if (expected != Eigen::Dynamic && actual != expected) {
       throw YAML::ParserException{
         yaml.Mark(), "Expected " + std::to_string(expected) + " " + dimension + ", got " + std::to_string(actual)};
+    }
+    if (maximum != Eigen::Dynamic && actual > maximum) {
+      throw ParserException{yaml.Mark(), "Expected at most " + std::to_string(maximum) + " " + dimension};
     }
   };
 
   if constexpr (Cols == 1) {
     if (yaml.IsSequence()) {
-      check_size(static_cast<Eigen::Index>(yaml.size()), Rows, "vector entries");
+      check_size(static_cast<Eigen::Index>(yaml.size()), Rows, MaxRows, "vector entries");
       const auto data = yaml.as<std::vector<T>>();
-      obj = Eigen::Map<const Eigen::Matrix<T, Rows, Cols>>(data.data(), static_cast<Eigen::Index>(data.size()));
+      obj.resize(static_cast<Eigen::Index>(data.size()));
+      for (Eigen::Index i = 0; const auto & value : data) { obj(i++) = value; }
     } else if (yaml.IsMap()) {
       std::map<std::string, T> coordinates;
       for (const auto & item : yaml) {
@@ -40,7 +61,7 @@ bool convert<Eigen::Matrix<T, Rows, Cols, Opts>>::decode(const Node & yaml, Eige
         throw YAML::ParserException{yaml.Mark(), "Expected coordinates x, x/y or x/y/z"};
       }
       const auto size = static_cast<Eigen::Index>(coordinates.size());
-      check_size(size, Rows, "vector entries");
+      check_size(size, Rows, MaxRows, "vector entries");
       obj.resize(size);
       for (Eigen::Index i = 0; const auto & [key, value] : coordinates) { obj(i++) = value; }
     } else {
@@ -51,8 +72,8 @@ bool convert<Eigen::Matrix<T, Rows, Cols, Opts>>::decode(const Node & yaml, Eige
     if (data.empty()) { throw YAML::ParserException{yaml.Mark(), "Can not parse empty matrix"}; }
     const auto rows = static_cast<Eigen::Index>(data.size());
     const auto cols = static_cast<Eigen::Index>(data.front().size());
-    check_size(rows, Rows, "rows");
-    check_size(cols, Cols, "columns");
+    check_size(rows, Rows, MaxRows, "rows");
+    check_size(cols, Cols, MaxCols, "columns");
     for (const auto & row : data) {
       if (row.size() != data.front().size()) {
         throw YAML::ParserException{yaml.Mark(), "Not all rows have the same length"};
@@ -60,10 +81,22 @@ bool convert<Eigen::Matrix<T, Rows, Cols, Opts>>::decode(const Node & yaml, Eige
     }
     obj.resize(rows, cols);
     for (Eigen::Index i = 0; const auto & row : data) {
-      obj.row(i++) = Eigen::Map<const Eigen::Matrix<T, Cols, 1>>(row.data(), cols);
+      for (Eigen::Index j = 0; const auto & value : row) { obj(i, j++) = value; }
+      ++i;
     }
   }
   return true;
+}
+
+template<typename T, int Opts>
+Node convert<Eigen::Quaternion<T, Opts>>::encode(const Eigen::Quaternion<T, Opts> & obj)
+{
+  Node yaml(NodeType::Map);
+  yaml["w"] = obj.w();
+  yaml["x"] = obj.x();
+  yaml["y"] = obj.y();
+  yaml["z"] = obj.z();
+  return yaml;
 }
 
 template<typename T, int Opts>
