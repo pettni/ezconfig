@@ -1,6 +1,7 @@
 // Copyright (c) 2023 Petter Nilsson. MIT License. https://github.com/pettni/ezconfig
 
 #include <memory>
+#include <optional>
 
 #include <boost/hana/adapt_struct.hpp>
 #include <catch2/catch_test_macros.hpp>
@@ -9,6 +10,7 @@
 #include "ezconfig/json_types/hana.hpp"
 #include "ezconfig/yaml.hpp"
 #include "ezconfig/yaml_types/hana.hpp"
+#include "ezconfig/yaml_types/stl.hpp"
 
 namespace shapes {
 
@@ -69,6 +71,39 @@ BOOST_HANA_ADAPT_STRUCT(shapes::Empty);
 
 EZ_JSON_REGISTER(shapes::Shape, "rectangle", shapes::Rectangle, shapes::Size);
 EZ_YAML_REGISTER(shapes::Shape, "!rectangle", shapes::Rectangle, shapes::Size);
+
+struct RetryConfig
+{ std::optional<int> retries = 3; };
+
+BOOST_HANA_ADAPT_STRUCT(RetryConfig, retries);
+
+TEST_CASE("Hana structs require a JSON object or YAML map even without fields")
+{
+  REQUIRE_NOTHROW(YAML::Load("{}").as<shapes::Empty>());
+  REQUIRE_THROWS_AS(YAML::Load("[]").as<shapes::Empty>(), YAML::BadConversion);
+  REQUIRE_THROWS_AS(YAML::Load("42").as<shapes::Empty>(), YAML::BadConversion);
+  REQUIRE_THROWS_AS(YAML::Load("null").as<shapes::Empty>(), YAML::BadConversion);
+  REQUIRE_THROWS_AS(nlohmann::json::parse("null").get<shapes::Empty>(), nlohmann::json::type_error);
+}
+
+TEST_CASE("Hana YAML decoding requires defaulted fields and ignores extra keys")
+{
+  REQUIRE_THROWS_AS(YAML::Load("width: 3").as<shapes::Size>(), YAML::InvalidNode);
+  REQUIRE(YAML::Load("{width: 3, height: 4, color: red}").as<shapes::Size>().height == 4);
+}
+
+TEST_CASE("Hana decoders require an explicit null for an empty optional")
+{
+  REQUIRE_THROWS_AS(YAML::Load("{}").as<RetryConfig>(), YAML::InvalidNode);
+  REQUIRE(YAML::Load("retries: null").as<RetryConfig>().retries == std::nullopt);
+  REQUIRE(YAML::Load("retries: 5").as<RetryConfig>().retries == 5);
+
+#if NLOHMANN_JSON_VERSION_MAJOR > 3 || (NLOHMANN_JSON_VERSION_MAJOR == 3 && NLOHMANN_JSON_VERSION_MINOR >= 12)
+  REQUIRE_THROWS_AS(nlohmann::json::parse("{}").get<RetryConfig>(), nlohmann::json::out_of_range);
+  REQUIRE(nlohmann::json::parse(R"({"retries": null})").get<RetryConfig>().retries == std::nullopt);
+  REQUIRE(nlohmann::json::parse(R"({"retries": 5})").get<RetryConfig>().retries == 5);
+#endif
+}
 
 TEST_CASE("JSON and YAML factories share a Hana adaptation")
 {

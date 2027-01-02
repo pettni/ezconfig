@@ -30,6 +30,8 @@ template<typename T>
   requires(boost::hana::Struct<T>::value)
 bool convert<T>::decode(const Node & yaml, T & t)
 {
+  if (!yaml.IsMap()) { return false; }
+
   boost::hana::for_each(boost::hana::keys(t), [&](auto key) {
     using ValT                  = std::decay_t<decltype(boost::hana::at_key(t, key))>;
     char const * key_c          = boost::hana::to<char const *>(key);

@@ -114,6 +114,7 @@ For the default factories, call `ezconfig::yaml::tags<MyBase>()` or `ezconfig::j
 
 The optional [YAML converters](https://github.com/pettni/ezconfig/tree/master/include/ezconfig/yaml_types)
 cover STL, Eigen, enums, Boost.Hana and smooth types.
+See [JSON and YAML decoding for Hana structs](https://github.com/pettni/ezconfig/blob/master/docs/conversions.md).
 
 ## Upgrading to 0.3
 
