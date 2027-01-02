@@ -60,6 +60,10 @@ add_executable(test_hana test_hana.cpp)
 target_link_libraries(test_hana PRIVATE testopts Boost::headers nlohmann_json::nlohmann_json yaml-cpp::yaml-cpp)
 catch_discover_tests(test_hana)
 
+add_executable(test_chrono test_chrono.cpp)
+target_link_libraries(test_chrono PRIVATE testopts nlohmann_json::nlohmann_json yaml-cpp::yaml-cpp)
+catch_discover_tests(test_chrono)
+
 add_executable(test_yaml test_yaml.cpp)
 target_link_libraries(test_yaml PRIVATE testopts yaml-cpp::yaml-cpp)
 catch_discover_tests(test_yaml)
