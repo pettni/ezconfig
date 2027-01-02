@@ -35,6 +35,10 @@ target_compile_options(
 )
 target_link_options(testopts INTERFACE $<$<CONFIG:Debug>:-fsanitize=${SANITIZERS}>)
 
+# Compile a consumer of the public declarations without either parser implementation.
+add_library(test_forward OBJECT test_forward.cpp)
+target_link_libraries(test_forward PRIVATE ezconfig::ezconfig Boost::headers nlohmann_json::nlohmann_json smooth::smooth)
+
 add_executable(test_general registration.cpp test_general.cpp)
 target_link_libraries(test_general PRIVATE testopts)
 catch_discover_tests(test_general)

@@ -39,44 +39,44 @@
 #include <utility>
 
 #include <boost/hana/at_key.hpp>
-#include <boost/hana/concept/struct.hpp>
 #include <boost/hana/for_each.hpp>
 #include <boost/hana/keys.hpp>
 #include <nlohmann/json.hpp>
 
+#include "hana_fwd.hpp"
+
 template<typename T>
   requires(boost::hana::Struct<T>::value)
-struct nlohmann::adl_serializer<T>
+template<typename Json, typename Value>
+void nlohmann::adl_serializer<T>::to_json(Json & j, Value && value)
 {
-  template<typename Json, typename Value>
-  static void to_json(Json & j, Value && value)
-  {
-    if constexpr (requires { nlohmann::to_json(j, std::forward<Value>(value)); }) {
-      nlohmann::to_json(j, std::forward<Value>(value));
-    } else {
-      j = Json::object();
-      boost::hana::for_each(
-        boost::hana::keys(value), [&](auto key) { j[key.c_str()] = boost::hana::at_key(value, key); });
-    }
+  if constexpr (requires { nlohmann::to_json(j, std::forward<Value>(value)); }) {
+    nlohmann::to_json(j, std::forward<Value>(value));
+  } else {
+    j = Json::object();
+    boost::hana::for_each(
+      boost::hana::keys(value), [&](auto key) { j[key.c_str()] = boost::hana::at_key(value, key); });
   }
+}
 
-  template<typename Json>
-  static void from_json(const Json & j, T & value)
-  {
-    if constexpr (requires { nlohmann::from_json(j, value); }) {
-      nlohmann::from_json(j, value);
-    } else {
-      j.template get_ref<const typename Json::object_t &>();
-      boost::hana::for_each(boost::hana::keys(value), [&](auto key) {
-        const auto & input = j.at(key.c_str());
-        auto & field       = boost::hana::at_key(value, key);
-        using Field        = std::remove_cvref_t<decltype(field)>;
-        if constexpr (requires { field = input.template get<Field>(); }) {
-          field = input.template get<Field>();
-        } else {
-          input.get_to(field);
-        }
-      });
-    }
+template<typename T>
+  requires(boost::hana::Struct<T>::value)
+template<typename Json>
+void nlohmann::adl_serializer<T>::from_json(const Json & j, T & value)
+{
+  if constexpr (requires { nlohmann::from_json(j, value); }) {
+    nlohmann::from_json(j, value);
+  } else {
+    j.template get_ref<const typename Json::object_t &>();
+    boost::hana::for_each(boost::hana::keys(value), [&](auto key) {
+      const auto & input = j.at(key.c_str());
+      auto & field       = boost::hana::at_key(value, key);
+      using Field        = std::remove_cvref_t<decltype(field)>;
+      if constexpr (requires { field = input.template get<Field>(); }) {
+        field = input.template get<Field>();
+      } else {
+        input.get_to(field);
+      }
+    });
   }
-};
+}
