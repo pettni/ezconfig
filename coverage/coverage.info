@@ -1,330 +1,463 @@
 TN:GCOVR report
 SF:/home/runner/work/ezconfig/ezconfig/include/ezconfig/factory.hpp
-VER:d5f1c88a4611bb1eb13e5a1e0aa7740f
-FN:100,ezconfig::GeneralFactory<false, MyBase, YAML::Node const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, MyBase, YAML::Node const&> >()
+VER:be14f953fff8c062d54ef29c97c1eb14
+FN:117,ezconfig::GeneralFactory<false, MyBase, YAML::Node const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, MyBase, YAML::Node const&> >()
 FNDA:5,ezconfig::GeneralFactory<false, MyBase, YAML::Node const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, MyBase, YAML::Node const&> >()
-FN:45,ezconfig::GeneralFactory<false, MyBase, YAML::Node const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<MyBase, std::default_delete<MyBase> > (YAML::Node const&)>)
+FN:53,ezconfig::GeneralFactory<false, MyBase, YAML::Node const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<MyBase, std::default_delete<MyBase> > (YAML::Node const&)>)
 FNDA:4,ezconfig::GeneralFactory<false, MyBase, YAML::Node const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<MyBase, std::default_delete<MyBase> > (YAML::Node const&)>)
-FN:100,ezconfig::GeneralFactory<false, MyBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, MyBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> >()
+FN:61,ezconfig::GeneralFactory<false, MyBase, YAML::Node const&>::contains(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+FNDA:0,ezconfig::GeneralFactory<false, MyBase, YAML::Node const&>::contains(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+FN:117,ezconfig::GeneralFactory<false, MyBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, MyBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> >()
 FNDA:7,ezconfig::GeneralFactory<false, MyBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, MyBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> >()
-FN:45,ezconfig::GeneralFactory<false, MyBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<MyBase, std::default_delete<MyBase> > (nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)>)
+FN:53,ezconfig::GeneralFactory<false, MyBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<MyBase, std::default_delete<MyBase> > (nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)>)
 FNDA:4,ezconfig::GeneralFactory<false, MyBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<MyBase, std::default_delete<MyBase> > (nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)>)
-FN:100,ezconfig::GeneralFactory<false, TBase, YAML::Node const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, TBase, YAML::Node const&> >()
-FNDA:9,ezconfig::GeneralFactory<false, TBase, YAML::Node const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, TBase, YAML::Node const&> >()
-FN:45,ezconfig::GeneralFactory<false, TBase, YAML::Node const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<TBase, std::default_delete<TBase> > (YAML::Node const&)>)
-FNDA:20,ezconfig::GeneralFactory<false, TBase, YAML::Node const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<TBase, std::default_delete<TBase> > (YAML::Node const&)>)
-FN:100,ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> >()
-FNDA:14,ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> >()
-FN:45,ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<TBase, std::default_delete<TBase> > (nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)>)
-FNDA:42,ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<TBase, std::default_delete<TBase> > (nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)>)
-FN:45,ezconfig::GeneralFactory<false, TestBase, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<TestBase, std::default_delete<TestBase> > (int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)>)
+FN:117,ezconfig::GeneralFactory<false, TBase, YAML::Node const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, TBase, YAML::Node const&> >()
+FNDA:15,ezconfig::GeneralFactory<false, TBase, YAML::Node const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, TBase, YAML::Node const&> >()
+FN:53,ezconfig::GeneralFactory<false, TBase, YAML::Node const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<TBase, std::default_delete<TBase> > (YAML::Node const&)>)
+FNDA:28,ezconfig::GeneralFactory<false, TBase, YAML::Node const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<TBase, std::default_delete<TBase> > (YAML::Node const&)>)
+FN:61,ezconfig::GeneralFactory<false, TBase, YAML::Node const&>::contains(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+FNDA:6,ezconfig::GeneralFactory<false, TBase, YAML::Node const&>::contains(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+FN:117,ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> >()
+FNDA:16,ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> >()
+FN:53,ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<TBase, std::default_delete<TBase> > (nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)>)
+FNDA:51,ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<TBase, std::default_delete<TBase> > (nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)>)
+FN:53,ezconfig::GeneralFactory<false, TestBase, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<TestBase, std::default_delete<TestBase> > (int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)>)
 FNDA:4,ezconfig::GeneralFactory<false, TestBase, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<TestBase, std::default_delete<TestBase> > (int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)>)
-FN:45,ezconfig::GeneralFactory<false, TestBase>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<TestBase, std::default_delete<TestBase> > ()>)
+FN:53,ezconfig::GeneralFactory<false, TestBase>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<TestBase, std::default_delete<TestBase> > ()>)
 FNDA:20,ezconfig::GeneralFactory<false, TestBase>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<TestBase, std::default_delete<TestBase> > ()>)
-FN:53,ezconfig::GeneralFactory<false, TestBase>::tags[abi:cxx11]() const
+FN:64,ezconfig::GeneralFactory<false, TestBase>::tags[abi:cxx11]() const
 FNDA:6,ezconfig::GeneralFactory<false, TestBase>::tags[abi:cxx11]() const
-FN:100,ezconfig::GeneralFactory<false, json_registration::RetryValue, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, json_registration::RetryValue, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> >()
+FN:117,ezconfig::GeneralFactory<false, json_registration::RetryValue, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, json_registration::RetryValue, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> >()
 FNDA:2,ezconfig::GeneralFactory<false, json_registration::RetryValue, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, json_registration::RetryValue, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> >()
-FN:45,ezconfig::GeneralFactory<false, json_registration::RetryValue, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<json_registration::RetryValue, std::default_delete<json_registration::RetryValue> > (nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)>)
+FN:53,ezconfig::GeneralFactory<false, json_registration::RetryValue, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<json_registration::RetryValue, std::default_delete<json_registration::RetryValue> > (nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)>)
 FNDA:3,ezconfig::GeneralFactory<false, json_registration::RetryValue, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<json_registration::RetryValue, std::default_delete<json_registration::RetryValue> > (nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)>)
-FN:100,ezconfig::GeneralFactory<false, json_registration::Value, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, json_registration::Value, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> >()
+FN:117,ezconfig::GeneralFactory<false, json_registration::Value, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, json_registration::Value, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> >()
 FNDA:3,ezconfig::GeneralFactory<false, json_registration::Value, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, json_registration::Value, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> >()
-FN:45,ezconfig::GeneralFactory<false, json_registration::Value, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<json_registration::Value, std::default_delete<json_registration::Value> > (nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)>)
+FN:53,ezconfig::GeneralFactory<false, json_registration::Value, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<json_registration::Value, std::default_delete<json_registration::Value> > (nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)>)
 FNDA:1,ezconfig::GeneralFactory<false, json_registration::Value, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<json_registration::Value, std::default_delete<json_registration::Value> > (nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)>)
-FN:100,ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&> >()
+FN:117,ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&> >()
 FNDA:14,ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&> >()
-FN:45,ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > (YAML::Node const&)>)
+FN:53,ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > (YAML::Node const&)>)
 FNDA:9,ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > (YAML::Node const&)>)
-FN:53,ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>::tags[abi:cxx11]() const
+FN:61,ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>::contains(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+FNDA:0,ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>::contains(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+FN:64,ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>::tags[abi:cxx11]() const
 FNDA:1,ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>::tags[abi:cxx11]() const
-FN:100,ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> >()
+FN:117,ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> >()
 FNDA:10,ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> >()
-FN:45,ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > (nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)>)
+FN:53,ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > (nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)>)
 FNDA:6,ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > (nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)>)
-FN:53,ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::tags() const
+FN:64,ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::tags() const
 FNDA:1,ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::tags() const
-FN:100,ezconfig::GeneralFactory<false, shapes::Shape, YAML::Node const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, shapes::Shape, YAML::Node const&> >()
+FN:117,ezconfig::GeneralFactory<false, shapes::Shape, YAML::Node const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, shapes::Shape, YAML::Node const&> >()
 FNDA:7,ezconfig::GeneralFactory<false, shapes::Shape, YAML::Node const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, shapes::Shape, YAML::Node const&> >()
-FN:45,ezconfig::GeneralFactory<false, shapes::Shape, YAML::Node const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > (YAML::Node const&)>)
+FN:53,ezconfig::GeneralFactory<false, shapes::Shape, YAML::Node const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > (YAML::Node const&)>)
 FNDA:6,ezconfig::GeneralFactory<false, shapes::Shape, YAML::Node const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > (YAML::Node const&)>)
-FN:100,ezconfig::GeneralFactory<false, shapes::Shape, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, shapes::Shape, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> >()
+FN:61,ezconfig::GeneralFactory<false, shapes::Shape, YAML::Node const&>::contains(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+FNDA:0,ezconfig::GeneralFactory<false, shapes::Shape, YAML::Node const&>::contains(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+FN:117,ezconfig::GeneralFactory<false, shapes::Shape, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, shapes::Shape, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> >()
 FNDA:7,ezconfig::GeneralFactory<false, shapes::Shape, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, shapes::Shape, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> >()
-FN:45,ezconfig::GeneralFactory<false, shapes::Shape, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > (nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)>)
+FN:53,ezconfig::GeneralFactory<false, shapes::Shape, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > (nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)>)
 FNDA:6,ezconfig::GeneralFactory<false, shapes::Shape, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > (nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)>)
-FN:100,ezconfig::GeneralFactory<false, yaml_registration::RetryValue, YAML::Node const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, yaml_registration::RetryValue, YAML::Node const&> >()
+FN:117,ezconfig::GeneralFactory<false, yaml_registration::RetryValue, YAML::Node const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, yaml_registration::RetryValue, YAML::Node const&> >()
 FNDA:2,ezconfig::GeneralFactory<false, yaml_registration::RetryValue, YAML::Node const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, yaml_registration::RetryValue, YAML::Node const&> >()
-FN:45,ezconfig::GeneralFactory<false, yaml_registration::RetryValue, YAML::Node const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<yaml_registration::RetryValue, std::default_delete<yaml_registration::RetryValue> > (YAML::Node const&)>)
+FN:53,ezconfig::GeneralFactory<false, yaml_registration::RetryValue, YAML::Node const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<yaml_registration::RetryValue, std::default_delete<yaml_registration::RetryValue> > (YAML::Node const&)>)
 FNDA:3,ezconfig::GeneralFactory<false, yaml_registration::RetryValue, YAML::Node const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<yaml_registration::RetryValue, std::default_delete<yaml_registration::RetryValue> > (YAML::Node const&)>)
-FN:100,ezconfig::GeneralFactory<false, yaml_registration::Value, YAML::Node const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, yaml_registration::Value, YAML::Node const&> >()
+FN:61,ezconfig::GeneralFactory<false, yaml_registration::RetryValue, YAML::Node const&>::contains(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+FNDA:0,ezconfig::GeneralFactory<false, yaml_registration::RetryValue, YAML::Node const&>::contains(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+FN:117,ezconfig::GeneralFactory<false, yaml_registration::Value, YAML::Node const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, yaml_registration::Value, YAML::Node const&> >()
 FNDA:4,ezconfig::GeneralFactory<false, yaml_registration::Value, YAML::Node const&>& ezconfig::detail::default_factory<ezconfig::GeneralFactory<false, yaml_registration::Value, YAML::Node const&> >()
-FN:45,ezconfig::GeneralFactory<false, yaml_registration::Value, YAML::Node const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<yaml_registration::Value, std::default_delete<yaml_registration::Value> > (YAML::Node const&)>)
+FN:53,ezconfig::GeneralFactory<false, yaml_registration::Value, YAML::Node const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<yaml_registration::Value, std::default_delete<yaml_registration::Value> > (YAML::Node const&)>)
 FNDA:1,ezconfig::GeneralFactory<false, yaml_registration::Value, YAML::Node const&>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<yaml_registration::Value, std::default_delete<yaml_registration::Value> > (YAML::Node const&)>)
-FN:45,ezconfig::GeneralFactory<true, TestBase>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::vector<std::unique_ptr<TestBase, std::default_delete<TestBase> >, std::allocator<std::unique_ptr<TestBase, std::default_delete<TestBase> > > > ()>)
+FN:61,ezconfig::GeneralFactory<false, yaml_registration::Value, YAML::Node const&>::contains(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+FNDA:0,ezconfig::GeneralFactory<false, yaml_registration::Value, YAML::Node const&>::contains(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+FN:53,ezconfig::GeneralFactory<true, TestBase>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::vector<std::unique_ptr<TestBase, std::default_delete<TestBase> >, std::allocator<std::unique_ptr<TestBase, std::default_delete<TestBase> > > > ()>)
 FNDA:2,ezconfig::GeneralFactory<true, TestBase>::add(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::vector<std::unique_ptr<TestBase, std::default_delete<TestBase> >, std::allocator<std::unique_ptr<TestBase, std::default_delete<TestBase> > > > ()>)
-FN:53,ezconfig::GeneralFactory<true, TestBase>::tags[abi:cxx11]() const
+FN:64,ezconfig::GeneralFactory<true, TestBase>::tags[abi:cxx11]() const
 FNDA:2,ezconfig::GeneralFactory<true, TestBase>::tags[abi:cxx11]() const
-FN:64,std::unique_ptr<MyBase, std::default_delete<MyBase> > ezconfig::GeneralFactory<false, MyBase, YAML::Node const&>::create<YAML::Node const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, YAML::Node const&) const
+FN:76,std::unique_ptr<MyBase, std::default_delete<MyBase> > ezconfig::GeneralFactory<false, MyBase, YAML::Node const&>::create<YAML::Node const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, YAML::Node const&) const
 FNDA:1,std::unique_ptr<MyBase, std::default_delete<MyBase> > ezconfig::GeneralFactory<false, MyBase, YAML::Node const&>::create<YAML::Node const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, YAML::Node const&) const
-FN:64,std::unique_ptr<MyBase, std::default_delete<MyBase> > ezconfig::GeneralFactory<false, MyBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::create<nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
+FN:76,std::unique_ptr<MyBase, std::default_delete<MyBase> > ezconfig::GeneralFactory<false, MyBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::create<nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
 FNDA:3,std::unique_ptr<MyBase, std::default_delete<MyBase> > ezconfig::GeneralFactory<false, MyBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::create<nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
-FN:64,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::GeneralFactory<false, TBase, YAML::Node const&>::create<YAML::Node const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, YAML::Node const&) const
-FNDA:11,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::GeneralFactory<false, TBase, YAML::Node const&>::create<YAML::Node const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, YAML::Node const&) const
-FN:64,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::create<nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
-FNDA:13,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::create<nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
-FN:64,std::unique_ptr<TestBase, std::default_delete<TestBase> > ezconfig::GeneralFactory<false, TestBase, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::create<int, char const (&) [6]>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&&, char const (&) [6]) const
+FN:76,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::GeneralFactory<false, TBase, YAML::Node const&>::create<YAML::Node const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, YAML::Node const&) const
+FNDA:19,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::GeneralFactory<false, TBase, YAML::Node const&>::create<YAML::Node const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, YAML::Node const&) const
+FN:76,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::create<nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
+FNDA:17,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::create<nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
+FN:76,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::GeneralFactory<false, TBase>::create<>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+FNDA:1,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::GeneralFactory<false, TBase>::create<>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+FN:76,std::unique_ptr<TestBase, std::default_delete<TestBase> > ezconfig::GeneralFactory<false, TestBase, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::create<int, char const (&) [6]>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&&, char const (&) [6]) const
 FNDA:4,std::unique_ptr<TestBase, std::default_delete<TestBase> > ezconfig::GeneralFactory<false, TestBase, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::create<int, char const (&) [6]>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int&&, char const (&) [6]) const
-FN:64,std::unique_ptr<TestBase, std::default_delete<TestBase> > ezconfig::GeneralFactory<false, TestBase>::create<>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+FN:76,std::unique_ptr<TestBase, std::default_delete<TestBase> > ezconfig::GeneralFactory<false, TestBase>::create<>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
 FNDA:10,std::unique_ptr<TestBase, std::default_delete<TestBase> > ezconfig::GeneralFactory<false, TestBase>::create<>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
-FN:64,std::unique_ptr<json_registration::RetryValue, std::default_delete<json_registration::RetryValue> > ezconfig::GeneralFactory<false, json_registration::RetryValue, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::create<nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
+FN:76,std::unique_ptr<json_registration::RetryValue, std::default_delete<json_registration::RetryValue> > ezconfig::GeneralFactory<false, json_registration::RetryValue, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::create<nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
 FNDA:1,std::unique_ptr<json_registration::RetryValue, std::default_delete<json_registration::RetryValue> > ezconfig::GeneralFactory<false, json_registration::RetryValue, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::create<nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
-FN:64,std::unique_ptr<json_registration::Value, std::default_delete<json_registration::Value> > ezconfig::GeneralFactory<false, json_registration::Value, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::create<nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
+FN:76,std::unique_ptr<json_registration::Value, std::default_delete<json_registration::Value> > ezconfig::GeneralFactory<false, json_registration::Value, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::create<nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
 FNDA:3,std::unique_ptr<json_registration::Value, std::default_delete<json_registration::Value> > ezconfig::GeneralFactory<false, json_registration::Value, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::create<nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
-FN:64,std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>::create<YAML::Node const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, YAML::Node const&) const
+FN:76,std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>::create<YAML::Node const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, YAML::Node const&) const
 FNDA:4,std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>::create<YAML::Node const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, YAML::Node const&) const
-FN:64,std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::create<nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
+FN:76,std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::create<nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
 FNDA:3,std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::create<nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
-FN:64,std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > ezconfig::GeneralFactory<false, shapes::Shape, YAML::Node const&>::create<YAML::Node const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, YAML::Node const&) const
+FN:76,std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > ezconfig::GeneralFactory<false, shapes::Shape, YAML::Node const&>::create<YAML::Node const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, YAML::Node const&) const
 FNDA:1,std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > ezconfig::GeneralFactory<false, shapes::Shape, YAML::Node const&>::create<YAML::Node const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, YAML::Node const&) const
-FN:64,std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > ezconfig::GeneralFactory<false, shapes::Shape, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::create<nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
+FN:76,std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > ezconfig::GeneralFactory<false, shapes::Shape, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::create<nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
 FNDA:1,std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > ezconfig::GeneralFactory<false, shapes::Shape, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>::create<nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
-FN:64,std::unique_ptr<yaml_registration::RetryValue, std::default_delete<yaml_registration::RetryValue> > ezconfig::GeneralFactory<false, yaml_registration::RetryValue, YAML::Node const&>::create<YAML::Node const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, YAML::Node const&) const
+FN:76,std::unique_ptr<yaml_registration::RetryValue, std::default_delete<yaml_registration::RetryValue> > ezconfig::GeneralFactory<false, yaml_registration::RetryValue, YAML::Node const&>::create<YAML::Node const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, YAML::Node const&) const
 FNDA:1,std::unique_ptr<yaml_registration::RetryValue, std::default_delete<yaml_registration::RetryValue> > ezconfig::GeneralFactory<false, yaml_registration::RetryValue, YAML::Node const&>::create<YAML::Node const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, YAML::Node const&) const
-FN:64,std::unique_ptr<yaml_registration::Value, std::default_delete<yaml_registration::Value> > ezconfig::GeneralFactory<false, yaml_registration::Value, YAML::Node const&>::create<YAML::Node const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, YAML::Node const&) const
+FN:76,std::unique_ptr<yaml_registration::Value, std::default_delete<yaml_registration::Value> > ezconfig::GeneralFactory<false, yaml_registration::Value, YAML::Node const&>::create<YAML::Node const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, YAML::Node const&) const
 FNDA:4,std::unique_ptr<yaml_registration::Value, std::default_delete<yaml_registration::Value> > ezconfig::GeneralFactory<false, yaml_registration::Value, YAML::Node const&>::create<YAML::Node const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, YAML::Node const&) const
-FN:64,std::vector<std::unique_ptr<TestBase, std::default_delete<TestBase> >, std::allocator<std::unique_ptr<TestBase, std::default_delete<TestBase> > > > ezconfig::GeneralFactory<true, TestBase>::create<>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+FN:76,std::vector<std::unique_ptr<TestBase, std::default_delete<TestBase> >, std::allocator<std::unique_ptr<TestBase, std::default_delete<TestBase> > > > ezconfig::GeneralFactory<true, TestBase>::create<>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
 FNDA:2,std::vector<std::unique_ptr<TestBase, std::default_delete<TestBase> >, std::allocator<std::unique_ptr<TestBase, std::default_delete<TestBase> > > > ezconfig::GeneralFactory<true, TestBase>::create<>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
-FNF:46
-FNH:46
-BRDA:47,4,1,-
-BRDA:47,4,2,17
-BRDA:47,7,6,-
-BRDA:47,7,7,114
-BRDA:47,12,8,4
-BRDA:47,12,9,110
-BRDA:48,6,2,-
-BRDA:48,e6,3,-
-BRDA:48,13,5,4
-BRDA:48,e13,6,-
-BRDA:48,9,8,-
-BRDA:48,e18,9,4
-BRDA:48,e18,10,-
-BRDA:48,20,13,4
-BRDA:48,e20,14,-
-BRDA:56,2,5,10
-BRDA:56,e2,6,-
-BRDA:57,17,17,13
-BRDA:57,e17,18,-
-BRDA:57,26,21,13
-BRDA:57,26,22,10
-BRDA:66,2,6,62
-BRDA:66,e2,7,-
-BRDA:66,8,16,58
-BRDA:66,8,17,4
-BRDA:67,17,6,10
-BRDA:67,e17,7,44
-BRDA:67,e25,8,4
-BRDA:67,e25,9,-
-BRDA:69,28,2,4
-BRDA:69,e28,3,-
-BRDA:70,30,1,4
-BRDA:70,e30,2,-
-BRDA:70,31,5,4
-BRDA:70,e31,6,-
-BRDA:70,33,8,4
-BRDA:70,e33,9,-
-BRDA:71,34,1,4
-BRDA:71,e34,2,-
-BRDA:72,61,17,11
-BRDA:72,61,18,4
-BRDA:73,61,1,11
-BRDA:73,e61,2,-
-BRDA:73,51,5,11
-BRDA:73,e51,6,-
-BRDA:73,53,8,11
-BRDA:73,e53,9,-
-BRDA:74,54,4,7
-BRDA:74,54,5,4
-BRDA:74,59,7,7
-BRDA:74,e59,8,-
-BRDA:76,59,1,4
-BRDA:76,e59,2,-
-BRDA:77,66,3,4
-BRDA:77,e66,4,-
-BRDA:77,69,7,4
-BRDA:77,e69,8,-
-BRDA:102,2,0,48
-BRDA:102,2,1,36
-BRDA:102,3,3,48
-BRDA:102,3,4,-
-BRDA:102,5,7,20
-BRDA:102,e5,8,2
-BRDA:102,14,13,2
-BRDA:102,14,14,-
-BRDA:104,2,1,7
-BRDA:104,e2,2,1
-BRDA:104,2,4,2
-BRDA:104,e2,5,1
-BRDA:104,2,7,11
-BRDA:104,e2,8,-
-BRF:71
-BRH:44
-DA:45,262,304089305c9712bd1e394bfd0d9f7271
-DA:47,524,96dc8de99f685167cc0e15494585c4ce
-DA:48,8,ef331f5ac6f6ab1d2352e9b181802d1c
-DA:50,254,7eefb90de6682989ef933bcadcbb7de9
-DA:53,20,a6f0b6a2b544bb558e77bf15f902c0c2
-DA:55,20,8f8059ce4f8ca32961647e7ae795dd7b
-DA:56,20,00a14a334e4acabbdb91fbfbaf8ff119
-DA:57,46,b9284debc83fa6d10e57b2b96e365c00
-DA:58,20,efd009d68645f0474f817793a80df5de
-DA:59,0,7eefb90de6682989ef933bcadcbb7de9
-DA:64,124,f7265838994e59fdca1c520493251c8d
-DA:66,124,918dd0a254ae6b78b744c4161876afc5
-DA:67,336,5c4183d2c0a539e04e2a6af93c55650c
-DA:69,8,948353bfe0d2bbe5d618f8578f74c034
-DA:70,8,d54053d77e4b6ad17fcbcfb7a268dfd2
-DA:71,8,21d4e905def2afbf063bca6d89a3ebda
-DA:72,30,a1e2271d4af9cc28ec156ef22b633661
-DA:73,22,9cb0742610095421df558b2cd09d741d
-DA:74,22,7ea3cab77028dfdc288c23e1d4902329
-DA:76,8,c948e7ddc78b19c212c0cdc62a2dd5d4
-DA:77,8,c6856da6502c37f9d965dd5e56dca1dc
-DA:78,8,ea5a1cbe764918679997181a3ea281d3
-DA:100,168,c27ef0fc40608ebcd0d50efc7e9cbd89
-DA:102,220,ec9bcf3f6d38dff98dbc8accb6107b80
-DA:103,48,70c07c618ef3060e24599f3ff22b764a
-DA:104,22,c1bdb2d320500458a342daa158f8e4ca
-DA:105,46,5ba0c9e159f2b1827b027251ec07ff7e
-DA:106,2,261a21ba47e9ba08a5d8a80ce55534d8
-DA:107,164,a163055408206c719347571737d22c0a
-LH:28
-LF:29
+FNF:53
+FNH:48
+BRDA:55,4,1,-
+BRDA:55,4,2,17
+BRDA:55,7,6,-
+BRDA:55,7,7,131
+BRDA:55,12,8,4
+BRDA:55,12,9,127
+BRDA:56,6,2,-
+BRDA:56,e6,3,-
+BRDA:56,13,5,4
+BRDA:56,e13,6,-
+BRDA:56,9,8,-
+BRDA:56,e18,9,4
+BRDA:56,e18,10,-
+BRDA:56,20,13,4
+BRDA:56,e20,14,-
+BRDA:67,2,5,10
+BRDA:67,e2,6,-
+BRDA:68,17,17,13
+BRDA:68,e17,18,-
+BRDA:68,26,21,13
+BRDA:68,26,22,10
+BRDA:78,2,6,75
+BRDA:78,e2,7,-
+BRDA:78,8,16,64
+BRDA:78,8,17,11
+BRDA:79,17,6,10
+BRDA:79,e17,7,44
+BRDA:79,e25,8,10
+BRDA:79,e25,9,-
+BRDA:81,31,2,2
+BRDA:81,31,3,9
+BRDA:81,34,6,2
+BRDA:81,e34,7,-
+BRDA:82,37,4,2
+BRDA:82,37,5,7
+BRDA:83,42,2,2
+BRDA:83,e42,3,-
+BRDA:84,115,3,2
+BRDA:84,e115,4,-
+BRDA:85,111,2,2
+BRDA:85,e111,3,-
+BRDA:88,56,2,7
+BRDA:88,e56,3,-
+BRDA:89,58,1,7
+BRDA:89,e58,2,-
+BRDA:89,59,5,7
+BRDA:89,e59,6,-
+BRDA:89,61,8,7
+BRDA:89,e61,9,-
+BRDA:90,88,17,20
+BRDA:90,88,18,7
+BRDA:91,88,1,20
+BRDA:91,e88,2,-
+BRDA:91,78,5,20
+BRDA:91,e78,6,-
+BRDA:91,80,8,20
+BRDA:91,e80,9,-
+BRDA:92,81,4,13
+BRDA:92,81,5,7
+BRDA:92,86,7,13
+BRDA:92,e86,8,-
+BRDA:94,86,1,7
+BRDA:94,e86,2,-
+BRDA:95,93,3,7
+BRDA:95,e93,4,-
+BRDA:95,96,7,7
+BRDA:95,e96,8,-
+BRDA:119,2,0,52
+BRDA:119,2,1,40
+BRDA:119,3,3,52
+BRDA:119,3,4,-
+BRDA:119,5,7,24
+BRDA:119,e5,8,2
+BRDA:119,14,13,2
+BRDA:119,14,14,-
+BRDA:121,2,1,9
+BRDA:121,e2,2,1
+BRDA:121,2,4,2
+BRDA:121,e2,5,1
+BRDA:121,2,7,13
+BRDA:121,e2,8,-
+BRF:81
+BRH:51
+DA:53,296,304089305c9712bd1e394bfd0d9f7271
+DA:55,592,96dc8de99f685167cc0e15494585c4ce
+DA:56,8,ef331f5ac6f6ab1d2352e9b181802d1c
+DA:58,288,7eefb90de6682989ef933bcadcbb7de9
+DA:61,12,e541bd2e5535546304fd853629566e7a
+DA:64,20,a6f0b6a2b544bb558e77bf15f902c0c2
+DA:66,20,8f8059ce4f8ca32961647e7ae795dd7b
+DA:67,20,00a14a334e4acabbdb91fbfbaf8ff119
+DA:68,46,b9284debc83fa6d10e57b2b96e365c00
+DA:69,20,efd009d68645f0474f817793a80df5de
+DA:70,0,7eefb90de6682989ef933bcadcbb7de9
+DA:76,150,f7265838994e59fdca1c520493251c8d
+DA:78,150,918dd0a254ae6b78b744c4161876afc5
+DA:79,360,5c4183d2c0a539e04e2a6af93c55650c
+DA:81,22,0b5f2cc6f594e015e2f82f4af464f3bf
+DA:82,18,e495e82b961fc0a982cb930909bf6d15
+DA:83,12,8b143a9ee13403268c0b55e6d8474969
+DA:84,8,e8953cd30191d7fbd566168b090fabae
+DA:85,16,c158228b9e8c008f6c120a783261a647
+DA:88,14,ab816c95ea6cb7c5afc0dd3654a34ef1
+DA:89,14,1713d996e35a925a02849a3afae6aaf0
+DA:90,54,35157f0df78bba21ad7a5fd5fca34967
+DA:91,40,dc5f1cb65fb059c1904cdb01936f760b
+DA:92,40,2023b7050a91973e32349346bec753d6
+DA:94,14,63e160ba14560309d18afd052da14b3f
+DA:95,14,689a4e15b5167e1bfb30213ffcaf7d4c
+DA:96,14,7eefb90de6682989ef933bcadcbb7de9
+DA:117,184,c27ef0fc40608ebcd0d50efc7e9cbd89
+DA:119,240,ec9bcf3f6d38dff98dbc8accb6107b80
+DA:120,52,70c07c618ef3060e24599f3ff22b764a
+DA:121,26,c1bdb2d320500458a342daa158f8e4ca
+DA:122,50,5ba0c9e159f2b1827b027251ec07ff7e
+DA:123,2,261a21ba47e9ba08a5d8a80ce55534d8
+DA:124,180,a163055408206c719347571737d22c0a
+LH:33
+LF:34
 end_of_record
 SF:/home/runner/work/ezconfig/ezconfig/include/ezconfig/json.hpp
-VER:a820b34406e9531e91ffa023071e2029
-FN:27,ezconfig::json::add<MyDerived, MyDerived::Config, MyBase>(ezconfig::GeneralFactory<false, MyBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)#1}::operator()(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
+VER:4da7fd6ac1fe81c1cdb0780bf5127cf2
+FN:17,auto ezconfig::detail::decode_json<MyDerived::Config>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FNDA:3,auto ezconfig::detail::decode_json<MyDerived::Config>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:17,auto ezconfig::detail::decode_json<TDerived3>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FNDA:3,auto ezconfig::detail::decode_json<TDerived3>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:17,auto ezconfig::detail::decode_json<int>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FNDA:8,auto ezconfig::detail::decode_json<int>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:17,auto ezconfig::detail::decode_json<mylib::(anonymous namespace)::TDerived3>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FNDA:2,auto ezconfig::detail::decode_json<mylib::(anonymous namespace)::TDerived3>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:17,auto ezconfig::detail::decode_json<shapes::Size>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FNDA:1,auto ezconfig::detail::decode_json<shapes::Size>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:17,auto ezconfig::detail::decode_json<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FNDA:7,auto ezconfig::detail::decode_json<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:43,ezconfig::json::add<MyDerived, MyDerived::Config, MyBase>(ezconfig::GeneralFactory<false, MyBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)#1}::operator()(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
 FNDA:3,ezconfig::json::add<MyDerived, MyDerived::Config, MyBase>(ezconfig::GeneralFactory<false, MyBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)#1}::operator()(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
-FN:27,ezconfig::json::add<mylib::(anonymous namespace)::TDerived1, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)#1}::operator()(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
+FN:43,ezconfig::json::add<mylib::(anonymous namespace)::TDerived1, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)#1}::operator()(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
 FNDA:1,ezconfig::json::add<mylib::(anonymous namespace)::TDerived1, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)#1}::operator()(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
-FN:27,ezconfig::json::add<mylib::(anonymous namespace)::TDerived3, mylib::(anonymous namespace)::TDerived3, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)#1}::operator()(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
+FN:43,ezconfig::json::add<mylib::(anonymous namespace)::TDerived3, mylib::(anonymous namespace)::TDerived3, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)#1}::operator()(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
 FNDA:2,ezconfig::json::add<mylib::(anonymous namespace)::TDerived3, mylib::(anonymous namespace)::TDerived3, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)#1}::operator()(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
-FN:27,ezconfig::json::add<shapes::Rectangle, shapes::Size, shapes::Shape>(ezconfig::GeneralFactory<false, shapes::Shape, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)#1}::operator()(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
+FN:43,ezconfig::json::add<shapes::Rectangle, shapes::Size, shapes::Shape>(ezconfig::GeneralFactory<false, shapes::Shape, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)#1}::operator()(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
 FNDA:1,ezconfig::json::add<shapes::Rectangle, shapes::Size, shapes::Shape>(ezconfig::GeneralFactory<false, shapes::Shape, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)#1}::operator()(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&) const
-FN:57,nlohmann::json_abi_v3_11_3::adl_serializer<std::shared_ptr<TBase>, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::shared_ptr<TBase>&)
+FN:76,nlohmann::json_abi_v3_11_3::adl_serializer<std::shared_ptr<TBase>, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::shared_ptr<TBase>&)
 FNDA:5,nlohmann::json_abi_v3_11_3::adl_serializer<std::shared_ptr<TBase>, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::shared_ptr<TBase>&)
-FN:57,nlohmann::json_abi_v3_11_3::adl_serializer<std::shared_ptr<json_registration::Value>, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::shared_ptr<json_registration::Value>&)
+FN:76,nlohmann::json_abi_v3_11_3::adl_serializer<std::shared_ptr<json_registration::Value>, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::shared_ptr<json_registration::Value>&)
 FNDA:1,nlohmann::json_abi_v3_11_3::adl_serializer<std::shared_ptr<json_registration::Value>, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::shared_ptr<json_registration::Value>&)
-FN:57,nlohmann::json_abi_v3_11_3::adl_serializer<std::shared_ptr<mylib::TBase>, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::shared_ptr<mylib::TBase>&)
+FN:76,nlohmann::json_abi_v3_11_3::adl_serializer<std::shared_ptr<mylib::TBase>, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::shared_ptr<mylib::TBase>&)
 FNDA:1,nlohmann::json_abi_v3_11_3::adl_serializer<std::shared_ptr<mylib::TBase>, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::shared_ptr<mylib::TBase>&)
-FN:66,nlohmann::json_abi_v3_11_3::adl_serializer<std::unique_ptr<MyBase, std::default_delete<MyBase> >, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::unique_ptr<MyBase, std::default_delete<MyBase> >&)
+FN:85,nlohmann::json_abi_v3_11_3::adl_serializer<std::unique_ptr<MyBase, std::default_delete<MyBase> >, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::unique_ptr<MyBase, std::default_delete<MyBase> >&)
 FNDA:3,nlohmann::json_abi_v3_11_3::adl_serializer<std::unique_ptr<MyBase, std::default_delete<MyBase> >, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::unique_ptr<MyBase, std::default_delete<MyBase> >&)
-FN:66,nlohmann::json_abi_v3_11_3::adl_serializer<std::unique_ptr<TBase, std::default_delete<TBase> >, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::unique_ptr<TBase, std::default_delete<TBase> >&)
+FN:85,nlohmann::json_abi_v3_11_3::adl_serializer<std::unique_ptr<TBase, std::default_delete<TBase> >, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::unique_ptr<TBase, std::default_delete<TBase> >&)
 FNDA:1,nlohmann::json_abi_v3_11_3::adl_serializer<std::unique_ptr<TBase, std::default_delete<TBase> >, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::unique_ptr<TBase, std::default_delete<TBase> >&)
-FN:66,nlohmann::json_abi_v3_11_3::adl_serializer<std::unique_ptr<json_registration::Value, std::default_delete<json_registration::Value> >, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::unique_ptr<json_registration::Value, std::default_delete<json_registration::Value> >&)
+FN:85,nlohmann::json_abi_v3_11_3::adl_serializer<std::unique_ptr<json_registration::Value, std::default_delete<json_registration::Value> >, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::unique_ptr<json_registration::Value, std::default_delete<json_registration::Value> >&)
 FNDA:1,nlohmann::json_abi_v3_11_3::adl_serializer<std::unique_ptr<json_registration::Value, std::default_delete<json_registration::Value> >, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::unique_ptr<json_registration::Value, std::default_delete<json_registration::Value> >&)
-FN:66,nlohmann::json_abi_v3_11_3::adl_serializer<std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> >, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> >&)
+FN:85,nlohmann::json_abi_v3_11_3::adl_serializer<std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> >, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> >&)
 FNDA:1,nlohmann::json_abi_v3_11_3::adl_serializer<std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> >, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> >&)
-FN:66,nlohmann::json_abi_v3_11_3::adl_serializer<std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> >, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> >&)
+FN:85,nlohmann::json_abi_v3_11_3::adl_serializer<std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> >, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> >&)
 FNDA:1,nlohmann::json_abi_v3_11_3::adl_serializer<std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> >, void>::from_json(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&, std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> >&)
-FN:39,std::unique_ptr<MyBase, std::default_delete<MyBase> > ezconfig::json::create<MyBase>(ezconfig::GeneralFactory<false, MyBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
+FN:57,std::unique_ptr<MyBase, std::default_delete<MyBase> > ezconfig::json::create<MyBase>(ezconfig::GeneralFactory<false, MyBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
 FNDA:3,std::unique_ptr<MyBase, std::default_delete<MyBase> > ezconfig::json::create<MyBase>(ezconfig::GeneralFactory<false, MyBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
-FN:49,std::unique_ptr<MyBase, std::default_delete<MyBase> > ezconfig::json::create<MyBase>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
+FN:68,std::unique_ptr<MyBase, std::default_delete<MyBase> > ezconfig::json::create<MyBase>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
 FNDA:3,std::unique_ptr<MyBase, std::default_delete<MyBase> > ezconfig::json::create<MyBase>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
-FN:39,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::json::create<TBase>(ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
-FNDA:17,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::json::create<TBase>(ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
-FN:49,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::json::create<TBase>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
-FNDA:14,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::json::create<TBase>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
-FN:39,std::unique_ptr<json_registration::RetryValue, std::default_delete<json_registration::RetryValue> > ezconfig::json::create<json_registration::RetryValue>(ezconfig::GeneralFactory<false, json_registration::RetryValue, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
+FN:57,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::json::create<TBase>(ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
+FNDA:21,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::json::create<TBase>(ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
+FN:68,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::json::create<TBase>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
+FNDA:16,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::json::create<TBase>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
+FN:57,std::unique_ptr<json_registration::RetryValue, std::default_delete<json_registration::RetryValue> > ezconfig::json::create<json_registration::RetryValue>(ezconfig::GeneralFactory<false, json_registration::RetryValue, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
 FNDA:1,std::unique_ptr<json_registration::RetryValue, std::default_delete<json_registration::RetryValue> > ezconfig::json::create<json_registration::RetryValue>(ezconfig::GeneralFactory<false, json_registration::RetryValue, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
-FN:49,std::unique_ptr<json_registration::RetryValue, std::default_delete<json_registration::RetryValue> > ezconfig::json::create<json_registration::RetryValue>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
+FN:68,std::unique_ptr<json_registration::RetryValue, std::default_delete<json_registration::RetryValue> > ezconfig::json::create<json_registration::RetryValue>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
 FNDA:2,std::unique_ptr<json_registration::RetryValue, std::default_delete<json_registration::RetryValue> > ezconfig::json::create<json_registration::RetryValue>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
-FN:39,std::unique_ptr<json_registration::Value, std::default_delete<json_registration::Value> > ezconfig::json::create<json_registration::Value>(ezconfig::GeneralFactory<false, json_registration::Value, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
+FN:57,std::unique_ptr<json_registration::Value, std::default_delete<json_registration::Value> > ezconfig::json::create<json_registration::Value>(ezconfig::GeneralFactory<false, json_registration::Value, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
 FNDA:3,std::unique_ptr<json_registration::Value, std::default_delete<json_registration::Value> > ezconfig::json::create<json_registration::Value>(ezconfig::GeneralFactory<false, json_registration::Value, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
-FN:49,std::unique_ptr<json_registration::Value, std::default_delete<json_registration::Value> > ezconfig::json::create<json_registration::Value>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
+FN:68,std::unique_ptr<json_registration::Value, std::default_delete<json_registration::Value> > ezconfig::json::create<json_registration::Value>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
 FNDA:3,std::unique_ptr<json_registration::Value, std::default_delete<json_registration::Value> > ezconfig::json::create<json_registration::Value>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
-FN:39,std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > ezconfig::json::create<mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
+FN:57,std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > ezconfig::json::create<mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
 FNDA:3,std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > ezconfig::json::create<mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
-FN:49,std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > ezconfig::json::create<mylib::TBase>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
+FN:68,std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > ezconfig::json::create<mylib::TBase>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
 FNDA:3,std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > ezconfig::json::create<mylib::TBase>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
-FN:39,std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > ezconfig::json::create<shapes::Shape>(ezconfig::GeneralFactory<false, shapes::Shape, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
+FN:57,std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > ezconfig::json::create<shapes::Shape>(ezconfig::GeneralFactory<false, shapes::Shape, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
 FNDA:1,std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > ezconfig::json::create<shapes::Shape>(ezconfig::GeneralFactory<false, shapes::Shape, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&> const&, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
-FN:49,std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > ezconfig::json::create<shapes::Shape>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
+FN:68,std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > ezconfig::json::create<shapes::Shape>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
 FNDA:1,std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > ezconfig::json::create<shapes::Shape>(nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
-FN:32,std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > ezconfig::json::tags<mylib::TBase>()
+FN:50,std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > ezconfig::json::tags<mylib::TBase>()
 FNDA:1,std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > ezconfig::json::tags<mylib::TBase>()
-FN:25,void ezconfig::json::add<MyDerived, MyDerived::Config, MyBase>(ezconfig::GeneralFactory<false, MyBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:41,void ezconfig::json::add<CATCH2_INTERNAL_TEST_26()::Throwing, int, TBase>(ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FNDA:1,void ezconfig::json::add<CATCH2_INTERNAL_TEST_26()::Throwing, int, TBase>(ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:41,void ezconfig::json::add<MyDerived, MyDerived::Config, MyBase>(ezconfig::GeneralFactory<false, MyBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
 FNDA:4,void ezconfig::json::add<MyDerived, MyDerived::Config, MyBase>(ezconfig::GeneralFactory<false, MyBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FN:25,void ezconfig::json::add<TDerived1, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, TBase>(ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FNDA:11,void ezconfig::json::add<TDerived1, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, TBase>(ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FN:25,void ezconfig::json::add<TDerived2, int, TBase>(ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FNDA:11,void ezconfig::json::add<TDerived2, int, TBase>(ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FN:25,void ezconfig::json::add<TDerived3, TDerived3, TBase>(ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FNDA:10,void ezconfig::json::add<TDerived3, TDerived3, TBase>(ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FN:25,void ezconfig::json::add<json_registration::RetryValue, int, json_registration::RetryValue>(ezconfig::GeneralFactory<false, json_registration::RetryValue, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:41,void ezconfig::json::add<TDerived1, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, TBase>(ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FNDA:13,void ezconfig::json::add<TDerived1, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, TBase>(ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:41,void ezconfig::json::add<TDerived2, int, TBase>(ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FNDA:13,void ezconfig::json::add<TDerived2, int, TBase>(ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:41,void ezconfig::json::add<TDerived3, TDerived3, TBase>(ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FNDA:12,void ezconfig::json::add<TDerived3, TDerived3, TBase>(ezconfig::GeneralFactory<false, TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:41,void ezconfig::json::add<json_registration::RetryValue, int, json_registration::RetryValue>(ezconfig::GeneralFactory<false, json_registration::RetryValue, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
 FNDA:3,void ezconfig::json::add<json_registration::RetryValue, int, json_registration::RetryValue>(ezconfig::GeneralFactory<false, json_registration::RetryValue, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FN:25,void ezconfig::json::add<json_registration::Value, int, json_registration::Value>(ezconfig::GeneralFactory<false, json_registration::Value, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:41,void ezconfig::json::add<json_registration::Value, int, json_registration::Value>(ezconfig::GeneralFactory<false, json_registration::Value, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
 FNDA:1,void ezconfig::json::add<json_registration::Value, int, json_registration::Value>(ezconfig::GeneralFactory<false, json_registration::Value, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FN:25,void ezconfig::json::add<mylib::(anonymous namespace)::TDerived1, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:41,void ezconfig::json::add<mylib::(anonymous namespace)::TDerived1, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
 FNDA:3,void ezconfig::json::add<mylib::(anonymous namespace)::TDerived1, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FN:25,void ezconfig::json::add<mylib::(anonymous namespace)::TDerived3, mylib::(anonymous namespace)::TDerived3, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:41,void ezconfig::json::add<mylib::(anonymous namespace)::TDerived3, mylib::(anonymous namespace)::TDerived3, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
 FNDA:3,void ezconfig::json::add<mylib::(anonymous namespace)::TDerived3, mylib::(anonymous namespace)::TDerived3, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FN:25,void ezconfig::json::add<shapes::Rectangle, shapes::Size, shapes::Shape>(ezconfig::GeneralFactory<false, shapes::Shape, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:41,void ezconfig::json::add<shapes::Rectangle, shapes::Size, shapes::Shape>(ezconfig::GeneralFactory<false, shapes::Shape, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
 FNDA:6,void ezconfig::json::add<shapes::Rectangle, shapes::Size, shapes::Shape>(ezconfig::GeneralFactory<false, shapes::Shape, nlohmann::json_abi_v3_11_3::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_11_3::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FNF:34
-FNH:34
-BRDA:27,2,2,6
-BRDA:27,e2,3,-
-BRDA:27,2,5,45
-BRDA:27,e2,6,1
-BRDA:27,2,7,3
-BRDA:27,e2,8,-
-BRDA:27,3,10,3
-BRDA:27,e3,11,-
-BRDA:27,2,16,4
-BRDA:27,e2,17,-
-BRDA:27,5,21,4
-BRDA:27,e5,22,-
-BRDA:41,2,2,26
-BRDA:41,2,3,2
-BRDA:41,5,6,2
-BRDA:41,5,7,24
-BRDA:41,10,8,4
-BRDA:41,10,9,24
-BRDA:42,11,2,4
-BRDA:42,e11,3,-
-BRDA:44,14,4,24
-BRDA:44,e14,5,-
-BRDA:44,18,11,24
-BRDA:44,e18,12,-
-BRDA:44,23,16,23
-BRDA:44,e23,17,1
-BRDA:59,2,2,7
-BRDA:59,e2,3,-
-BRDA:59,4,7,7
-BRDA:59,e4,8,-
-BRDA:68,2,2,7
-BRDA:68,e2,3,-
-BRF:32
-BRH:21
-DA:25,88,4eceb7fb0a95c23df63685d23ced3a69
-DA:27,114,db47dc1db83cf30b3424a5ace0e9f6cf
-DA:28,86,cbb184dd8e05c9709e5dcaedaa0495cf
-DA:32,1,f2054f368ff6dd8f0efd80e8a6d93453
-DA:34,1,6facb570aa0884d07565d9fe2c94ad3a
-DA:39,49,1f34fcbf0d1f337ba8ac02a64aabc767
-DA:41,49,c8551e5e87ae808d70a70c4b49a81c23
-DA:42,8,269ded81fab3b04bd0eec8942ec6a5a8
-DA:44,43,4d47c7412743d6c463088f1ad6fa6eac
-DA:49,45,c9ddb269af283c662a7172091cb1742f
-DA:50,45,dfdb844c28cf2eac026727cf0bc1236b
-DA:57,13,5faabb330de6cfd8af45c52fd7739bd5
-DA:59,13,8d13193c564b174f1ae001014c3021ab
-DA:60,13,7eefb90de6682989ef933bcadcbb7de9
-DA:66,9,a32c4ccf876bfc8db7c72de67fc976ae
-DA:68,9,8d13193c564b174f1ae001014c3021ab
-DA:69,9,7eefb90de6682989ef933bcadcbb7de9
-LH:17
-LF:17
+FNF:41
+FNH:41
+BRDA:20,2,1,3
+BRDA:20,e2,2,20
+BRDA:20,e2,3,1
+BRDA:21,6,0,-
+BRDA:21,6,1,1
+BRDA:22,26,2,-
+BRDA:22,e26,3,-
+BRDA:22,10,5,-
+BRDA:22,e10,6,-
+BRDA:22,11,8,-
+BRDA:22,e11,9,-
+BRDA:22,12,11,-
+BRDA:22,e12,12,-
+BRDA:22,48,13,1
+BRDA:22,e48,14,-
+BRDA:22,23,17,1
+BRDA:22,e23,18,-
+BRDA:22,25,21,1
+BRDA:22,e25,22,-
+BRDA:22,27,25,1
+BRDA:22,e27,26,-
+BRDA:43,2,1,6
+BRDA:43,e2,2,-
+BRDA:43,3,4,6
+BRDA:43,e2,5,53
+BRDA:43,e2,6,-
+BRDA:43,4,7,6
+BRDA:43,e4,8,-
+BRDA:43,7,9,53
+BRDA:43,e7,10,-
+BRDA:43,9,12,52
+BRDA:43,e9,13,1
+BRDA:44,2,1,3
+BRDA:44,e2,2,-
+BRDA:44,2,3,5
+BRDA:44,e2,4,3
+BRDA:44,e3,5,-
+BRDA:44,5,8,4
+BRDA:44,e5,9,1
+BRDA:44,2,15,1
+BRDA:44,e2,16,-
+BRDA:44,5,20,1
+BRDA:44,e5,21,-
+BRDA:44,2,27,3
+BRDA:44,e2,28,-
+BRDA:44,5,32,3
+BRDA:44,e5,33,-
+BRDA:44,2,39,2
+BRDA:44,e2,40,1
+BRDA:44,5,44,2
+BRDA:44,e5,45,-
+BRDA:44,2,55,3
+BRDA:44,e2,56,-
+BRDA:44,5,60,3
+BRDA:44,e5,61,-
+BRDA:44,2,67,6
+BRDA:44,e2,68,-
+BRDA:44,5,72,6
+BRDA:44,e5,73,-
+BRDA:59,2,2,30
+BRDA:59,2,3,2
+BRDA:59,5,6,2
+BRDA:59,5,7,28
+BRDA:59,10,8,4
+BRDA:59,10,9,28
+BRDA:60,11,3,2
+BRDA:60,11,4,2
+BRDA:60,15,10,2
+BRDA:60,e15,11,-
+BRDA:60,20,14,2
+BRDA:60,e20,15,-
+BRDA:60,22,18,2
+BRDA:60,e22,19,-
+BRDA:60,28,25,2
+BRDA:60,e28,26,-
+BRDA:60,31,27,2
+BRDA:60,31,28,2
+BRDA:60,34,29,2
+BRDA:60,34,30,2
+BRDA:60,36,32,2
+BRDA:60,36,33,2
+BRDA:60,38,35,2
+BRDA:60,38,36,2
+BRDA:60,40,38,2
+BRDA:60,40,39,2
+BRDA:60,42,41,2
+BRDA:60,42,42,2
+BRDA:60,68,44,-
+BRDA:60,68,45,-
+BRDA:60,72,46,-
+BRDA:60,72,47,-
+BRDA:60,75,49,-
+BRDA:60,75,50,-
+BRDA:60,78,52,-
+BRDA:60,78,53,-
+BRDA:60,81,55,-
+BRDA:60,81,56,-
+BRDA:60,84,58,-
+BRDA:60,84,59,-
+BRDA:61,44,3,4
+BRDA:61,e44,4,-
+BRDA:61,47,7,4
+BRDA:61,e47,8,-
+BRDA:63,52,4,28
+BRDA:63,e52,5,-
+BRDA:63,56,11,28
+BRDA:63,e56,12,-
+BRDA:63,61,16,23
+BRDA:63,e61,17,5
+BRDA:78,2,2,7
+BRDA:78,e2,3,-
+BRDA:78,4,7,7
+BRDA:78,e4,8,-
+BRDA:87,2,2,7
+BRDA:87,e2,3,-
+BRF:115
+BRH:64
+DA:17,41,e6a8d18645776b3b59dbeb43a07a6c0b
+DA:20,60,18307acd04f0c8635f2db4080134c3d5
+DA:21,4,bb95b1a155fcf7ee6f580eab1d42dfd9
+DA:22,16,0a4feae2eea285f924c94a3d0ae65caa
+DA:41,102,4eceb7fb0a95c23df63685d23ced3a69
+DA:43,125,571d1efd808c6d1279ee0d55d8624ec8
+DA:44,24,79bbe9f2f5a02f37f76b42a6de9ade0c
+DA:46,100,cbb184dd8e05c9709e5dcaedaa0495cf
+DA:50,1,f2054f368ff6dd8f0efd80e8a6d93453
+DA:52,1,6facb570aa0884d07565d9fe2c94ad3a
+DA:57,57,1f34fcbf0d1f337ba8ac02a64aabc767
+DA:59,57,c8551e5e87ae808d70a70c4b49a81c23
+DA:60,16,bf8c52bda31a6c7608a00bf32cea870e
+DA:61,8,cf8f715a0780c03ae4c099a8102a62f7
+DA:62,8,7eefb90de6682989ef933bcadcbb7de9
+DA:63,59,4d47c7412743d6c463088f1ad6fa6eac
+DA:68,49,c9ddb269af283c662a7172091cb1742f
+DA:69,49,dfdb844c28cf2eac026727cf0bc1236b
+DA:76,13,5faabb330de6cfd8af45c52fd7739bd5
+DA:78,13,8d13193c564b174f1ae001014c3021ab
+DA:79,13,7eefb90de6682989ef933bcadcbb7de9
+DA:85,9,a32c4ccf876bfc8db7c72de67fc976ae
+DA:87,9,8d13193c564b174f1ae001014c3021ab
+DA:88,9,7eefb90de6682989ef933bcadcbb7de9
+LH:24
+LF:24
 end_of_record
 SF:/home/runner/work/ezconfig/ezconfig/include/ezconfig/json_types/hana.hpp
 VER:42931aaae4b48565c79b6e9c536cf594
@@ -364,128 +497,213 @@ LH:8
 LF:8
 end_of_record
 SF:/home/runner/work/ezconfig/ezconfig/include/ezconfig/yaml.hpp
-VER:d08c09f8a33aeb10901e1ca4557e8b71
-FN:55,YAML::convert<std::shared_ptr<TBase> >::decode(YAML::Node const&, std::shared_ptr<TBase>&)
+VER:6ac31f42e08d80e5c7a71687ce692079
+FN:17,MyDerived::Config ezconfig::detail::decode_yaml<MyDerived::Config>(YAML::Node const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FNDA:1,MyDerived::Config ezconfig::detail::decode_yaml<MyDerived::Config>(YAML::Node const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:17,TDerived3 ezconfig::detail::decode_yaml<TDerived3>(YAML::Node const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FNDA:3,TDerived3 ezconfig::detail::decode_yaml<TDerived3>(YAML::Node const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:82,YAML::convert<std::shared_ptr<TBase> >::decode(YAML::Node const&, std::shared_ptr<TBase>&)
 FNDA:4,YAML::convert<std::shared_ptr<TBase> >::decode(YAML::Node const&, std::shared_ptr<TBase>&)
-FN:55,YAML::convert<std::shared_ptr<mylib::TBase> >::decode(YAML::Node const&, std::shared_ptr<mylib::TBase>&)
+FN:82,YAML::convert<std::shared_ptr<mylib::TBase> >::decode(YAML::Node const&, std::shared_ptr<mylib::TBase>&)
 FNDA:1,YAML::convert<std::shared_ptr<mylib::TBase> >::decode(YAML::Node const&, std::shared_ptr<mylib::TBase>&)
-FN:55,YAML::convert<std::shared_ptr<yaml_registration::Value> >::decode(YAML::Node const&, std::shared_ptr<yaml_registration::Value>&)
+FN:82,YAML::convert<std::shared_ptr<yaml_registration::Value> >::decode(YAML::Node const&, std::shared_ptr<yaml_registration::Value>&)
 FNDA:1,YAML::convert<std::shared_ptr<yaml_registration::Value> >::decode(YAML::Node const&, std::shared_ptr<yaml_registration::Value>&)
-FN:65,YAML::convert<std::unique_ptr<MyBase, std::default_delete<MyBase> > >::decode(YAML::Node const&, std::unique_ptr<MyBase, std::default_delete<MyBase> >&)
+FN:92,YAML::convert<std::unique_ptr<MyBase, std::default_delete<MyBase> > >::decode(YAML::Node const&, std::unique_ptr<MyBase, std::default_delete<MyBase> >&)
 FNDA:1,YAML::convert<std::unique_ptr<MyBase, std::default_delete<MyBase> > >::decode(YAML::Node const&, std::unique_ptr<MyBase, std::default_delete<MyBase> >&)
-FN:65,YAML::convert<std::unique_ptr<TBase, std::default_delete<TBase> > >::decode(YAML::Node const&, std::unique_ptr<TBase, std::default_delete<TBase> >&)
+FN:92,YAML::convert<std::unique_ptr<TBase, std::default_delete<TBase> > >::decode(YAML::Node const&, std::unique_ptr<TBase, std::default_delete<TBase> >&)
 FNDA:1,YAML::convert<std::unique_ptr<TBase, std::default_delete<TBase> > >::decode(YAML::Node const&, std::unique_ptr<TBase, std::default_delete<TBase> >&)
-FN:65,YAML::convert<std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > >::decode(YAML::Node const&, std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> >&)
+FN:92,YAML::convert<std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > >::decode(YAML::Node const&, std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> >&)
 FNDA:1,YAML::convert<std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > >::decode(YAML::Node const&, std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> >&)
-FN:65,YAML::convert<std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > >::decode(YAML::Node const&, std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> >&)
+FN:92,YAML::convert<std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > >::decode(YAML::Node const&, std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> >&)
 FNDA:1,YAML::convert<std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > >::decode(YAML::Node const&, std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> >&)
-FN:65,YAML::convert<std::unique_ptr<yaml_registration::Value, std::default_delete<yaml_registration::Value> > >::decode(YAML::Node const&, std::unique_ptr<yaml_registration::Value, std::default_delete<yaml_registration::Value> >&)
+FN:92,YAML::convert<std::unique_ptr<yaml_registration::Value, std::default_delete<yaml_registration::Value> > >::decode(YAML::Node const&, std::unique_ptr<yaml_registration::Value, std::default_delete<yaml_registration::Value> >&)
 FNDA:1,YAML::convert<std::unique_ptr<yaml_registration::Value, std::default_delete<yaml_registration::Value> > >::decode(YAML::Node const&, std::unique_ptr<yaml_registration::Value, std::default_delete<yaml_registration::Value> >&)
-FN:28,ezconfig::yaml::add<MyDerived, MyDerived::Config, MyBase>(ezconfig::GeneralFactory<false, MyBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(YAML::Node const&)#1}::operator()(YAML::Node const&) const
+FN:46,ezconfig::yaml::add<MyDerived, MyDerived::Config, MyBase>(ezconfig::GeneralFactory<false, MyBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(YAML::Node const&)#1}::operator()(YAML::Node const&) const
 FNDA:1,ezconfig::yaml::add<MyDerived, MyDerived::Config, MyBase>(ezconfig::GeneralFactory<false, MyBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(YAML::Node const&)#1}::operator()(YAML::Node const&) const
-FN:28,ezconfig::yaml::add<mylib::(anonymous namespace)::TDerived3, mylib::(anonymous namespace)::TDerived3, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(YAML::Node const&)#1}::operator()(YAML::Node const&) const
+FN:46,ezconfig::yaml::add<mylib::(anonymous namespace)::TDerived3, mylib::(anonymous namespace)::TDerived3, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(YAML::Node const&)#1}::operator()(YAML::Node const&) const
 FNDA:2,ezconfig::yaml::add<mylib::(anonymous namespace)::TDerived3, mylib::(anonymous namespace)::TDerived3, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(YAML::Node const&)#1}::operator()(YAML::Node const&) const
-FN:28,ezconfig::yaml::add<shapes::Rectangle, shapes::Size, shapes::Shape>(ezconfig::GeneralFactory<false, shapes::Shape, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(YAML::Node const&)#1}::operator()(YAML::Node const&) const
+FN:46,ezconfig::yaml::add<shapes::Rectangle, shapes::Size, shapes::Shape>(ezconfig::GeneralFactory<false, shapes::Shape, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(YAML::Node const&)#1}::operator()(YAML::Node const&) const
 FNDA:1,ezconfig::yaml::add<shapes::Rectangle, shapes::Size, shapes::Shape>(ezconfig::GeneralFactory<false, shapes::Shape, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(YAML::Node const&)#1}::operator()(YAML::Node const&) const
-FN:47,std::unique_ptr<MyBase, std::default_delete<MyBase> > ezconfig::yaml::create<MyBase>(YAML::Node const&)
+FN:17,int ezconfig::detail::decode_yaml<int>(YAML::Node const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FNDA:9,int ezconfig::detail::decode_yaml<int>(YAML::Node const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:17,mylib::(anonymous namespace)::TDerived3 ezconfig::detail::decode_yaml<mylib::(anonymous namespace)::TDerived3>(YAML::Node const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FNDA:2,mylib::(anonymous namespace)::TDerived3 ezconfig::detail::decode_yaml<mylib::(anonymous namespace)::TDerived3>(YAML::Node const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:17,shapes::Size ezconfig::detail::decode_yaml<shapes::Size>(YAML::Node const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FNDA:1,shapes::Size ezconfig::detail::decode_yaml<shapes::Size>(YAML::Node const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:17,std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > ezconfig::detail::decode_yaml<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(YAML::Node const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FNDA:7,std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > ezconfig::detail::decode_yaml<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(YAML::Node const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:74,std::unique_ptr<MyBase, std::default_delete<MyBase> > ezconfig::yaml::create<MyBase>(YAML::Node const&)
 FNDA:1,std::unique_ptr<MyBase, std::default_delete<MyBase> > ezconfig::yaml::create<MyBase>(YAML::Node const&)
-FN:40,std::unique_ptr<MyBase, std::default_delete<MyBase> > ezconfig::yaml::create<MyBase>(ezconfig::GeneralFactory<false, MyBase, YAML::Node const&> const&, YAML::Node const&)
+FN:58,std::unique_ptr<MyBase, std::default_delete<MyBase> > ezconfig::yaml::create<MyBase>(ezconfig::GeneralFactory<false, MyBase, YAML::Node const&> const&, YAML::Node const&)
 FNDA:1,std::unique_ptr<MyBase, std::default_delete<MyBase> > ezconfig::yaml::create<MyBase>(ezconfig::GeneralFactory<false, MyBase, YAML::Node const&> const&, YAML::Node const&)
-FN:47,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::yaml::create<TBase>(YAML::Node const&)
-FNDA:9,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::yaml::create<TBase>(YAML::Node const&)
-FN:40,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::yaml::create<TBase>(ezconfig::GeneralFactory<false, TBase, YAML::Node const&> const&, YAML::Node const&)
-FNDA:11,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::yaml::create<TBase>(ezconfig::GeneralFactory<false, TBase, YAML::Node const&> const&, YAML::Node const&)
-FN:47,std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > ezconfig::yaml::create<mylib::TBase>(YAML::Node const&)
+FN:74,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::yaml::create<TBase>(YAML::Node const&)
+FNDA:15,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::yaml::create<TBase>(YAML::Node const&)
+FN:58,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::yaml::create<TBase>(ezconfig::GeneralFactory<false, TBase, YAML::Node const&> const&, YAML::Node const&)
+FNDA:19,std::unique_ptr<TBase, std::default_delete<TBase> > ezconfig::yaml::create<TBase>(ezconfig::GeneralFactory<false, TBase, YAML::Node const&> const&, YAML::Node const&)
+FN:74,std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > ezconfig::yaml::create<mylib::TBase>(YAML::Node const&)
 FNDA:4,std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > ezconfig::yaml::create<mylib::TBase>(YAML::Node const&)
-FN:40,std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > ezconfig::yaml::create<mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&> const&, YAML::Node const&)
+FN:58,std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > ezconfig::yaml::create<mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&> const&, YAML::Node const&)
 FNDA:4,std::unique_ptr<mylib::TBase, std::default_delete<mylib::TBase> > ezconfig::yaml::create<mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&> const&, YAML::Node const&)
-FN:47,std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > ezconfig::yaml::create<shapes::Shape>(YAML::Node const&)
+FN:74,std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > ezconfig::yaml::create<shapes::Shape>(YAML::Node const&)
 FNDA:1,std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > ezconfig::yaml::create<shapes::Shape>(YAML::Node const&)
-FN:40,std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > ezconfig::yaml::create<shapes::Shape>(ezconfig::GeneralFactory<false, shapes::Shape, YAML::Node const&> const&, YAML::Node const&)
+FN:58,std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > ezconfig::yaml::create<shapes::Shape>(ezconfig::GeneralFactory<false, shapes::Shape, YAML::Node const&> const&, YAML::Node const&)
 FNDA:1,std::unique_ptr<shapes::Shape, std::default_delete<shapes::Shape> > ezconfig::yaml::create<shapes::Shape>(ezconfig::GeneralFactory<false, shapes::Shape, YAML::Node const&> const&, YAML::Node const&)
-FN:47,std::unique_ptr<yaml_registration::RetryValue, std::default_delete<yaml_registration::RetryValue> > ezconfig::yaml::create<yaml_registration::RetryValue>(YAML::Node const&)
+FN:74,std::unique_ptr<yaml_registration::RetryValue, std::default_delete<yaml_registration::RetryValue> > ezconfig::yaml::create<yaml_registration::RetryValue>(YAML::Node const&)
 FNDA:2,std::unique_ptr<yaml_registration::RetryValue, std::default_delete<yaml_registration::RetryValue> > ezconfig::yaml::create<yaml_registration::RetryValue>(YAML::Node const&)
-FN:40,std::unique_ptr<yaml_registration::RetryValue, std::default_delete<yaml_registration::RetryValue> > ezconfig::yaml::create<yaml_registration::RetryValue>(ezconfig::GeneralFactory<false, yaml_registration::RetryValue, YAML::Node const&> const&, YAML::Node const&)
+FN:58,std::unique_ptr<yaml_registration::RetryValue, std::default_delete<yaml_registration::RetryValue> > ezconfig::yaml::create<yaml_registration::RetryValue>(ezconfig::GeneralFactory<false, yaml_registration::RetryValue, YAML::Node const&> const&, YAML::Node const&)
 FNDA:1,std::unique_ptr<yaml_registration::RetryValue, std::default_delete<yaml_registration::RetryValue> > ezconfig::yaml::create<yaml_registration::RetryValue>(ezconfig::GeneralFactory<false, yaml_registration::RetryValue, YAML::Node const&> const&, YAML::Node const&)
-FN:47,std::unique_ptr<yaml_registration::Value, std::default_delete<yaml_registration::Value> > ezconfig::yaml::create<yaml_registration::Value>(YAML::Node const&)
+FN:74,std::unique_ptr<yaml_registration::Value, std::default_delete<yaml_registration::Value> > ezconfig::yaml::create<yaml_registration::Value>(YAML::Node const&)
 FNDA:4,std::unique_ptr<yaml_registration::Value, std::default_delete<yaml_registration::Value> > ezconfig::yaml::create<yaml_registration::Value>(YAML::Node const&)
-FN:40,std::unique_ptr<yaml_registration::Value, std::default_delete<yaml_registration::Value> > ezconfig::yaml::create<yaml_registration::Value>(ezconfig::GeneralFactory<false, yaml_registration::Value, YAML::Node const&> const&, YAML::Node const&)
+FN:58,std::unique_ptr<yaml_registration::Value, std::default_delete<yaml_registration::Value> > ezconfig::yaml::create<yaml_registration::Value>(ezconfig::GeneralFactory<false, yaml_registration::Value, YAML::Node const&> const&, YAML::Node const&)
 FNDA:4,std::unique_ptr<yaml_registration::Value, std::default_delete<yaml_registration::Value> > ezconfig::yaml::create<yaml_registration::Value>(ezconfig::GeneralFactory<false, yaml_registration::Value, YAML::Node const&> const&, YAML::Node const&)
-FN:33,std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > ezconfig::yaml::tags<mylib::TBase>()
+FN:51,std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > ezconfig::yaml::tags<mylib::TBase>()
 FNDA:1,std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > ezconfig::yaml::tags<mylib::TBase>()
-FN:25,void ezconfig::yaml::add<MyDerived, MyDerived::Config, MyBase>(ezconfig::GeneralFactory<false, MyBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:42,void ezconfig::yaml::add<MyDerived, MyDerived::Config, MyBase>(ezconfig::GeneralFactory<false, MyBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
 FNDA:4,void ezconfig::yaml::add<MyDerived, MyDerived::Config, MyBase>(ezconfig::GeneralFactory<false, MyBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FN:25,void ezconfig::yaml::add<TDerived1, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, TBase>(ezconfig::GeneralFactory<false, TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FNDA:9,void ezconfig::yaml::add<TDerived1, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, TBase>(ezconfig::GeneralFactory<false, TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FN:25,void ezconfig::yaml::add<TDerived2, int, TBase>(ezconfig::GeneralFactory<false, TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FNDA:7,void ezconfig::yaml::add<TDerived2, int, TBase>(ezconfig::GeneralFactory<false, TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FN:25,void ezconfig::yaml::add<TDerived3, TDerived3, TBase>(ezconfig::GeneralFactory<false, TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FNDA:6,void ezconfig::yaml::add<TDerived3, TDerived3, TBase>(ezconfig::GeneralFactory<false, TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FN:25,void ezconfig::yaml::add<mylib::(anonymous namespace)::TDerived1, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:42,void ezconfig::yaml::add<TDerived1, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, TBase>(ezconfig::GeneralFactory<false, TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FNDA:11,void ezconfig::yaml::add<TDerived1, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, TBase>(ezconfig::GeneralFactory<false, TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:42,void ezconfig::yaml::add<TDerived2, int, TBase>(ezconfig::GeneralFactory<false, TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FNDA:9,void ezconfig::yaml::add<TDerived2, int, TBase>(ezconfig::GeneralFactory<false, TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:42,void ezconfig::yaml::add<TDerived3, TDerived3, TBase>(ezconfig::GeneralFactory<false, TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FNDA:8,void ezconfig::yaml::add<TDerived3, TDerived3, TBase>(ezconfig::GeneralFactory<false, TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:42,void ezconfig::yaml::add<mylib::(anonymous namespace)::TDerived1, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
 FNDA:3,void ezconfig::yaml::add<mylib::(anonymous namespace)::TDerived1, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FN:25,void ezconfig::yaml::add<mylib::(anonymous namespace)::TDerived2, int, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:42,void ezconfig::yaml::add<mylib::(anonymous namespace)::TDerived2, int, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
 FNDA:3,void ezconfig::yaml::add<mylib::(anonymous namespace)::TDerived2, int, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FN:25,void ezconfig::yaml::add<mylib::(anonymous namespace)::TDerived3, mylib::(anonymous namespace)::TDerived3, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:42,void ezconfig::yaml::add<mylib::(anonymous namespace)::TDerived3, mylib::(anonymous namespace)::TDerived3, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
 FNDA:3,void ezconfig::yaml::add<mylib::(anonymous namespace)::TDerived3, mylib::(anonymous namespace)::TDerived3, mylib::TBase>(ezconfig::GeneralFactory<false, mylib::TBase, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FN:25,void ezconfig::yaml::add<shapes::Rectangle, shapes::Size, shapes::Shape>(ezconfig::GeneralFactory<false, shapes::Shape, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:42,void ezconfig::yaml::add<shapes::Rectangle, shapes::Size, shapes::Shape>(ezconfig::GeneralFactory<false, shapes::Shape, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
 FNDA:6,void ezconfig::yaml::add<shapes::Rectangle, shapes::Size, shapes::Shape>(ezconfig::GeneralFactory<false, shapes::Shape, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FN:25,void ezconfig::yaml::add<yaml_registration::RetryValue, int, yaml_registration::RetryValue>(ezconfig::GeneralFactory<false, yaml_registration::RetryValue, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:42,void ezconfig::yaml::add<yaml_registration::RetryValue, int, yaml_registration::RetryValue>(ezconfig::GeneralFactory<false, yaml_registration::RetryValue, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
 FNDA:3,void ezconfig::yaml::add<yaml_registration::RetryValue, int, yaml_registration::RetryValue>(ezconfig::GeneralFactory<false, yaml_registration::RetryValue, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FN:25,void ezconfig::yaml::add<yaml_registration::Value, int, yaml_registration::Value>(ezconfig::GeneralFactory<false, yaml_registration::Value, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FN:42,void ezconfig::yaml::add<yaml_registration::Value, int, yaml_registration::Value>(ezconfig::GeneralFactory<false, yaml_registration::Value, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
 FNDA:1,void ezconfig::yaml::add<yaml_registration::Value, int, yaml_registration::Value>(ezconfig::GeneralFactory<false, yaml_registration::Value, YAML::Node const&>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
-FNF:34
-FNH:34
-BRDA:27,2,1,9
-BRDA:27,2,2,35
-BRDA:27,2,3,1
-BRDA:27,4,4,-
-BRDA:27,4,5,9
-BRDA:27,8,6,-
-BRDA:27,5,7,10
-BRDA:27,5,8,34
-BRDA:27,11,9,2
-BRDA:27,11,10,34
-BRDA:27,e9,11,-
-BRDA:27,12,13,2
-BRDA:27,e12,14,-
-BRDA:28,12,2,9
-BRDA:28,e12,3,-
-BRDA:28,15,5,33
-BRDA:28,e15,6,1
-BRDA:28,2,7,2
-BRDA:28,e2,8,-
-BRDA:28,3,10,2
-BRDA:28,e3,11,-
-BRDA:28,2,16,2
-BRDA:28,e2,17,-
-BRDA:28,5,21,2
-BRDA:28,e5,22,-
-BRDA:57,2,2,6
-BRDA:57,e2,3,-
-BRDA:57,4,7,6
-BRDA:57,e4,8,-
-BRDA:67,2,2,5
-BRDA:67,e2,3,-
-BRF:31
-BRH:19
-DA:25,77,4eceb7fb0a95c23df63685d23ced3a69
-DA:27,77,93b7c0e4687196d913a0884467654b40
-DA:28,98,ec895a16c969463e5d6e1c1ca02e9d58
-DA:29,71,cbb184dd8e05c9709e5dcaedaa0495cf
-DA:33,1,f2054f368ff6dd8f0efd80e8a6d93453
-DA:35,1,6facb570aa0884d07565d9fe2c94ad3a
-DA:40,38,aa10e1f69e22d0a6bc807a9c3144d726
-DA:42,38,29827ea5b0bafac8732694fbfa2257cc
-DA:47,36,a9f757f2438a11c299e3ce6fc16984ea
-DA:48,36,0c8d06da50d85699974fb2af7062365e
-DA:55,11,de0697bd26b12b02ec4130c76cdf394b
-DA:57,11,7f898647015d80f5121d400edce03a2e
-DA:58,11,81375d6cb8972fa8e9b6a0bd334107cc
-DA:65,7,dd3679c4eb0ab67b4282fa1519c72ed9
-DA:67,7,7f898647015d80f5121d400edce03a2e
-DA:68,7,81375d6cb8972fa8e9b6a0bd334107cc
-LH:16
-LF:16
+FNF:40
+FNH:40
+BRDA:20,2,1,4
+BRDA:20,e2,2,17
+BRDA:20,e2,3,2
+BRDA:21,6,0,-
+BRDA:21,6,1,2
+BRDA:22,30,1,-
+BRDA:22,30,2,-
+BRDA:22,10,4,-
+BRDA:22,e10,5,-
+BRDA:22,63,7,1
+BRDA:22,63,8,1
+BRDA:22,18,11,1
+BRDA:22,e18,12,-
+BRDA:23,12,1,-
+BRDA:23,e12,2,-
+BRDA:23,13,4,-
+BRDA:23,e13,5,-
+BRDA:23,14,7,-
+BRDA:23,e14,8,-
+BRDA:23,15,10,-
+BRDA:23,e25,11,2
+BRDA:23,e25,12,-
+BRDA:23,36,15,2
+BRDA:23,e36,16,-
+BRDA:23,38,19,2
+BRDA:23,e38,20,-
+BRDA:23,40,23,2
+BRDA:23,e40,24,-
+BRDA:44,2,1,9
+BRDA:44,2,2,41
+BRDA:44,2,3,1
+BRDA:44,4,4,-
+BRDA:44,4,5,9
+BRDA:44,8,6,-
+BRDA:44,5,7,10
+BRDA:44,5,8,40
+BRDA:44,11,9,2
+BRDA:44,11,10,40
+BRDA:44,e9,11,-
+BRDA:44,12,13,2
+BRDA:44,e12,14,-
+BRDA:45,14,1,9
+BRDA:45,e14,2,-
+BRDA:45,22,3,39
+BRDA:45,e22,4,1
+BRDA:46,12,1,9
+BRDA:46,e12,2,-
+BRDA:46,22,3,40
+BRDA:46,e22,4,9
+BRDA:46,e13,5,-
+BRDA:46,20,7,40
+BRDA:46,e20,8,-
+BRDA:46,2,11,2
+BRDA:46,e2,12,-
+BRDA:46,3,14,2
+BRDA:46,e3,15,-
+BRDA:46,2,20,2
+BRDA:46,e2,21,-
+BRDA:46,5,25,2
+BRDA:46,e5,26,-
+BRDA:62,2,3,21
+BRDA:62,e2,4,6
+BRDA:63,10,0,-
+BRDA:63,10,1,6
+BRDA:65,72,3,6
+BRDA:65,e72,4,-
+BRDA:65,17,5,1
+BRDA:65,17,6,5
+BRDA:66,19,2,4
+BRDA:66,19,3,1
+BRDA:66,22,5,4
+BRDA:66,e22,6,-
+BRDA:66,23,7,3
+BRDA:66,23,8,1
+BRDA:66,24,10,3
+BRDA:66,e24,11,-
+BRDA:66,25,12,1
+BRDA:66,25,13,2
+BRDA:67,28,2,5
+BRDA:67,e28,3,-
+BRDA:68,34,2,3
+BRDA:68,34,3,2
+BRDA:68,47,16,5
+BRDA:68,e47,17,-
+BRDA:68,48,22,5
+BRDA:68,e48,23,-
+BRDA:84,2,2,6
+BRDA:84,e2,3,-
+BRDA:84,4,7,6
+BRDA:84,e4,8,-
+BRDA:94,2,2,5
+BRDA:94,e2,3,-
+BRF:92
+BRH:53
+DA:17,42,b2afe4109bbbc8a0e978b5bf15872d39
+DA:20,60,031e93c6eedd817b4611b8c063181fe8
+DA:21,8,9b172b9748a6305f0c35a2352e92921a
+DA:22,4,9196e3deb10a33fc592d8b4ee7060ea0
+DA:23,32,ff070fe8385be180dae642827ed7a84e
+DA:42,89,4eceb7fb0a95c23df63685d23ced3a69
+DA:44,89,93b7c0e4687196d913a0884467654b40
+DA:45,155,e2ba2bb08c689daec454fa1f3f376f55
+DA:46,199,0fc210c283a307307e37dab66a5ef222
+DA:47,83,cbb184dd8e05c9709e5dcaedaa0495cf
+DA:51,1,f2054f368ff6dd8f0efd80e8a6d93453
+DA:53,1,6facb570aa0884d07565d9fe2c94ad3a
+DA:58,54,aa10e1f69e22d0a6bc807a9c3144d726
+DA:60,54,f67cd50c8e4001ec08b643216d399f2c
+DA:62,90,fc2d6b35103122fb403719f94a5b95d8
+DA:63,24,54da7f3a7dacc856aacf3dac6cc44f60
+DA:65,12,990ea3a30a240fa3bdae8012aae433e5
+DA:66,10,05065e9e111b3863e86d43a2d374a4c7
+DA:67,30,0a41e66623aaeabff47569c75aa66442
+DA:68,40,e9c846127cf4a3c3f37c027f7f07129a
+DA:74,48,a9f757f2438a11c299e3ce6fc16984ea
+DA:75,48,0c8d06da50d85699974fb2af7062365e
+DA:82,11,de0697bd26b12b02ec4130c76cdf394b
+DA:84,11,7f898647015d80f5121d400edce03a2e
+DA:85,11,81375d6cb8972fa8e9b6a0bd334107cc
+DA:92,7,dd3679c4eb0ab67b4282fa1519c72ed9
+DA:94,7,7f898647015d80f5121d400edce03a2e
+DA:95,7,81375d6cb8972fa8e9b6a0bd334107cc
+LH:28
+LF:28
 end_of_record
 SF:/home/runner/work/ezconfig/ezconfig/include/ezconfig/yaml_types/eigen.hpp
 VER:12b02331af5378112e525692f416441d
