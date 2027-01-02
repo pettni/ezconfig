@@ -12,7 +12,7 @@
 namespace YAML {
 
 /**
- * @brief Decode so2 from yaml.
+ * @brief Encode SO2 as an angle in radians and decode from YAML.
  *
  * Supported formats
  *
@@ -30,10 +30,11 @@ template<typename T>
 struct convert<smooth::SO2<T>>
 {
   static bool decode(const Node & yaml, smooth::SO2<T> & obj);
+  static Node encode(const smooth::SO2<T> & obj);
 };
 
 /**
- * @brief Decode se2 from yaml.
+ * @brief Encode SE2 with nested translation and orientation and decode from YAML.
  *
  * Supported formats
  *
@@ -56,10 +57,11 @@ template<typename T>
 struct convert<smooth::SE2<T>>
 {
   static bool decode(const Node & yaml, smooth::SE2<T> & obj);
+  static Node encode(const smooth::SE2<T> & obj);
 };
 
 /**
- * @brief Decode an SO3 rotation from YAML.
+ * @brief Encode SO3 as a quaternion with keys w, x, y, z and decode from YAML.
  *
  * Supported formats: same as Eigen quaternion.
  */
@@ -67,10 +69,11 @@ template<typename T>
 struct convert<smooth::SO3<T>>
 {
   static bool decode(const Node & yaml, smooth::SO3<T> & obj);
+  static Node encode(const smooth::SO3<T> & obj);
 };
 
 /**
- * @brief Decode se3 object from yaml.
+ * @brief Encode SE3 with nested translation and orientation and decode from YAML.
  *
  * Supported formats:
  *
@@ -92,6 +95,7 @@ template<typename T>
 struct convert<smooth::SE3<T>>
 {
   static bool decode(const Node & yaml, smooth::SE3<T> & obj);
+  static Node encode(const smooth::SE3<T> & obj);
 };
 
 }  // namespace YAML
