@@ -127,7 +127,7 @@ target_link_libraries(my_app PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,sensors>")
 ## Use a local factory
 
 A local factory starts empty, independent of macros and `register_types`.
-Populate it with `add_to` and pass it to `create_from`. Two factories can give
+Populate it with `add_to` and pass it to `create`. Two factories can give
 the same tag different meanings.
 
 ```cpp
@@ -137,11 +137,11 @@ int main()
 {
   ezconfig::yaml::Factory<app::Sensor> yaml;
   ezconfig::yaml::add_to<app::Constant, int>(yaml, "!local");
-  auto a = ezconfig::yaml::create_from(yaml, YAML::Load("!local 42"));
+  auto a = ezconfig::yaml::create(yaml, YAML::Load("!local 42"));
 
   ezconfig::json::Factory<app::Sensor> json;
   ezconfig::json::add_to<app::Constant, int>(json, "local");
-  auto b = ezconfig::json::create_from(json, {{"local", 42}});
+  auto b = ezconfig::json::create(json, {{"local", 42}});
   return a->read() == 42 && b->read() == 42 ? 0 : 1;
 }
 ```
