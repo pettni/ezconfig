@@ -21,7 +21,7 @@ concept SmartPointerEligible =
 
 /// Decode the tagged node as Intermediate and use it to construct Derived.
 template<typename Derived, typename Intermediate = Derived, typename Base>
-void add_to(Factory<Base> & factory, const std::string & tag)
+void add(Factory<Base> & factory, const std::string & tag)
 {
   if (tag.size() < 2 || tag[0] != '!') { throw std::logic_error("yaml tag must start with !"); }
   factory.add(tag, [](const YAML::Node & y) { return std::make_unique<Derived>(y.as<Intermediate>()); });

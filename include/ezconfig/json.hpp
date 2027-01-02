@@ -21,7 +21,7 @@ concept SmartPointerEligible =
 
 /// Decode the tagged value as Intermediate and use it to construct Derived.
 template<typename Derived, typename Intermediate = Derived, typename Base>
-void add_to(Factory<Base> & factory, const std::string & tag)
+void add(Factory<Base> & factory, const std::string & tag)
 {
   factory.add(tag, [](const nlohmann::json & j) { return std::make_unique<Derived>(j.get<Intermediate>()); });
 }
