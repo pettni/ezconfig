@@ -26,31 +26,23 @@
 #include <magic_enum/magic_enum.hpp>
 #include <nlohmann/json.hpp>
 
-#include "../meta.hpp"
-
-namespace ezconfig::json {
-
-template<ScopedEnum T>
-inline constexpr bool use_enum_names = false;
-
-}  // namespace ezconfig::json
+#include "enum_fwd.hpp"
 
 template<ezconfig::ScopedEnum T>
   requires ezconfig::json::use_enum_names<T>
-struct nlohmann::adl_serializer<T>
+void nlohmann::adl_serializer<T>::to_json(json & j, T value)
 {
-  static void to_json(json & j, T value)
-  {
-    const auto name = magic_enum::enum_name(value);
-    if (name.empty()) { throw json::type_error::create(302, "Cannot encode unnamed enum value", &j); }
-    j = name;
-  }
+  const auto name = magic_enum::enum_name(value);
+  if (name.empty()) { throw json::type_error::create(302, "Cannot encode unnamed enum value", &j); }
+  j = name;
+}
 
-  static void from_json(const json & j, T & value)
-  {
-    const auto & name = j.get_ref<const json::string_t &>();
-    const auto parsed = magic_enum::enum_cast<T>(name);
-    if (!parsed) { throw json::type_error::create(302, "Unknown enum name '" + name + "'", &j); }
-    value = *parsed;
-  }
-};
+template<ezconfig::ScopedEnum T>
+  requires ezconfig::json::use_enum_names<T>
+void nlohmann::adl_serializer<T>::from_json(const json & j, T & value)
+{
+  const auto & name = j.get_ref<const json::string_t &>();
+  const auto parsed = magic_enum::enum_cast<T>(name);
+  if (!parsed) { throw json::type_error::create(302, "Unknown enum name '" + name + "'", &j); }
+  value = *parsed;
+}

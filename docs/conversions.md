@@ -54,19 +54,34 @@ before converting the type. The JSON headers work independently of yaml-cpp.
 | smooth SE2 and SE3 | `smooth.hpp` | `smooth.hpp` | `translation` array and nested `orientation` |
 | Mapped `std::variant` | `variant.hpp` | `hana.hpp` | Single-key JSON object or tagged YAML value |
 
+### Public headers
+
+If callers only need `Settings`, put the struct and its Hana adaptation in
+your public header. Keep the parser and converter includes in the `.cpp`
+that reads the settings. A function such as `Settings read_settings(std::string_view text)`
+keeps both parser libraries out of the public header entirely.
+
+If the header also needs converter declarations or references to parser
+types, use the corresponding `*_fwd.hpp` headers. For example,
+`<ezconfig/json_types/hana_fwd.hpp>` uses `<nlohmann/json_fwd.hpp>` and
+`<ezconfig/yaml_types/hana_fwd.hpp>` declares `YAML::Node` without including
+yaml-cpp. Include the matching full headers where you perform conversions
+or register types.
+
 ### Enum names
 
 The YAML header enables names for scoped enums. To use the same names
 in JSON, put this specialization in the enum's header before any conversions.
 
 ```cpp
-#include <ezconfig/json_types/enum.hpp>
+#include <ezconfig/json_types/enum_fwd.hpp>
 
 enum class Mode { slow, fast };
 template<>
 inline constexpr bool ezconfig::json::use_enum_names<Mode> = true;
 ```
 
+Include `<ezconfig/json_types/enum.hpp>` where you read or write the enum.
 Other JSON enums keep their numeric or handwritten conversions. Both name
 converters reject unknown names and values without a reflected name.
 
