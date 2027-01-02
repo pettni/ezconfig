@@ -107,3 +107,66 @@ TEST_CASE("Hana preserves handwritten JSON encoders")
   const nlohmann::json encoded = input.get<shapes::Size>();
   REQUIRE(encoded == nlohmann::json::array({3, 4}));
 }
+
+namespace shapes {
+
+struct Point
+{
+  int x, y;
+  bool operator==(const Point &) const = default;
+};
+
+struct Segment
+{
+  Point start, end;
+  bool operator==(const Segment &) const = default;
+};
+
+struct Drawing
+{ std::unique_ptr<Shape> shape; };
+
+}  // namespace shapes
+
+BOOST_HANA_ADAPT_STRUCT(shapes::Point, x, y);
+BOOST_HANA_ADAPT_STRUCT(shapes::Segment, start, end);
+BOOST_HANA_ADAPT_STRUCT(shapes::Drawing, shape);
+
+// Explicit instantiation must not require an encoder for the polymorphic pointer.
+template struct YAML::convert<shapes::Drawing>;
+template struct nlohmann::adl_serializer<shapes::Drawing>;
+
+TEST_CASE("Nested Hana structs round-trip through JSON and YAML text")
+{
+  const shapes::Segment segment{{1, 2}, {3, 4}};
+  const auto json = nlohmann::json::parse(nlohmann::json(segment).dump());
+  REQUIRE(json == nlohmann::json::parse(R"({"start":{"x":1,"y":2},"end":{"x":3,"y":4}})"));
+  REQUIRE(json.get<shapes::Segment>() == segment);
+
+  const auto yaml = YAML::Load(YAML::Dump(YAML::Node(segment)));
+  REQUIRE(yaml.IsMap());
+  REQUIRE(yaml["start"].IsMap());
+  REQUIRE(yaml.as<shapes::Segment>() == segment);
+}
+
+TEST_CASE("Empty Hana structs encode as empty JSON objects and YAML maps")
+{
+  REQUIRE(nlohmann::json(shapes::Empty{}) == nlohmann::json::object());
+  const auto yaml = YAML::Load(YAML::Dump(YAML::Node(shapes::Empty{})));
+  REQUIRE(yaml.IsMap());
+  REQUIRE(yaml.size() == 0);
+}
+
+TEST_CASE("Hana provides JSON encoding alongside a handwritten decoder")
+{
+  shapes::Radius radius{0};
+  nlohmann::json(5).get_to(radius);
+  REQUIRE(nlohmann::json(radius) == nlohmann::json{{"value", 5}});
+}
+
+TEST_CASE("Hana structs can still contain decode-only members")
+{
+  const auto json = nlohmann::json::parse(R"({"shape":{"rectangle":{"width":3,"height":4}}})");
+  const auto yaml = YAML::Load("shape: !rectangle {width: 3, height: 4}");
+  REQUIRE(json.get<shapes::Drawing>().shape->area() == 12);
+  REQUIRE(yaml.as<shapes::Drawing>().shape->area() == 12);
+}

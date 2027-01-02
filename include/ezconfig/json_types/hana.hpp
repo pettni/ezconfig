@@ -2,13 +2,13 @@
 
 /**
  * @file
- * @brief Decode JSON objects using the same Boost.Hana adaptation as YAML.
+ * @brief Convert JSON objects using the same Boost.Hana adaptation as YAML.
  *
- * Include this header before decoding or registering the type. JSON decoding
- * needs only Boost.Hana and nlohmann JSON. The input must be an object, even
- * for an empty struct. Each adapted member requires a matching key, even if
- * the member has a default value. Extra keys are ignored. A handwritten
- * from_json takes precedence.
+ * Include this header before converting or registering the type. Encoding
+ * writes every adapted member to an object, even for an empty struct.
+ * Decoding requires an object with a key for each adapted member, even if
+ * the member has a default value. Extra keys are ignored. Handwritten
+ * to_json and from_json functions take precedence independently.
  *
  * @code
  * #include <boost/hana/adapt_struct.hpp>
@@ -36,6 +36,7 @@
 #pragma once
 
 #include <type_traits>
+#include <utility>
 
 #include <boost/hana/at_key.hpp>
 #include <boost/hana/concept/struct.hpp>
@@ -44,25 +45,37 @@
 #include <nlohmann/json.hpp>
 
 template<typename T>
-  requires(
-    boost::hana::Struct<T>::value && !requires(const nlohmann::json & j, T & value) { nlohmann::from_json(j, value); })
+  requires(boost::hana::Struct<T>::value)
 struct nlohmann::adl_serializer<T>
 {
-  // Keep handwritten encoders available when only decoding uses Hana.
-  static constexpr auto & to_json = nlohmann::to_json;
+  template<typename Json, typename Value>
+  static void to_json(Json & j, Value && value)
+  {
+    if constexpr (requires { nlohmann::to_json(j, std::forward<Value>(value)); }) {
+      nlohmann::to_json(j, std::forward<Value>(value));
+    } else {
+      j = Json::object();
+      boost::hana::for_each(
+        boost::hana::keys(value), [&](auto key) { j[key.c_str()] = boost::hana::at_key(value, key); });
+    }
+  }
 
   static void from_json(const json & j, T & value)
   {
-    j.get_ref<const json::object_t &>();
-    boost::hana::for_each(boost::hana::keys(value), [&](auto key) {
-      const json & input = j.at(key.c_str());
-      auto & field       = boost::hana::at_key(value, key);
-      using Field        = std::remove_cvref_t<decltype(field)>;
-      if constexpr (requires { field = input.get<Field>(); }) {
-        field = input.get<Field>();
-      } else {
-        input.get_to(field);
-      }
-    });
+    if constexpr (requires { nlohmann::from_json(j, value); }) {
+      nlohmann::from_json(j, value);
+    } else {
+      j.get_ref<const json::object_t &>();
+      boost::hana::for_each(boost::hana::keys(value), [&](auto key) {
+        const json & input = j.at(key.c_str());
+        auto & field       = boost::hana::at_key(value, key);
+        using Field        = std::remove_cvref_t<decltype(field)>;
+        if constexpr (requires { field = input.get<Field>(); }) {
+          field = input.get<Field>();
+        } else {
+          input.get_to(field);
+        }
+      });
+    }
   }
 };

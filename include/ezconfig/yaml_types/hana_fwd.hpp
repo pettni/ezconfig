@@ -42,12 +42,16 @@ struct variant_hana_maps
 namespace YAML {
 
 /**
- * @brief Decode a boost::hana struct from yaml.
+ * @brief Convert a Boost.Hana struct to and from a YAML map.
  */
 template<typename T>
   requires(boost::hana::Struct<T>::value)
 struct convert<T>
 {
+  // Explicitly instantiating convert<T> must work for decode-only members.
+  template<typename = void>
+  static Node encode(const T & t);
+
   static bool decode(const Node & yaml, T & t);
 };
 

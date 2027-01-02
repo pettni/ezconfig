@@ -17,6 +17,17 @@ namespace YAML {
 
 template<typename T>
   requires(boost::hana::Struct<T>::value)
+template<typename>
+Node convert<T>::encode(const T & t)
+{
+  Node yaml(NodeType::Map);
+  boost::hana::for_each(
+    boost::hana::keys(t), [&](auto key) { yaml[boost::hana::to<char const *>(key)] = boost::hana::at_key(t, key); });
+  return yaml;
+}
+
+template<typename T>
+  requires(boost::hana::Struct<T>::value)
 bool convert<T>::decode(const Node & yaml, T & t)
 {
   boost::hana::for_each(boost::hana::keys(t), [&](auto key) {
