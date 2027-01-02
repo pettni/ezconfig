@@ -107,7 +107,7 @@ Include the corresponding ezconfig header at the read site too.
 
 Use each tag once per base and format. Compile registration files directly
 into your target or an object library so the linker keeps them. For explicit
-registration, see [the YAML tests](https://github.com/pettni/ezconfig/blob/master/tests/test_yaml.cpp).
+registration, see [Registration and linking](https://github.com/pettni/ezconfig/blob/master/docs/registration.md).
 
 Use `factory.tags()` on a `Factory` or `ManyFactory` for a sorted copy of its tags.
 For the default factories, call `ezconfig::yaml::tags<MyBase>()` or `ezconfig::json::tags<MyBase>()`.
