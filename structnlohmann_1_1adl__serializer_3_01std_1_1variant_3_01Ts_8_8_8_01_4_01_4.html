@@ -97,16 +97,18 @@ Public Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:aaac9bef1e6c229eb5f934a518ee85e3c" id="r_aaac9bef1e6c229eb5f934a518ee85e3c"><td class="memTemplParams" colspan="2">template&lt;typename Json&gt; </td></tr>
-<tr class="memitem:aaac9bef1e6c229eb5f934a518ee85e3c template"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaac9bef1e6c229eb5f934a518ee85e3c">from_json</a> (const Json &amp;j, Variant &amp;obj)</td></tr>
-<tr class="memitem:a02df3d712d8d497ae12008f41c3aa529" id="r_a02df3d712d8d497ae12008f41c3aa529"><td class="memTemplParams" colspan="2">template&lt;typename Json&gt; </td></tr>
-<tr class="memitem:a02df3d712d8d497ae12008f41c3aa529 template"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a02df3d712d8d497ae12008f41c3aa529">to_json</a> (Json &amp;j, const Variant &amp;obj)</td></tr>
+<tr class="memitem:a5e61ccf9be86a0b6412e67ed3863af48" id="r_a5e61ccf9be86a0b6412e67ed3863af48"><td class="memTemplParams" colspan="2">template&lt;typename Json&gt; <br />
+requires requires { <a class="el" href="structezconfig_1_1variant__hana__maps.html">ezconfig::variant_hana_maps</a>&lt;std::variant&lt;Ts...&gt;&gt;::value; }</td></tr>
+<tr class="memitem:a5e61ccf9be86a0b6412e67ed3863af48 template"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e61ccf9be86a0b6412e67ed3863af48">from_json</a> (const Json &amp;j, Variant &amp;obj)</td></tr>
+<tr class="memitem:a212867de09d447a2f6ab10f7362276f0" id="r_a212867de09d447a2f6ab10f7362276f0"><td class="memTemplParams" colspan="2">template&lt;typename Json&gt; <br />
+requires requires { <a class="el" href="structezconfig_1_1variant__hana__maps.html">ezconfig::variant_hana_maps</a>&lt;std::variant&lt;Ts...&gt;&gt;::value; }</td></tr>
+<tr class="memitem:a212867de09d447a2f6ab10f7362276f0 template"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a212867de09d447a2f6ab10f7362276f0">to_json</a> (Json &amp;j, const Variant &amp;obj)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename... Ts&gt;<br />
 requires requires { <a class="el" href="structezconfig_1_1variant__hana__maps.html">ezconfig::variant_hana_maps</a>&lt;std::variant&lt;Ts...&gt;&gt;::value; }<br />
 struct nlohmann::adl_serializer&lt; std::variant&lt; Ts... &gt; &gt;</div>
-<p class="definition">Definition at line <a class="el" href="variant_8hpp_source.html#l00013">13</a> of file <a class="el" href="variant_8hpp_source.html">variant.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="variant__fwd_8hpp_source.html#l00013">13</a> of file <a class="el" href="variant__fwd_8hpp_source.html">variant_fwd.hpp</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a627f9e81f2c6a231df1e428abb3e1806" name="a627f9e81f2c6a231df1e428abb3e1806"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a627f9e81f2c6a231df1e428abb3e1806">&#9670;&#160;</a></span>Variant</h2>
@@ -122,20 +124,22 @@ template&lt;typename... Ts&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="variant_8hpp_source.html#l00015">15</a> of file <a class="el" href="variant_8hpp_source.html">variant.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="variant__fwd_8hpp_source.html#l00015">15</a> of file <a class="el" href="variant__fwd_8hpp_source.html">variant_fwd.hpp</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="aaac9bef1e6c229eb5f934a518ee85e3c" name="aaac9bef1e6c229eb5f934a518ee85e3c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaac9bef1e6c229eb5f934a518ee85e3c">&#9670;&#160;</a></span>from_json()</h2>
+<a id="a5e61ccf9be86a0b6412e67ed3863af48" name="a5e61ccf9be86a0b6412e67ed3863af48"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e61ccf9be86a0b6412e67ed3863af48">&#9670;&#160;</a></span>from_json()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename... Ts&gt; </div>
+template&lt;typename... Ts&gt; <br />
+requires requires { <a class="el" href="structezconfig_1_1variant__hana__maps.html">ezconfig::variant_hana_maps</a>&lt;std::variant&lt;Ts...&gt;&gt;::value; }</div>
 <div class="memtemplate">
-template&lt;typename Json&gt; </div>
+template&lt;typename Json&gt; <br />
+requires requires { <a class="el" href="structezconfig_1_1variant__hana__maps.html">ezconfig::variant_hana_maps</a>&lt;std::variant&lt;Ts...&gt;&gt;::value; }</div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -153,24 +157,26 @@ template&lt;typename Json&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="variant_8hpp_source.html#l00018">18</a> of file <a class="el" href="variant_8hpp_source.html">variant.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="variant_8hpp_source.html#l00012">12</a> of file <a class="el" href="variant_8hpp_source.html">variant.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a02df3d712d8d497ae12008f41c3aa529" name="a02df3d712d8d497ae12008f41c3aa529"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a02df3d712d8d497ae12008f41c3aa529">&#9670;&#160;</a></span>to_json()</h2>
+<a id="a212867de09d447a2f6ab10f7362276f0" name="a212867de09d447a2f6ab10f7362276f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a212867de09d447a2f6ab10f7362276f0">&#9670;&#160;</a></span>to_json()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename... Ts&gt; </div>
+template&lt;typename... Ts&gt; <br />
+requires requires { <a class="el" href="structezconfig_1_1variant__hana__maps.html">ezconfig::variant_hana_maps</a>&lt;std::variant&lt;Ts...&gt;&gt;::value; }</div>
 <div class="memtemplate">
-template&lt;typename Json&gt; </div>
+template&lt;typename Json&gt; <br />
+requires requires { <a class="el" href="structezconfig_1_1variant__hana__maps.html">ezconfig::variant_hana_maps</a>&lt;std::variant&lt;Ts...&gt;&gt;::value; }</div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -188,16 +194,17 @@ template&lt;typename Json&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="variant_8hpp_source.html#l00030">30</a> of file <a class="el" href="variant_8hpp_source.html">variant.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="variant_8hpp_source.html#l00026">26</a> of file <a class="el" href="variant_8hpp_source.html">variant.hpp</a>.</p>
 
 </div>
 </div>
-<hr/>The documentation for this struct was generated from the following file:<ul>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>include/ezconfig/json_types/<a class="el" href="variant__fwd_8hpp_source.html">variant_fwd.hpp</a></li>
 <li>include/ezconfig/json_types/<a class="el" href="variant_8hpp_source.html">variant.hpp</a></li>
 </ul>
 </div><!-- contents -->
