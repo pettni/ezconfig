@@ -68,5 +68,6 @@ target_link_libraries(test_readme PRIVATE testopts yaml-cpp::yaml-cpp nlohmann_j
 catch_discover_tests(test_readme)
 
 add_executable(test_yaml_extra test_yaml_extra.cpp)
-target_link_libraries(test_yaml_extra PRIVATE testopts Eigen Hana yaml-cpp::yaml-cpp smooth magic_enum)
+target_link_libraries(test_yaml_extra PRIVATE testopts Eigen3::Eigen Boost::headers yaml-cpp::yaml-cpp
+                                             smooth::smooth magic_enum::magic_enum)
 catch_discover_tests(test_yaml_extra)

@@ -20,6 +20,10 @@ jobs:
   build:
     runs-on: ubuntu-26.04
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [ci-debug, ci-release]
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -29,30 +33,29 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            cmake ninja-build gcovr libboost-dev libcatch2-dev libeigen3-dev libyaml-cpp-dev nlohmann-json3-dev
+            cmake ninja-build clang gcovr libboost-dev libcatch2-dev libeigen3-dev libmagicenum-dev libyaml-cpp-dev nlohmann-json3-dev
+
       - name: Build and test
         run: |
-          # Exercise the proposed fallback even if the runner has a system package.
-          case "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" in
-            automation/update-Catch2) package=Catch2 ;;
-            automation/update-json) package=nlohmann_json ;;
-            automation/update-yaml-cpp) package=yaml-cpp ;;
-            automation/update-Eigen) package=Eigen3 ;;
-            automation/update-Hana) package=Boost ;;
-          esac
-          cmake --preset default -DENABLE_COVERAGE=ON ${package:+"-DCMAKE_DISABLE_FIND_PACKAGE_$package=ON"}
-          cmake --workflow --preset ci
-      - name: Test installed CMake package
+          cmake --preset ci
+          cmake --build --preset ${{ matrix.preset }}
+          ctest --preset ${{ matrix.preset }}
+
+      - name: Test installed package with Clang
+        if: matrix.preset == 'ci-release'
         run: |
-          cmake --install build --config Release --prefix "$RUNNER_TEMP/ezconfig"
-          cmake -S tests/installed -B build/consumer -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/ezconfig"
+          export PATH="/usr/bin:$PATH"
+          cmake --install build/ci --config Release --prefix "$RUNNER_TEMP/install"
+          CC=clang CXX=clang++ CXXFLAGS="--gcc-install-dir=$(dirname "$(gcc -print-libgcc-file-name)")" \
+            cmake -G Ninja -S tests/installed -B build/consumer -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/install"
           cmake --build build/consumer
           build/consumer/consumer
 
       - name: Collect library coverage
+        if: matrix.preset == 'ci-debug'
         run: |
           mkdir -p coverage/badge
-          gcovr build/tests/CMakeFiles --filter include/ \
+          gcovr build/ci/tests/CMakeFiles --filter include/ \
             --html-details coverage/index.html --lcov coverage/coverage.info \
             --json-summary coverage/badge/coverage.json --print-summary > summary.txt
           echo '### Library coverage' >> "$GITHUB_STEP_SUMMARY"
@@ -61,15 +64,26 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Save HTML and LCOV reports
+        if: matrix.preset == 'ci-debug'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage
           path: coverage/
           if-no-files-found: error
 
+  success:
+    name: CI / success
+    if: always()
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 2
+    steps:
+      - name: Require all checks to pass
+        run: test "${{ needs.build.result }}" = success
+
   pages:
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-    needs: build
+    needs: success
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     permissions:

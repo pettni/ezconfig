@@ -10,6 +10,14 @@
         "CMAKE_EXPORT_COMPILE_COMMANDS": true,
         "BUILD_TESTS": true
       }
+    },
+    {
+      "name": "ci",
+      "inherits": "default",
+      "binaryDir": "${sourceDir}/build/ci",
+      "cacheVariables": {
+        "ENABLE_COVERAGE": true
+      }
     }
   ],
   "buildPresets": [
@@ -22,6 +30,16 @@
       "name": "debug",
       "configurePreset": "default",
       "configuration": "Debug"
+    },
+    {
+      "name": "ci-release",
+      "inherits": "release",
+      "configurePreset": "ci"
+    },
+    {
+      "name": "ci-debug",
+      "inherits": "debug",
+      "configurePreset": "ci"
     },
     {
       "name": "default",
@@ -52,6 +70,16 @@
       }
     },
     {
+      "name": "ci-release",
+      "inherits": "release",
+      "configurePreset": "ci"
+    },
+    {
+      "name": "ci-debug",
+      "inherits": "debug",
+      "configurePreset": "ci"
+    },
+    {
       "name": "default",
       "inherits": "release"
     }
@@ -62,23 +90,23 @@
       "steps": [
         {
           "type": "configure",
-          "name": "default"
+          "name": "ci"
         },
         {
           "type": "build",
-          "name": "debug"
+          "name": "ci-debug"
         },
         {
           "type": "test",
-          "name": "debug"
+          "name": "ci-debug"
         },
         {
           "type": "build",
-          "name": "release"
+          "name": "ci-release"
         },
         {
           "type": "test",
-          "name": "release"
+          "name": "ci-release"
         }
       ]
     }
