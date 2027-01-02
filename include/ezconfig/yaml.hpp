@@ -2,12 +2,29 @@
 
 #pragma once
 
+#include <exception>
+
 #include <yaml-cpp/yaml.h>
 
 #include "factory.hpp"
 
 /// Register a derived type at namespace scope in one implementation file.
 #define EZ_YAML_REGISTER(Base, tag, ...) EZCONFIG_REGISTER(yaml, Base, tag, __VA_ARGS__)
+
+namespace ezconfig::detail {
+
+template<typename T>
+T decode_yaml(const YAML::Node & y, const std::string & tag)
+{
+  try {
+    return y.as<T>();
+  } catch (const YAML::Exception & e) {
+    const auto mark = e.mark.is_null() ? y.Mark() : e.mark;
+    std::throw_with_nested(YAML::RepresentationException(mark, "Could not decode YAML tag '" + tag + "': " + e.msg));
+  }
+}
+
+}  // namespace ezconfig::detail
 
 namespace ezconfig::yaml {
 
@@ -25,7 +42,8 @@ template<typename Derived, typename Intermediate = Derived, typename Base>
 void add(Factory<Base> & factory, const std::string & tag)
 {
   if (tag.size() < 2 || tag[0] != '!') { throw std::logic_error("yaml tag must start with !"); }
-  factory.add(tag, [](const YAML::Node & y) { return std::make_unique<Derived>(y.as<Intermediate>()); });
+  factory.add(
+    tag, [tag](const YAML::Node & y) { return std::make_unique<Derived>(detail::decode_yaml<Intermediate>(y, tag)); });
 }
 
 /// Return the sorted tags registered with the default YAML factory.
@@ -39,7 +57,16 @@ std::vector<std::string> tags()
 template<typename Base>
 std::unique_ptr<Base> create(const Factory<Base> & factory, const YAML::Node & y)
 {
-  return factory.create(y.Tag(), y);
+  const auto & tag = y.Tag();
+  try {
+    return factory.create(tag, y);
+  } catch (const detail::TagError & e) {
+    // A registered creator may have failed a nested lookup.
+    if (factory.contains(tag)) { throw; }
+    const bool missing = tag.empty() || tag == "?" || tag == "!";
+    throw YAML::RepresentationException(
+      y.Mark(), missing ? "Missing YAML tag. Expected a tag such as !name." : e.what());
+  }
 }
 
 /// Create an object using the default YAML factory.
