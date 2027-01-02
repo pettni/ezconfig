@@ -41,3 +41,27 @@ struct YAML::convert<mylib::TDerived3>
 EZ_YAML_REGISTER(mylib::TBase, "!d3", mylib::TDerived3);
 
 EZ_JSON_REGISTER(mylib::TBase, "d3", mylib::TDerived3);
+
+namespace {
+
+struct NonVirtualBase {};
+
+struct Value : NonVirtualBase
+{
+  explicit Value(int) {}
+};
+
+template<typename Base>
+concept CanAddJsonValue = requires(ezconfig::json::Factory<Base> & f) { ezconfig::json::add<Value, int>(f, "value"); };
+
+template<typename Base>
+concept CanAddYamlValue = requires(ezconfig::yaml::Factory<Base> & f) { ezconfig::yaml::add<Value, int>(f, "!value"); };
+
+static_assert(!CanAddJsonValue<NonVirtualBase>);
+static_assert(!CanAddYamlValue<NonVirtualBase>);
+static_assert(CanAddJsonValue<Value>);
+static_assert(CanAddYamlValue<Value>);
+static_assert(CanAddJsonValue<const Value>);
+static_assert(CanAddYamlValue<const Value>);
+
+}  // namespace

@@ -21,6 +21,7 @@ concept SmartPointerEligible =
 
 /// Decode the tagged node as Intermediate and use it to construct Derived.
 template<typename Derived, typename Intermediate = Derived, typename Base>
+  requires(std::is_same_v<std::remove_cv_t<Derived>, std::remove_cv_t<Base>> || std::has_virtual_destructor_v<Base>)
 void add(Factory<Base> & factory, const std::string & tag)
 {
   if (tag.size() < 2 || tag[0] != '!') { throw std::logic_error("yaml tag must start with !"); }
